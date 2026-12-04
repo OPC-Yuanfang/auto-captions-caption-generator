@@ -14,10 +14,11 @@ _(none yet)_
 _(none yet)_
 
 ## Product decisions
-_(none yet)_
+- 2026-12-04 · Maker chose build: The home route's full loop completes logged out: click the run button (it carries the data-jtbd-action hook), the sample clip transcribes as before, the result — why: QA run run_a64b2a94-8a1-infra-qa blocked on 12 findings, all defects in the built export/download path and controls: the MP4 encoder is called without config.quality (inline "config.quality must be provided"), SRT/VTT/TXT controls never pro (from run_a64b2a94-8a1-infra-qa)
 
 ## Open issues
 - 2026-12-04 · 首屏渲染实测的 6 项修复（手机首屏位置、done 时刻结果取代输入区、chip/secondary/dl 状态与对比度、结果入场动画、error 时刻、正文 ≥15px）已全部写进契约的 prose「首屏各时刻」/Components 节与 visual_recipe.css；工程师照此实现，勿再重画首页。 — why: render_draft（t1.13）逐项实测发现这些阻断项；契约是唯一交付物，改文档即修。 (from run_5ddc431b-bf8-design)
 
 ## Lessons
+- 2026-12-04 · free_first_entry_points is also measured at the content level: a CTA in content/*.json with "action": "checkout" + "product"/"provider" fails the check even when no rendered control exists. While the site launches free f — why: Three run_build_checks failed on a tree grepped clean of data-shipsite-checkout in source, dist and DOM; the trigger was content/pricing.json's two checkout CTAs. Changing them to coming-soon (rendered output identical) made the check pass. (from run_a64b2a94-8a1)
 - 2026-12-04 · render_draft 的控件表会把「只写了 rest 态、缺 :active/:hover 对比」判为阻断：每个控件（含芯片和下载按钮）必须在 CSS 里写全 hover/focus/active，且按压是加深非变浅；样式芯片类选择控件不写 not-ready 态（那是主按钮专属）。 — why: 本次首屏渲染因此被打回 4 项 controls 类阻断。 (from run_5ddc431b-bf8-design)

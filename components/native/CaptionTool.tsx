@@ -56,6 +56,7 @@ export default function CaptionTool({ ui }: { ui: UiStrings }) {
   const [rendering, setRendering] = useState(false);
   const [videoUrl, setVideoUrl] = useState<string | null>(null);
   const [hasVideo, setHasVideo] = useState(false);
+  const [restoredDraft, setRestoredDraft] = useState(false);
 
   const fileRef = useRef<File | null>(null);
   const inputRef = useRef<HTMLInputElement>(null);
@@ -78,18 +79,21 @@ export default function CaptionTool({ ui }: { ui: UiStrings }) {
       if (draft.pills?.length) {
         setPills(draft.pills);
         if (draft.styleId) setStyleId(draft.styleId);
-        setPhase("done");
+        // A restored draft keeps its captions and exports, but it is not a
+        // finished run: no video is loaded and no MP4 exists yet, so the tool
+        // stays out of the success state until a real job completes.
+        setRestoredDraft(true);
         setFileName(null);
         setHasVideo(false);
       }
     } catch {}
   }, []);
   useEffect(() => {
-    if (phase !== "done" || !pills.length) return;
+    if ((phase !== "done" && !restoredDraft) || !pills.length) return;
     try {
       localStorage.setItem(DRAFT_KEY, JSON.stringify({ pills, styleId }));
     } catch {}
-  }, [pills, styleId, phase]);
+  }, [pills, styleId, restoredDraft, phase]);
 
   // ── clock while working ────────────────────────────────────────────────
   useEffect(() => {
@@ -131,6 +135,7 @@ export default function CaptionTool({ ui }: { ui: UiStrings }) {
     setNoSpeech(false);
     setPills([]);
     setHasVideo(true);
+    setRestoredDraft(false);
     setFileName(file.name);
     if (videoUrl) URL.revokeObjectURL(videoUrl);
     const url = URL.createObjectURL(file);
@@ -279,6 +284,7 @@ export default function CaptionTool({ ui }: { ui: UiStrings }) {
     workerRef.current?.terminate();
     sampleAbort.current?.abort();
     setPhase("empty");
+    setRestoredDraft(false);
     setPills([]);
     setError(null);
     setLimitHit(false);
@@ -371,7 +377,7 @@ export default function CaptionTool({ ui }: { ui: UiStrings }) {
     setError(null);
     try {
       const mb = await import("mediabunny");
-      const { Output, Mp4OutputFormat, BufferTarget, VideoSampleSource, AudioBufferSource, VideoSampleSink, VideoSample, Input, ALL, Quality } =
+      const { Output, Mp4OutputFormat, BufferTarget, VideoSampleSource, AudioBufferSource, VideoSampleSink, VideoSample, Input, BlobSource, ALL_FORMATS, Quality } =
         mb as any;
       const d = dims;
       const canvas = document.createElement("canvas");
@@ -383,9 +389,10 @@ export default function CaptionTool({ ui }: { ui: UiStrings }) {
         format: new Mp4OutputFormat({ fastStart: "in-memory" }),
         target: new BufferTarget(),
       });
+      const quality = new Quality("high"); // 720p tier: high quality preset
       const videoSource = new VideoSampleSource({
         codec: "avc",
-        bitrate: Quality.HIGH,
+        quality,
       });
       // Audio is optional: a clip with no audio track still exports, video only.
       let audioSource: any = null;
@@ -395,7 +402,13 @@ export default function CaptionTool({ ui }: { ui: UiStrings }) {
         const dec = new AudioContext({ sampleRate: 48000 });
         buf48 = await dec.decodeAudioData(bytes);
         await dec.close();
-        audioSource = new AudioBufferSource({ codec: "aac" });
+        // Pick a codec this browser can actually encode: AAC where available
+        // (Safari, Chrome with proprietary codecs), opus elsewhere. None → video-only.
+        const codec = await mb.getFirstEncodableAudioCodec?.(["aac", "opus"], {
+          numberOfChannels: Math.min(2, buf48.numberOfChannels),
+          sampleRate: buf48.sampleRate,
+        });
+        audioSource = codec ? new AudioBufferSource({ codec, quality }) : null;
       } catch {
         audioSource = null;
         buf48 = null;
@@ -404,7 +417,7 @@ export default function CaptionTool({ ui }: { ui: UiStrings }) {
       if (audioSource) output.addAudioTrack(audioSource);
       await output.start();
 
-      const input = new Input({ format: ALL, data: file });
+      const input = new Input({ formats: ALL_FORMATS, source: new BlobSource(file) });
       const track = await input.getPrimaryVideoTrack();
       if (!track) throw new Error("no video track");
       const sink = new VideoSampleSink(track);
@@ -425,6 +438,7 @@ export default function CaptionTool({ ui }: { ui: UiStrings }) {
           duration: sample.duration,
         });
         await videoSource.add(framed);
+        framed.close();
         await output.waitForTimestamp?.(sample.timestamp + (sample.duration ?? 0));
         sample.close();
       }
@@ -459,7 +473,7 @@ export default function CaptionTool({ ui }: { ui: UiStrings }) {
   return (
     <div
       className="tool-card"
-      data-state={phase === "done" ? "success" : working ? "working" : phase}
+      data-state={phase === "done" ? "success" : working ? "working" : restoredDraft ? "draft" : phase}
       data-capability="caption-generator"
       data-operation="transcribe"
     >
@@ -488,7 +502,7 @@ export default function CaptionTool({ ui }: { ui: UiStrings }) {
           aria-label={ui.chooseFile ?? "Choose a video file"}
           tabIndex={-1}
         />
-        <p className="dropzone-title">{phase === "done" && !hasVideo ? (ui.dropzoneDraft ?? "Caption draft restored") : ui.dropzoneTitle ?? "Drop your video here"}</p>
+        <p className="dropzone-title">{restoredDraft && phase !== "done" ? (ui.dropzoneDraft ?? "Caption draft restored") : ui.dropzoneTitle ?? "Drop your video here"}</p>
         <p className="dropzone-sub">
           {fileName
             ? fileName
@@ -526,7 +540,7 @@ export default function CaptionTool({ ui }: { ui: UiStrings }) {
       <div className="action-row">
         {working ? (
           <>
-            <button type="button" className="primary-btn" aria-busy="true" onClick={(e) => e.preventDefault()}>
+            <button type="button" className="primary-btn" data-jtbd-action="transcribe" aria-busy="true" onClick={(e) => e.preventDefault()}>
               {ui.primaryWorking ?? "Captioning your video…"}
             </button>
             <div className="progress-track" role="progressbar" aria-valuenow={Math.round(progress)} aria-valuemin={0} aria-valuemax={100} aria-label={ui.progressLabel ?? "Captioning progress"}>
@@ -554,7 +568,6 @@ export default function CaptionTool({ ui }: { ui: UiStrings }) {
             type="button"
             className="primary-btn"
             data-jtbd-action="transcribe"
-            aria-disabled={phase !== "done"}
             onClick={() => {
               if (phase === "done") {
                 reset();
@@ -582,8 +595,8 @@ export default function CaptionTool({ ui }: { ui: UiStrings }) {
         </p>
       ) : null}
 
-      {phase === "done" && (pills.length > 0 || noSpeech) ? (
-        <div className="result-frame result-enter" data-state="success" data-tool-output="captions">
+      {(phase === "done" || (restoredDraft && pills.length > 0)) && (pills.length > 0 || noSpeech) ? (
+        <div className="result-frame result-enter" data-state={phase === "done" ? "success" : "draft"} data-tool-output={phase === "done" ? "captions" : undefined}>
           <div className="result-head">
             <h3>{ui.resultTitle ?? "Your captions"}</h3>
             <p className="fine">
@@ -610,13 +623,14 @@ export default function CaptionTool({ ui }: { ui: UiStrings }) {
                   onClick={(e) => e.stopPropagation()}
                 />
               </div>
-              <div className="aspect-switch" role="group" aria-label={ui.aspectLabel ?? "Canvas shape"}>
+              <div className="aspect-switch" role="radiogroup" aria-label={ui.aspectLabel ?? "Canvas shape"}>
                 {ASPECTS.map((a) => (
                   <button
                     key={a.id}
                     type="button"
+                    role="radio"
                     className={`chip${aspect === a.id ? " selected" : ""}`}
-                    aria-pressed={aspect === a.id}
+                    aria-checked={aspect === a.id}
                     onClick={() => setAspect(a.id)}
                   >
                     {a.label}
@@ -684,7 +698,7 @@ export default function CaptionTool({ ui }: { ui: UiStrings }) {
           </div>
 
           <div className="export-row">
-            <button type="button" className="export-btn" disabled={rendering} onClick={() => void renderMp4()}>
+            <button type="button" className="export-btn" disabled={rendering || !hasVideo} title={hasVideo ? undefined : (ui.draftNoVideo ?? "Choose the video again to render the burned-in MP4.")} onClick={() => void renderMp4()}>
               {rendering ? (ui.rendering ?? "Rendering…") : ui.downloadMp4}
             </button>
             <button type="button" className="dl" onClick={() => download(`${baseName}.srt`, toSRT(pills))}>

@@ -6,889 +6,909 @@
   "language": "en",
   "locales": [],
   "routes": [
-  {
-    "path": "/",
-    "contentKey": "home",
-    "title": "Free Auto Caption Generator – No Watermark, In Your Browser",
-    "description": "Free auto caption generator in your browser: no sign-up, no watermark, 720p burned-in subtitles, SRT/VTT/TXT downloads. Pro: a faster server transcription and 1080p.",
-    "index": true,
-    "canonical": "/",
-    "navLabel": "Caption Generator",
-    "role": "tool",
-    "routeArchetype": "home_tool",
-    "indexPolicy": "index",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/",
-    "coverageMode": "direct_screen",
-    "representativeScreenId": null,
-    "designIrHash": "a30f0ac5ca359b2a3d25dd82a94ef80566975250e6338ad2c2aa969552c8490c",
-    "requiredStates": [
-      "empty",
-      "selected_or_uploaded",
-      "processing",
-      "success",
-      "validation_error",
-      "runtime_error",
-      "reset"
-    ],
-    "requiredActions": [
-      "select_or_upload",
-      "preview_source",
-      "start_or_confirm_processing",
-      "preview_result",
-      "download",
-      "replace_or_reset"
-    ],
-    "copyContractRef": "copy:8a4a747cf9c7152e296d58770607be074ad7acc66f9ed68921814f42ed2b9c61",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-04"
-  },
-  {
-    "path": "/pricing/",
-    "contentKey": "pricing",
-    "title": "Auto Caption Generator Pricing – Free & Pro Plans",
-    "description": "Start free in your browser. Pro is $9.99 a month for a fast server transcription, 60 minutes a month, 1080p export and videos up to 2 hours. Cancel anytime.",
-    "index": true,
-    "canonical": "/pricing/",
-    "navLabel": "Pricing",
-    "role": "pricing",
-    "routeArchetype": "pricing",
-    "indexPolicy": "index",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/pricing/",
-    "coverageMode": "direct_screen",
-    "representativeScreenId": null,
-    "designIrHash": "79b1e5730caeb4852be69ee4b6f32d1562826b1de185ae5c76493493a6a58c41",
-    "requiredStates": [
-      "plans_ready",
-      "checkout_unavailable_or_removed"
-    ],
-    "requiredActions": [
-      "inspect_plan_limits",
-      "select_plan_or_contact"
-    ],
-    "copyContractRef": "copy:f6bd6b5a4794dd871960fb879dcb106c8f9e2967e07e3e8e365b4a5f5e1654c5",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-04"
-  },
-  {
-    "path": "/contact/",
-    "contentKey": "contact",
-    "title": "Contact Auto Captions Caption Generator",
-    "description": "Write to the team behind Auto Captions Caption Generator: a caption that looks wrong, a missing format, a billing question or a privacy request.",
-    "index": false,
-    "canonical": "/contact/",
-    "navLabel": "Contact",
-    "role": "contact",
-    "routeArchetype": "article_guide",
-    "indexPolicy": "noindex",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/contact/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "f7ac506227f2044536b7b5e47a52fc01add7b27919206d6185fa547d17511392",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_context",
-      "follow_contextual_cta"
-    ],
-    "copyContractRef": "copy:7dc932fb03b242ab92af50ee488ca8dffa0b3bc1dfeb830ff6723fa9abfec149",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-04"
-  },
-  {
-    "path": "/privacy/",
-    "contentKey": "privacy",
-    "title": "Privacy Policy – Auto Captions Caption Generator",
-    "description": "Privacy policy: the free caption generator runs on your own device, and a paid plan sends audio to our server for speech to text. What we keep and delete.",
-    "index": false,
-    "canonical": "/privacy/",
-    "navLabel": "Privacy",
-    "role": "legal",
-    "routeArchetype": "legal",
-    "indexPolicy": "noindex",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": null,
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": null,
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:288e02fcde584214a73cf11c9cb2818bb1bd19e4ccb374c422bb2de9385d24b6",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-04"
-  },
-  {
-    "path": "/terms/",
-    "contentKey": "terms",
-    "title": "Terms of Service – Auto Captions Caption Generator",
-    "description": "Terms for Auto Captions Caption Generator: captions in srt, vtt and txt formats, free on your device or with paid audio minutes in the cloud.",
-    "index": false,
-    "canonical": "/terms/",
-    "navLabel": "Terms",
-    "role": "legal",
-    "routeArchetype": "legal",
-    "indexPolicy": "noindex",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": null,
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": null,
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:092495e84621162f64c4d7ac5237eeec42cba6dd188597d9b91c5e6ee29f2c94",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-04"
-  },
-  {
-    "path": "/refund-policy/",
-    "contentKey": "refund-policy",
-    "title": "Refund & Cancellation Policy – Auto Captions Caption Generator",
-    "description": "How to cancel an Auto Captions Caption Generator plan and when a refund is possible.",
-    "index": false,
-    "canonical": "/refund-policy/",
-    "navLabel": "Refund Policy",
-    "role": "legal",
-    "routeArchetype": "article_guide",
-    "indexPolicy": "noindex",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": null,
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": null,
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_context",
-      "follow_contextual_cta"
-    ],
-    "copyContractRef": "copy:cd4ac8742e2e68b37cb1b640fa96eb1a5b6202e33564f74b5c048037dc9fbc29",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-04"
-  }
-],
+    {
+      "path": "/",
+      "contentKey": "home",
+      "title": "Free Auto Caption Generator – No Watermark, In Your Browser",
+      "description": "Free auto caption generator in your browser: no sign-up, no watermark, 720p burned-in subtitles, SRT/VTT/TXT downloads. Pro: a faster server transcription and 1080p.",
+      "index": true,
+      "canonical": "/",
+      "navLabel": "Caption Generator",
+      "role": "tool",
+      "routeArchetype": "home_tool",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": "a30f0ac5ca359b2a3d25dd82a94ef80566975250e6338ad2c2aa969552c8490c",
+      "requiredStates": [
+        "empty",
+        "selected_or_uploaded",
+        "processing",
+        "success",
+        "validation_error",
+        "runtime_error",
+        "reset"
+      ],
+      "requiredActions": [
+        "select_or_upload",
+        "preview_source",
+        "start_or_confirm_processing",
+        "preview_result",
+        "download",
+        "replace_or_reset"
+      ],
+      "copyContractRef": "copy:8a4a747cf9c7152e296d58770607be074ad7acc66f9ed68921814f42ed2b9c61",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-04"
+    },
+    {
+      "path": "/pricing/",
+      "contentKey": "pricing",
+      "title": "Auto Caption Generator Pricing – Free & Pro Plans",
+      "description": "Start free in your browser. Pro is $9.99 a month for a fast server transcription, 60 minutes a month, 1080p export and videos up to 2 hours. Cancel anytime.",
+      "index": true,
+      "canonical": "/pricing/",
+      "navLabel": "Pricing",
+      "role": "pricing",
+      "routeArchetype": "pricing",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/pricing/",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": "79b1e5730caeb4852be69ee4b6f32d1562826b1de185ae5c76493493a6a58c41",
+      "requiredStates": [
+        "plans_ready",
+        "checkout_unavailable_or_removed"
+      ],
+      "requiredActions": [
+        "inspect_plan_limits",
+        "select_plan_or_contact"
+      ],
+      "copyContractRef": "copy:f6bd6b5a4794dd871960fb879dcb106c8f9e2967e07e3e8e365b4a5f5e1654c5",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-04"
+    },
+    {
+      "path": "/contact/",
+      "contentKey": "contact",
+      "title": "Contact Auto Captions Caption Generator",
+      "description": "Write to the team behind Auto Captions Caption Generator: a caption that looks wrong, a missing format, a billing question or a privacy request.",
+      "index": false,
+      "canonical": "/contact/",
+      "navLabel": "Contact",
+      "role": "contact",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/contact/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "f7ac506227f2044536b7b5e47a52fc01add7b27919206d6185fa547d17511392",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:7dc932fb03b242ab92af50ee488ca8dffa0b3bc1dfeb830ff6723fa9abfec149",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-04"
+    },
+    {
+      "path": "/privacy/",
+      "contentKey": "privacy",
+      "title": "Privacy Policy – Auto Captions Caption Generator",
+      "description": "Privacy policy: the free caption generator runs on your own device, and a paid plan sends audio to our server for speech to text. What we keep and delete.",
+      "index": false,
+      "canonical": "/privacy/",
+      "navLabel": "Privacy",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": null,
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": null,
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:288e02fcde584214a73cf11c9cb2818bb1bd19e4ccb374c422bb2de9385d24b6",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-04"
+    },
+    {
+      "path": "/terms/",
+      "contentKey": "terms",
+      "title": "Terms of Service – Auto Captions Caption Generator",
+      "description": "Terms for Auto Captions Caption Generator: captions in srt, vtt and txt formats, free on your device or with paid audio minutes in the cloud.",
+      "index": false,
+      "canonical": "/terms/",
+      "navLabel": "Terms",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": null,
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": null,
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:092495e84621162f64c4d7ac5237eeec42cba6dd188597d9b91c5e6ee29f2c94",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-04"
+    },
+    {
+      "path": "/refund-policy/",
+      "contentKey": "refund-policy",
+      "title": "Refund & Cancellation Policy – Auto Captions Caption Generator",
+      "description": "How to cancel an Auto Captions Caption Generator plan and when a refund is possible.",
+      "index": false,
+      "canonical": "/refund-policy/",
+      "navLabel": "Refund Policy",
+      "role": "legal",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": null,
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": null,
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:cd4ac8742e2e68b37cb1b640fa96eb1a5b6202e33564f74b5c048037dc9fbc29",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-04"
+    }
+  ],
   "nav": [
-  {
-    "label": "Caption Generator",
-    "href": "/"
-  },
-  {
-    "label": "Pricing",
-    "href": "/pricing/"
-  }
-],
+    {
+      "label": "Caption Generator",
+      "href": "/"
+    },
+    {
+      "label": "Pricing",
+      "href": "/pricing/"
+    }
+  ],
   "navGroups": [],
   "navMore": [],
   "design": {
-  "background": "#170b10",
-  "surface": "#221219",
-  "text": "#f7eef2",
-  "accent": "#ffd23f",
-  "font": "system-ui, sans-serif"
-},
-  "visual": {
-  "layoutArchetype": "One committed dark field per page; the page's working object",
-  "navigationModel": "Slim header: brand mark and wordmark left, three grouped lin",
-  "heroComposition": "Display headline left-aligned on the wine field, one lede, t",
-  "radiusFamily": "One 14px family for cards and the workspace; pill 999px only",
-  "buttonGeometry": "Filled rounded rectangles, minimum 44px tall; exactly one ac",
-  "surfaceTreatment": "Cards are flat fills one tone step off the wine-black ground",
-  "backgroundTexture": "None — flat committed ground; the only texture is the code-d",
-  "dataDisplay": "Comparison rows as a real table at desktop, labelled cards o",
-  "iconLanguage": "Sparse 2px-stroke line marks in the palette text colour, onl",
-  "sectionSequence": [
-    "tool",
-    "how-it-works",
-    "use-cases",
-    "closing"
-  ],
-  "density": "comfortable",
-  "motion": "subtle",
-  "motionMotifs": [
-    "karaoke sweep: a caption pill's current word fills in yellow",
-    "control transitions 150ms ease with a 0.97 press scale on th",
-    "result pills enter with a short translate-and-fade once thei"
-  ],
-  "typeScale": 1.35,
-  "headingWeight": 700,
-  "headingCase": "none",
-  "contentMeasure": 68,
-  "maxWidth": 1120,
-  "colors": {
     "background": "#170b10",
     "surface": "#221219",
     "text": "#f7eef2",
     "accent": "#ffd23f",
-    "secondary": "#6fd7b9",
-    "gradient": {
-      "angle": 150,
-      "from": "#332316",
-      "to": "#5d471e"
-    },
-    "font": "'Instrument Sans',system-ui,-apple-system,sans-serif",
-    "headingFont": "'Space Grotesk','Instrument Sans',system-ui,sans-serif"
+    "font": "system-ui, sans-serif"
   },
-  "variantDefaults": {
-    "hero": "Left-aligned display headline on the committed field, one le",
-    "tool": "One bounded surface card; every control of the job lives ins",
-    "cards": "Flat tone-step blocks, headings at text size, no icon tiles",
-    "input": "Surface-raised box with a visible edge at 3:1, 44px tall",
-    "select": "Same family as inputs with appearance:none and a drawn caret",
-    "upload": "A bordered dropzone with a visible edge, a Choose video butt"
-  },
-  "aestheticDirection": "karaoke field",
-  "customDialect": {
-    "space": {
-      "related": 1,
-      "group": 1.1,
-      "section": 1.15
+  "visual": {
+    "layoutArchetype": "One committed dark field per page; the page's working object",
+    "navigationModel": "Slim header: brand mark and wordmark left, three grouped lin",
+    "heroComposition": "Display headline left-aligned on the wine field, one lede, t",
+    "radiusFamily": "One 14px family for cards and the workspace; pill 999px only",
+    "buttonGeometry": "Filled rounded rectangles, minimum 44px tall; exactly one ac",
+    "surfaceTreatment": "Cards are flat fills one tone step off the wine-black ground",
+    "backgroundTexture": "None — flat committed ground; the only texture is the code-d",
+    "dataDisplay": "Comparison rows as a real table at desktop, labelled cards o",
+    "iconLanguage": "Sparse 2px-stroke line marks in the palette text colour, onl",
+    "sectionSequence": [
+      "tool",
+      "how-it-works",
+      "use-cases",
+      "closing"
+    ],
+    "density": "comfortable",
+    "motion": "subtle",
+    "motionMotifs": [
+      "karaoke sweep: a caption pill's current word fills in yellow",
+      "control transitions 150ms ease with a 0.97 press scale on th",
+      "result pills enter with a short translate-and-fade once thei"
+    ],
+    "typeScale": 1.35,
+    "headingWeight": 700,
+    "headingCase": "none",
+    "contentMeasure": 68,
+    "maxWidth": 1120,
+    "colors": {
+      "background": "#170b10",
+      "surface": "#221219",
+      "text": "#f7eef2",
+      "accent": "#ffd23f",
+      "secondary": "#6fd7b9",
+      "gradient": {
+        "angle": 150,
+        "from": "#332316",
+        "to": "#5d471e"
+      },
+      "font": "'Instrument Sans',system-ui,-apple-system,sans-serif",
+      "headingFont": "'Space Grotesk','Instrument Sans',system-ui,sans-serif"
     },
-    "headingTracking": "-0.01em",
-    "displayFloorBoost": 1.1,
-    "textureOpacity": 0,
-    "motion": {
-      "duration": 0.8,
-      "distance": 1,
-      "ease": "cubic-bezier(0.3,0,0.2,1)"
+    "variantDefaults": {
+      "hero": "Left-aligned display headline on the committed field, one le",
+      "tool": "One bounded surface card; every control of the job lives ins",
+      "cards": "Flat tone-step blocks, headings at text size, no icon tiles",
+      "input": "Surface-raised box with a visible edge at 3:1, 44px tall",
+      "select": "Same family as inputs with appearance:none and a drawn caret",
+      "upload": "A bordered dropzone with a visible edge, a Choose video butt"
+    },
+    "aestheticDirection": "karaoke field",
+    "customDialect": {
+      "space": {
+        "related": 1,
+        "group": 1.1,
+        "section": 1.15
+      },
+      "headingTracking": "-0.01em",
+      "displayFloorBoost": 1.1,
+      "textureOpacity": 0,
+      "motion": {
+        "duration": 0.8,
+        "distance": 1,
+        "ease": "cubic-bezier(0.3,0,0.2,1)"
+      }
+    },
+    "firstScreenBrief": "",
+    "brandVoice": {
+      "headline": "Captions ready before the unmute.",
+      "lede": "Drop in a video and leave with a captioned 720p MP4 and SRT, VTT, TXT files — free, no watermark."
+    },
+    "signatureObject": "",
+    "subjectInventory": []
+  },
+  "composition": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "tool",
+          "emphasis": "lead",
+          "capability": "caption-generator"
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 8,
+              "children": [
+                {
+                  "type": "prose",
+                  "variant": "document column: h1, heroText and body sections of the route",
+                  "collapse": "stack"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "cards",
+          "variant": "legal summary cards: the route's key sections restated one l",
+          "collapse": "stack"
+        },
+        {
+          "type": "footer"
+        }
+      ]
     }
   },
-  "firstScreenBrief": "",
-  "brandVoice": {
-    "headline": "Captions ready before the unmute.",
-    "lede": "Drop in a video and leave with a captioned 720p MP4 and SRT, VTT, TXT files — free, no watermark."
-  },
-  "signatureObject": "",
-  "subjectInventory": []
-},
-  "composition": {
-  "root": {
-    "type": "shell",
-    "children": [
-      {
-        "type": "nav"
-      },
-      {
-        "type": "tool",
-        "emphasis": "lead",
-        "capability": "caption-generator"
-      },
-      {
-        "type": "row",
+  "routeCompositions": {
+    "/": {
+      "root": {
+        "type": "shell",
         "children": [
           {
-            "type": "group",
-            "span": 8,
+            "type": "nav"
+          },
+          {
+            "type": "row",
             "children": [
               {
-                "type": "prose",
-                "variant": "document column: h1, heroText and body sections of the route",
+                "type": "hero",
+                "variant": "two-line display headline with one word carried on a caption",
+                "emphasis": "lead",
                 "collapse": "stack"
               }
             ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "tool",
+                "variant": "one bounded surface card holding dropzone, style chips, prim",
+                "source": "tool",
+                "label": "Caption workspace",
+                "collapse": "stack",
+                "capability": "caption-generator",
+                "motion": "result captions enter as pills whose current word fills in y"
+              }
+            ]
+          },
+          {
+            "type": "footer"
           }
         ]
-      },
-      {
-        "type": "cards",
-        "variant": "legal summary cards: the route's key sections restated one l",
-        "collapse": "stack"
-      },
-      {
-        "type": "footer"
       }
-    ]
-  }
-},
-  "routeCompositions": {
-  "/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "row",
-          "children": [
-            {
-              "type": "hero",
-              "variant": "two-line display headline with one word carried on a caption",
-              "emphasis": "lead",
-              "collapse": "stack"
-            }
-          ]
-        },
-        {
-          "type": "row",
-          "children": [
-            {
-              "type": "tool",
-              "variant": "one bounded surface card holding dropzone, style chips, prim",
-              "source": "tool",
-              "label": "Caption workspace",
-              "collapse": "stack",
-              "capability": "caption-generator",
-              "motion": "result captions enter as pills whose current word fills in y"
-            }
-          ]
-        },
-        {
-          "type": "footer"
-        }
-      ]
+    },
+    "/pricing/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "variant": "short headline and lede with the billing toggle question ans",
+            "emphasis": "lead",
+            "collapse": "stack"
+          },
+          {
+            "type": "group",
+            "source": "comparison",
+            "children": [
+              {
+                "type": "table",
+                "variant": "labelled comparison rows; on phone each row becomes a labell",
+                "source": "comparison",
+                "mobilePresentation": "cards"
+              }
+            ]
+          },
+          {
+            "type": "faq",
+            "variant": "billing, cancelling and refunds questions, one per row",
+            "collapse": "stack"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/contact/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "variant": "h1 and one line pointing at the form beside it",
+            "emphasis": "lead",
+            "collapse": "stack"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 7,
+                "children": [
+                  {
+                    "type": "cards",
+                    "variant": "four message-kind blocks at text size, no icons",
+                    "source": "what-to-write",
+                    "collapse": "stack"
+                  },
+                  {
+                    "type": "prose",
+                    "source": "what-we-cannot-help",
+                    "collapse": "stack"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 5,
+                "sticky": true,
+                "children": [
+                  {
+                    "type": "form",
+                    "variant": "one bounded surface card: name, email, topic select, message",
+                    "collapse": "stack",
+                    "capability": "contact-form",
+                    "children": [
+                      {
+                        "type": "input",
+                        "label": "Your name",
+                        "name": "name",
+                        "required": true
+                      },
+                      {
+                        "type": "input",
+                        "label": "Email",
+                        "name": "email",
+                        "required": true,
+                        "inputType": "email"
+                      },
+                      {
+                        "type": "select",
+                        "label": "What is this about",
+                        "name": "topic",
+                        "required": true,
+                        "options": [
+                          "A result that looks wrong",
+                          "A missing format or feature",
+                          "A paid plan or billing question",
+                          "A privacy or deletion request"
+                        ]
+                      },
+                      {
+                        "type": "textarea",
+                        "label": "Your message",
+                        "name": "message",
+                        "required": true
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
     }
   },
-  "/pricing/": {
-    "root": {
-      "type": "shell",
-      "children": [
+  "capabilities": [
+    {
+      "id": "contact-form",
+      "title": "Send a message",
+      "summary": "Collects the contact form message, trims it, and delivers it to the site owner's monitored inbox with an on-page confirmation.",
+      "operation": "text-transform",
+      "params": {
+        "pipeline": [
+          "trim"
+        ]
+      },
+      "execution": "client",
+      "privacy": "in-browser",
+      "privacyNote": "The message and reply address are read by the site owner only.",
+      "inputs": [
         {
-          "type": "nav"
+          "id": "name",
+          "kind": "text",
+          "label": "Your name",
+          "required": true
         },
         {
-          "type": "hero",
-          "variant": "short headline and lede with the billing toggle question ans",
-          "emphasis": "lead",
-          "collapse": "stack"
+          "id": "email",
+          "kind": "text",
+          "label": "Email",
+          "required": true
         },
         {
-          "type": "group",
-          "source": "comparison",
-          "children": [
-            {
-              "type": "table",
-              "variant": "labelled comparison rows; on phone each row becomes a labell",
-              "source": "comparison",
-              "mobilePresentation": "cards"
-            }
-          ]
-        },
-        {
-          "type": "faq",
-          "variant": "billing, cancelling and refunds questions, one per row",
-          "collapse": "stack"
-        },
-        {
-          "type": "footer"
+          "id": "message",
+          "kind": "text",
+          "label": "Your message",
+          "required": true
         }
+      ],
+      "outputs": [
+        {
+          "kind": "text",
+          "label": "Confirmation that the message was sent"
+        }
+      ],
+      "states": {
+        "idle": "Empty labelled fields; the send button reads 'Send message'.",
+        "working": "The button shows a sending state and stops double submits.",
+        "success": "An inline success line confirms the message was sent.",
+        "error": "An inline error names what to fix; the typed message stays.",
+        "empty": "No status line before the first submit."
+      },
+      "validation": [
+        {
+          "id": "email",
+          "rule": "a valid email address",
+          "message": "Add the email we should reply to."
+        }
+      ],
+      "limits": {
+        "maxInputBytes": 20000,
+        "notes": "Plain text message up to a few thousand characters."
+      },
+      "telemetry": [
+        "contact-form-run"
       ]
     }
-  },
-  "/contact/": {
-    "root": {
-      "type": "shell",
-      "children": [
+  ],
+  "toolSpecs": [
+    {
+      "id": "caption-generator",
+      "title": "Caption my video",
+      "jtbd": "Decodes the uploaded video entirely in the visitor's browser, transcribes its speech with an on-device speech-to-text model, builds timed captions from the transcript, and exports a 720p burned-in MP4 with no watermark plus SRT, VTT and TXT",
+      "inputs": [
         {
-          "type": "nav"
+          "id": "video",
+          "kind": "file",
+          "label": "Your video",
+          "required": true,
+          "typical": {
+            "kind": "video",
+            "profile": "a vertical 1-10 minute 1080p MP4 talking-head clip, 20-300 MB"
+          }
         },
         {
-          "type": "hero",
-          "variant": "h1 and one line pointing at the form beside it",
-          "emphasis": "lead",
-          "collapse": "stack"
-        },
-        {
-          "type": "row",
-          "children": [
+          "id": "style",
+          "kind": "select",
+          "label": "Caption style",
+          "options": [
             {
-              "type": "group",
-              "span": 7,
-              "children": [
-                {
-                  "type": "cards",
-                  "variant": "four message-kind blocks at text size, no icons",
-                  "source": "what-to-write",
-                  "collapse": "stack"
-                },
-                {
-                  "type": "prose",
-                  "source": "what-we-cannot-help",
-                  "collapse": "stack"
-                }
-              ]
+              "value": "clean",
+              "label": "Clean"
             },
             {
-              "type": "group",
-              "span": 5,
-              "sticky": true,
-              "children": [
-                {
-                  "type": "form",
-                  "variant": "one bounded surface card: name, email, topic select, message",
-                  "collapse": "stack",
-                  "capability": "contact-form",
-                  "children": [
-                    {
-                      "type": "input",
-                      "label": "Your name",
-                      "name": "name",
-                      "required": true
-                    },
-                    {
-                      "type": "input",
-                      "label": "Email",
-                      "name": "email",
-                      "required": true,
-                      "inputType": "email"
-                    },
-                    {
-                      "type": "select",
-                      "label": "What is this about",
-                      "name": "topic",
-                      "required": true,
-                      "options": [
-                        "A result that looks wrong",
-                        "A missing format or feature",
-                        "A paid plan or billing question",
-                        "A privacy or deletion request"
-                      ]
-                    },
-                    {
-                      "type": "textarea",
-                      "label": "Your message",
-                      "name": "message",
-                      "required": true
-                    }
-                  ]
-                }
-              ]
+              "value": "karaoke",
+              "label": "Karaoke word pop"
+            },
+            {
+              "value": "classic-yellow",
+              "label": "Classic yellow"
+            },
+            {
+              "value": "bold-outline",
+              "label": "Bold outline"
+            },
+            {
+              "value": "emoji",
+              "label": "Emoji hype"
+            },
+            {
+              "value": "neon",
+              "label": "Neon"
+            },
+            {
+              "value": "minimal-box",
+              "label": "Minimal box"
             }
+          ]
+        }
+      ],
+      "output": {
+        "label": "Captioned video and subtitle files",
+        "description": "A captioned preview strip of timed caption pills inside the workspace card with an inline player, plus four download actions: the 720p burned-in MP4 (no watermark) and the SRT, VTT and TXT files, each"
+      },
+      "acceptance": [
+        {
+          "id": "run-and-export",
+          "given": {
+            "style": "clean"
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "0:02"
+            }
+          ],
+          "files": {
+            "video": {
+              "base64": "AAAAGGZ0eXBpc29t",
+              "mimeType": "video/mp4",
+              "name": "shipsite-test-video.mp4"
+            }
+          },
+          "steps": [
+            "s3"
           ]
         },
         {
-          "type": "footer"
+          "id": "corrupt-file",
+          "given": {
+            "style": "clean"
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "could not be opened"
+            }
+          ],
+          "files": {
+            "video": {
+              "base64": "dGhpcyBpcyBub3QgYSB2aWRlbw==",
+              "mimeType": "video/mp4",
+              "name": "broken.mp4"
+            }
+          },
+          "expectedState": "error"
         }
-      ]
+      ],
+      "execution": "client",
+      "privacy": "in-browser",
+      "privacyNote": "Decoding, transcription and export all run in the browser using an on-device speech model loaded from the page; nothing is uploaded. The platform's test video (2 s, 160x90, no sound) is replaced for a"
     }
-  }
-},
-  "capabilities": [
-  {
-    "id": "contact-form",
-    "title": "Send a message",
-    "summary": "Collects the contact form message, trims it, and delivers it to the site owner's monitored inbox with an on-page confirmation.",
-    "operation": "text-transform",
-    "params": {
-      "pipeline": [
-        "trim"
-      ]
-    },
-    "execution": "client",
-    "privacy": "in-browser",
-    "privacyNote": "The message and reply address are read by the site owner only.",
-    "inputs": [
-      {
-        "id": "name",
-        "kind": "text",
-        "label": "Your name",
-        "required": true
-      },
-      {
-        "id": "email",
-        "kind": "text",
-        "label": "Email",
-        "required": true
-      },
-      {
-        "id": "message",
-        "kind": "text",
-        "label": "Your message",
-        "required": true
-      }
+  ],
+  "runtimeRequirements": {
+    "requiresCapability": true,
+    "requiredCapabilityOperations": [
+      "file-transform"
     ],
-    "outputs": [
-      {
-        "kind": "text",
-        "label": "Confirmation that the message was sent"
-      }
-    ],
-    "states": {
-      "idle": "Empty labelled fields; the send button reads 'Send message'.",
-      "working": "The button shows a sending state and stops double submits.",
-      "success": "An inline success line confirms the message was sent.",
-      "error": "An inline error names what to fix; the typed message stays.",
-      "empty": "No status line before the first submit."
-    },
-    "validation": [
-      {
-        "id": "email",
-        "rule": "a valid email address",
-        "message": "Add the email we should reply to."
-      }
-    ],
-    "limits": {
-      "maxInputBytes": 20000,
-      "notes": "Plain text message up to a few thousand characters."
-    },
-    "telemetry": [
-      "contact-form-run"
-    ]
-  }
-],
-  "toolSpecs": [
-  {
-    "id": "caption-generator",
-    "title": "Caption my video",
-    "jtbd": "Decodes the uploaded video entirely in the visitor's browser, transcribes its speech with an on-device speech-to-text model, builds timed captions from the transcript, and exports a 720p burned-in MP4 with no watermark plus SRT, VTT and TXT",
-    "inputs": [
-      {
-        "id": "video",
-        "kind": "file",
-        "label": "Your video",
-        "required": true,
-        "typical": {
-          "kind": "video",
-          "profile": "a vertical 1-10 minute 1080p MP4 talking-head clip, 20-300 MB"
-        }
-      },
-      {
-        "id": "style",
-        "kind": "select",
-        "label": "Caption style",
-        "options": [
-          {
-            "value": "clean",
-            "label": "Clean"
-          },
-          {
-            "value": "karaoke",
-            "label": "Karaoke word pop"
-          },
-          {
-            "value": "classic-yellow",
-            "label": "Classic yellow"
-          },
-          {
-            "value": "bold-outline",
-            "label": "Bold outline"
-          },
-          {
-            "value": "emoji",
-            "label": "Emoji hype"
-          },
-          {
-            "value": "neon",
-            "label": "Neon"
-          },
-          {
-            "value": "minimal-box",
-            "label": "Minimal box"
-          }
-        ]
-      }
-    ],
-    "output": {
-      "label": "Captioned video and subtitle files",
-      "description": "A captioned preview strip of timed caption pills inside the workspace card with an inline player, plus four download actions: the 720p burned-in MP4 (no watermark) and the SRT, VTT and TXT files, each"
-    },
-    "acceptance": [
-      {
-        "id": "run-and-export",
-        "given": {
-          "style": "clean"
-        },
-        "expect": [
-          {
-            "kind": "contains",
-            "value": "0:02"
-          }
-        ],
-        "files": {
-          "video": {
-            "base64": "AAAAGGZ0eXBpc29t",
-            "mimeType": "video/mp4",
-            "name": "shipsite-test-video.mp4"
-          }
-        },
-        "steps": [
-          "s3"
-        ]
-      },
-      {
-        "id": "corrupt-file",
-        "given": {
-          "style": "clean"
-        },
-        "expect": [
-          {
-            "kind": "contains",
-            "value": "could not be opened"
-          }
-        ],
-        "files": {
-          "video": {
-            "base64": "dGhpcyBpcyBub3QgYSB2aWRlbw==",
-            "mimeType": "video/mp4",
-            "name": "broken.mp4"
-          }
-        },
-        "expectedState": "error"
-      }
-    ],
-    "execution": "client",
-    "privacy": "in-browser",
-    "privacyNote": "Decoding, transcription and export all run in the browser using an on-device speech model loaded from the page; nothing is uploaded. The platform's test video (2 s, 160x90, no sound) is replaced for a"
-  }
-],
-  "runtimeRequirements": {"requiresCapability":true,"requiredCapabilityOperations":["file-transform"],"requiresAuth":true,"requiresBilling":false},
+    "requiresAuth": true,
+    "requiresBilling": false
+  },
   "publicSalesAllowed": false,
-  "freeFirstLaunch": {"reason":"no_domain","deferred":["own_domain","google_sign_in","payment_platform"]},
-  "runtimePrivacy": {"analytics":"aggregate","requiresConsent":false},
+  "runtimePrivacy": {
+    "analytics": "aggregate",
+    "requiresConsent": false
+  },
   "demandSelectionHash": "ec7db013e5972a4f11c0f6e82e23e6d1d11294e875178b5636f859d73fd07460",
   "assetPlan": [
-  {
-    "path": "/images/hero-creator-vertical.png",
-    "subject": "A creator filming themselves talking to a phone on a small tripod in daylight, vertical framing on the phone screen",
-    "purpose": "",
-    "alt": "A creator records a vertical talking-head video on a phone mounted on a tripod",
-    "source": "https://images.pexels.com/photos/7670099/pexels-photo-7670099.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-    "sourcePage": "https://www.pexels.com/photo/woman-using-a-cellphone-7670099/",
-    "license": "pexels-license",
-    "attribution": "Polina Tankilevitch via Pexels",
-    "kind": "decorative",
-    "role": "hero-subject",
-    "route": "/",
-    "sectionId": null,
-    "recordKey": null,
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null,
-    "treatment": "Set as the home's closing wide photograph: full content width, rounded corners, a one-line caption; quiet, never on the first screen."
-  },
-  {
-    "path": "/images/muted-commute-phone.png",
-    "subject": "A commuter watching a phone video with subtitles visible, on a train by a window",
-    "purpose": "",
-    "alt": "A commuter watches a subtitled video on a phone by a train window",
-    "source": "https://images.pexels.com/photos/38274163/pexels-photo-38274163.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-    "sourcePage": "https://www.pexels.com/photo/traveling-by-train-with-scenic-phone-display-38274163/",
-    "license": "pexels-license",
-    "attribution": "GURYAN via Pexels",
-    "kind": "decorative",
-    "role": "section-media",
-    "route": "/",
-    "sectionId": "use-cases",
-    "recordKey": null,
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null,
-    "treatment": "Tall quiet column beside the use-case cards, rounded corners, one-line caption naming the muted-commute habit"
-  },
-  {
-    "path": "/images/editing-desk-night.png",
-    "subject": "A laptop on a desk at night running a video edit, warm screen light in a dim room",
-    "purpose": "",
-    "alt": "A dim desk at night with a laptop mid video edit",
-    "source": "https://images.pexels.com/photos/11025646/pexels-photo-11025646.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-    "sourcePage": "https://www.pexels.com/photo/black-and-white-photo-of-home-office-space-with-laptop-and-computer-11025646/",
-    "license": "pexels-license",
-    "attribution": "Amar Preciado via Pexels",
-    "kind": "decorative",
-    "role": "section-media",
-    "route": "/",
-    "sectionId": "how-it-works",
-    "recordKey": null,
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null,
-    "treatment": "Tall quiet column beside the four steps, rounded corners, one-line caption"
-  },
-  {
-    "path": "/images/creator-export-phone.png",
-    "subject": "A creator smiling at a phone showing a finished post, indoor evening light",
-    "purpose": "",
-    "alt": "A creator smiles at a phone showing a finished video post",
-    "source": "https://images.pexels.com/photos/13929180/pexels-photo-13929180.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-    "sourcePage": "https://www.pexels.com/photo/smiling-woman-taking-selfie-13929180/",
-    "license": "pexels-license",
-    "attribution": "Mizuno K via Pexels",
-    "kind": "decorative",
-    "role": "gallery-media",
-    "route": "/",
-    "sectionId": null,
-    "recordKey": null,
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null,
-    "treatment": "Paired with the closing photograph as a two-image band with captions, rounded corners"
-  },
-  {
-    "path": "/images/entities/cmp-speed.svg",
-    "subject": "Speed",
-    "purpose": "",
-    "alt": "Speed",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "cmp-speed",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/cmp-resolution.svg",
-    "subject": "Burned-in export",
-    "purpose": "",
-    "alt": "Burned-in export",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "cmp-resolution",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/cmp-length.svg",
-    "subject": "Video length",
-    "purpose": "",
-    "alt": "Video length",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "cmp-length",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/cmp-minutes.svg",
-    "subject": "Server transcription minutes",
-    "purpose": "",
-    "alt": "Server transcription minutes",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "cmp-minutes",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/cmp-watermark.svg",
-    "subject": "Watermark",
-    "purpose": "",
-    "alt": "Watermark",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "cmp-watermark",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/cmp-downloads.svg",
-    "subject": "Caption downloads",
-    "purpose": "",
-    "alt": "Caption downloads",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "cmp-downloads",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  }
-],
+    {
+      "path": "/images/hero-creator-vertical.png",
+      "subject": "A creator filming themselves talking to a phone on a small tripod in daylight, vertical framing on the phone screen",
+      "purpose": "",
+      "alt": "A creator records a vertical talking-head video on a phone mounted on a tripod",
+      "source": "https://images.pexels.com/photos/7670099/pexels-photo-7670099.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/woman-using-a-cellphone-7670099/",
+      "license": "pexels-license",
+      "attribution": "Polina Tankilevitch via Pexels",
+      "kind": "decorative",
+      "role": "hero-subject",
+      "route": "/",
+      "sectionId": null,
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "Set as the home's closing wide photograph: full content width, rounded corners, a one-line caption; quiet, never on the first screen."
+    },
+    {
+      "path": "/images/muted-commute-phone.png",
+      "subject": "A commuter watching a phone video with subtitles visible, on a train by a window",
+      "purpose": "",
+      "alt": "A commuter watches a subtitled video on a phone by a train window",
+      "source": "https://images.pexels.com/photos/38274163/pexels-photo-38274163.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/traveling-by-train-with-scenic-phone-display-38274163/",
+      "license": "pexels-license",
+      "attribution": "GURYAN via Pexels",
+      "kind": "decorative",
+      "role": "section-media",
+      "route": "/",
+      "sectionId": "use-cases",
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "Tall quiet column beside the use-case cards, rounded corners, one-line caption naming the muted-commute habit"
+    },
+    {
+      "path": "/images/editing-desk-night.png",
+      "subject": "A laptop on a desk at night running a video edit, warm screen light in a dim room",
+      "purpose": "",
+      "alt": "A dim desk at night with a laptop mid video edit",
+      "source": "https://images.pexels.com/photos/11025646/pexels-photo-11025646.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/black-and-white-photo-of-home-office-space-with-laptop-and-computer-11025646/",
+      "license": "pexels-license",
+      "attribution": "Amar Preciado via Pexels",
+      "kind": "decorative",
+      "role": "section-media",
+      "route": "/",
+      "sectionId": "how-it-works",
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "Tall quiet column beside the four steps, rounded corners, one-line caption"
+    },
+    {
+      "path": "/images/creator-export-phone.png",
+      "subject": "A creator smiling at a phone showing a finished post, indoor evening light",
+      "purpose": "",
+      "alt": "A creator smiles at a phone showing a finished video post",
+      "source": "https://images.pexels.com/photos/13929180/pexels-photo-13929180.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/smiling-woman-taking-selfie-13929180/",
+      "license": "pexels-license",
+      "attribution": "Mizuno K via Pexels",
+      "kind": "decorative",
+      "role": "gallery-media",
+      "route": "/",
+      "sectionId": null,
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "Paired with the closing photograph as a two-image band with captions, rounded corners"
+    },
+    {
+      "path": "/images/entities/cmp-speed.svg",
+      "subject": "Speed",
+      "purpose": "",
+      "alt": "Speed",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "cmp-speed",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/cmp-resolution.svg",
+      "subject": "Burned-in export",
+      "purpose": "",
+      "alt": "Burned-in export",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "cmp-resolution",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/cmp-length.svg",
+      "subject": "Video length",
+      "purpose": "",
+      "alt": "Video length",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "cmp-length",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/cmp-minutes.svg",
+      "subject": "Server transcription minutes",
+      "purpose": "",
+      "alt": "Server transcription minutes",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "cmp-minutes",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/cmp-watermark.svg",
+      "subject": "Watermark",
+      "purpose": "",
+      "alt": "Watermark",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "cmp-watermark",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/cmp-downloads.svg",
+      "subject": "Caption downloads",
+      "purpose": "",
+      "alt": "Caption downloads",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "cmp-downloads",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    }
+  ],
   "recipeCss": ":root{--background:#170b10;--surface:#221219;--surface-raised:#2c1822;--surface-deep:#38202c;--text:#f7eef2;--text-dim:#c9b6bd;--accent:#ffd23f;--accent-ink:#241303;--secondary:#6fd7b9;--radius-card:14px;--radius-pill:999px;--step-0:1rem;--step-1:1.25rem;--step-2:1.6rem;--step-3:2.4rem;--step-4:3.6rem;--measure:68ch;--container:1120px;--space-1:8px;--space-2:16px;--space-3:24px;--space-4:40px;--space-5:64px}html{background:var(--background);color:var(--text);font-family:'Instrument Sans',system-ui,sans-serif;font-size:17px;line-height:1.6}h1,h2,h3{font-family:'Space Grotesk','Instrument Sans',sans-serif;font-weight:700;letter-spacing:-0.01em;text-wrap:balance}p,li,figcaption{text-wrap:pretty}.prose{max-width:var(--measure)}.karaoke-word{background:var(--accent);color:var(--accent-ink);border-radius:6px;padding:0 .18em;-webkit-box-decoration-break:clone;box-decoration-break:clone}a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:2px}button,.button{min-height:44px;border-radius:10px;transition:transform .15s ease,background-color .15s ease,border-color .15s ease,box-shadow .15s ease}.button-primary{background:var(--accent);color:var(--accent-ink);font-weight:600}.button-primary:hover{background:#ffc61a}.button-primary:active{transform:scale(.97);background:#f0b80a}.button-primary[aria-disabled='true']{background:color-mix(in srgb,var(--accent) 28%,var(--surface));color:color-mix(in srgb,var(--accent-ink) 55%,var(--surface));cursor:not-allowed}.button-secondary{background:transparent;color:var(--text);border:2px solid color-mix(in srgb,var(--text) 45%,var(--surface))}.button-secondary:hover{border-color:var(--accent);background:var(--surface-raised)}.button-secondary:active{background:var(--surface-deep);border-color:var(--accent)}.chip{background:#2c1822;color:var(--text);border:2px solid transparent;border-radius:999px;min-height:36px;padding:0 14px}.chip:hover{background:var(--surface-deep);border-color:var(--accent);color:var(--text)}.chip:active{background:#452b3a;border-color:var(--accent)}.chip.selected{background:var(--accent);color:var(--accent-ink)}.dl{background:var(--surface);color:var(--text);border:1.5px solid color-mix(in srgb,var(--text) 40%,var(--surface))}.dl:hover{background:var(--surface-raised);border:2px solid var(--accent)}.dl:active{background:var(--background);border:2px solid var(--accent)}.dropzone{border:2px dashed color-mix(in srgb,var(--text) 35%,var(--surface));border-radius:var(--radius-card);min-height:44px}.dropzone.drag-over{border-color:var(--accent);background:var(--surface-raised)}[data-state='done'] .result-enter{animation:result-in .3s cubic-bezier(0.3,0,0.2,1) both}@keyframes result-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}@media (prefers-reduced-motion:reduce){[data-state='done'] .result-enter{animation:none;opacity:1;transform:none}}table{border-collapse:collapse;width:100%}th,td{padding:12px 16px;text-align:left;font-variant-numeric:tabular-nums}.fine{font-size:13px}input,select,textarea{background:var(--surface-raised);border:1px solid color-mix(in srgb,var(--text) 40%,var(--surface));border-radius:10px;min-height:44px;color:var(--text)}@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}[data-state='done'] .result-enter{animation:none;opacity:1;transform:none}}",
   "qualityContractVersion": "site-factory-v2.1@2.1.0",
   "runtimeCapabilityTruth": {
-  "executableCapabilityIds": [
-    "contact-form",
-    "caption-generator"
+    "executableCapabilityIds": [
+      "contact-form",
+      "caption-generator"
+    ],
+    "authE2E": false,
+    "billingE2E": false,
+    "backendMode": "WORKER_REQUIRED"
+  },
+  "fontLinks": [
+    "https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;700&display=swap",
+    "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;700&display=swap"
   ],
-  "authE2E": false,
-  "billingE2E": false,
-  "backendMode": "WORKER_REQUIRED"
-},
-  "fontLinks": ["https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;700&display=swap","https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;700&display=swap"],
   "ogImage": "/images/hero-creator-vertical.png",
   "brandLogo": "/brand/logo.svg",
   "footerGroups": [
-  {
-    "title": "Product",
-    "links": [
-      {
-        "label": "Caption Generator",
-        "href": "/"
-      },
-      {
-        "label": "Pricing",
-        "href": "/pricing/"
-      },
-      {
-        "label": "Contact",
-        "href": "/contact/"
-      }
-    ]
-  },
-  {
-    "title": "Legal",
-    "links": [
-      {
-        "label": "Privacy Policy",
-        "href": "/privacy/"
-      },
-      {
-        "label": "Terms of Service",
-        "href": "/terms/"
-      },
-      {
-        "label": "Refund Policy",
-        "href": "/refund-policy/"
-      }
+    {
+      "title": "Product",
+      "links": [
+        {
+          "label": "Caption Generator",
+          "href": "/"
+        },
+        {
+          "label": "Pricing",
+          "href": "/pricing/"
+        },
+        {
+          "label": "Contact",
+          "href": "/contact/"
+        }
+      ]
+    },
+    {
+      "title": "Legal",
+      "links": [
+        {
+          "label": "Privacy Policy",
+          "href": "/privacy/"
+        },
+        {
+          "label": "Terms of Service",
+          "href": "/terms/"
+        },
+        {
+          "label": "Refund Policy",
+          "href": "/refund-policy/"
+        }
+      ]
+    }
+  ],
+  "footerNote": "Auto Captions Caption Generator is an independent site run by its owner and is not affiliated with TikTok, Instagram, YouTube, CapCut or any caption tool named on this site. Automatic captions can mishear words — review them before you publish.",
+  "freeFirstLaunch": {
+    "reason": "no_domain",
+    "deferred": [
+      "own_domain",
+      "google_sign_in",
+      "payment_platform"
     ]
   }
-],
-  "footerNote": "Auto Captions Caption Generator is an independent site run by its owner and is not affiliated with TikTok, Instagram, YouTube, CapCut or any caption tool named on this site. Automatic captions can mishear words — review them before you publish."
 }
