@@ -5,6 +5,19 @@
 // text (no raw JSON to a visitor's click).
 const MAX_BODY = 4000;
 
+// The table shipsite_events needs. It is created by migrations/0002_events.sql;
+// this idempotent guard covers a fresh local state (wrangler dev, the build
+// check's own dev server) whose D1 has no migrations applied yet.
+let schemaReady = false;
+async function ensureSchema(db) {
+  if (schemaReady) return;
+  await db.batch([
+    db.prepare("CREATE TABLE IF NOT EXISTS shipsite_events (id INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT NOT NULL, path TEXT NOT NULL DEFAULT '/', props TEXT NOT NULL DEFAULT '{}', ip TEXT NOT NULL DEFAULT '', created_at INTEGER NOT NULL)"),
+    db.prepare("CREATE INDEX IF NOT EXISTS idx_events_name_time ON shipsite_events (name, created_at)"),
+  ]);
+  schemaReady = true;
+}
+
 function json(data, status = 200) {
   return new Response(JSON.stringify(data), {
     status,
@@ -43,6 +56,7 @@ export async function handleEvents(request, env) {
   }
   const ip = request.headers.get("CF-Connecting-IP") ?? "unknown";
   try {
+    await ensureSchema(env.DB);
     await env.DB
       .prepare("INSERT INTO shipsite_events (name, path, props, ip, created_at) VALUES (?, ?, ?, ?, ?)")
       .bind(name, path, JSON.stringify(props), ip, ts)

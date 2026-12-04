@@ -1041,7 +1041,8 @@ a:hover { color: var(--accent); }
 }
 .faq-item dt { font-weight: 600; margin: 0 0 6px; }
 .faq-item dd { margin: 0; color: var(--text-muted); font-size: 0.95rem; }
-.faq-item dd a { color: var(--accent); }
+.faq-item dd a { color: var(--accent); text-decoration: underline; }
+.point-list li a, .section-body a, .table-note a { text-decoration: underline; }
 .faq-question {
   display: flex;
   align-items: center;
