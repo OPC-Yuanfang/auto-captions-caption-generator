@@ -3,6 +3,8 @@
 // owns <html>/<head>, but Next 16 hoists imported stylesheets into the
 // rendered head via React's stylesheet precedence, so the link lands beside
 // the site's recipe sheet.
+import "@fontsource-variable/instrument-sans";
+import "@fontsource-variable/space-grotesk";
 import "./globals.css";
 
 export const metadata = {

@@ -60,7 +60,8 @@
           {
             "cells": [
               "Speed",
-              "Your device — the wait grows with video length"
+              "Your device — the wait grows with video length",
+              "Our server — minutes, not the video's length"
             ],
             "status": "working",
             "recordKey": "cmp-speed",
@@ -69,7 +70,8 @@
           {
             "cells": [
               "Burned-in export",
-              "720p"
+              "720p",
+              "1080p"
             ],
             "status": "working",
             "recordKey": "cmp-resolution",
@@ -78,7 +80,8 @@
           {
             "cells": [
               "Video length",
-              "Up to 10 minutes"
+              "Up to 10 minutes",
+              "Up to 2 hours"
             ],
             "status": "working",
             "recordKey": "cmp-length",
@@ -87,7 +90,8 @@
           {
             "cells": [
               "Server transcription minutes",
-              "None — the browser tool is free"
+              "None — the browser tool is free",
+              "60 a month"
             ],
             "status": "working",
             "recordKey": "cmp-minutes",
@@ -96,6 +100,7 @@
           {
             "cells": [
               "Watermark",
+              "None",
               "None"
             ],
             "status": "working",
@@ -105,6 +110,7 @@
           {
             "cells": [
               "Caption downloads",
+              "SRT, VTT, TXT",
               "SRT, VTT, TXT"
             ],
             "status": "working",
