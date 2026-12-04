@@ -145,6 +145,54 @@ export const CAPTION_STYLES: CaptionStyleDef[] = [
     fill: "#170b10", color: "#ffffff", stroke: "transparent", strokeWidth: 0, uppercase: false,
     weight: "600", size: 0.052, position: "bottom", karaoke: false, sparkle: false,
   },
+  {
+    id: "karaoke-neon", label: "Karaoke neon", desc: "Word pop in bright green",
+    swatch: { background: "#39ff88", color: "#0d2620" },
+    fill: null, color: "#39ff88", stroke: "#0d2620", strokeWidth: 0.06, uppercase: false,
+    weight: "700", size: 0.056, position: "bottom", karaoke: true, sparkle: false,
+  },
+  {
+    id: "karaoke-box", label: "Karaoke bar", desc: "Word pop on a solid bar",
+    swatch: { background: "#170b10", color: "#ffd23f" },
+    fill: "#170b10", color: "#ffd23f", stroke: "transparent", strokeWidth: 0, uppercase: false,
+    weight: "700", size: 0.054, position: "bottom", karaoke: true, sparkle: false,
+  },
+  {
+    id: "podcast-quote", label: "Podcast quote", desc: "Soft box, rounded voice",
+    swatch: { background: "#f7eef2", color: "#4a2338" },
+    fill: "rgba(247,238,242,0.85)", color: "#170b10", stroke: "transparent", strokeWidth: 0, uppercase: false,
+    weight: "500", size: 0.05, position: "bottom", karaoke: false, sparkle: false,
+  },
+  {
+    id: "social-bold", label: "Social bold", desc: "Big centered, all caps",
+    swatch: { background: "#ff5c8a", color: "#ffffff" },
+    fill: null, color: "#ffffff", stroke: "#170b10", strokeWidth: 0.08, uppercase: true,
+    weight: "900", size: 0.07, position: "center", karaoke: false, sparkle: false,
+  },
+  {
+    id: "retro-vhs", label: "Retro VHS", desc: "Cyan mono on dark",
+    swatch: { background: "#27e7e1", color: "#0d2620" },
+    fill: "rgba(13,38,32,0.7)", color: "#27e7e1", stroke: "transparent", strokeWidth: 0, uppercase: true,
+    weight: "700", size: 0.05, position: "bottom", karaoke: false, sparkle: false,
+  },
+  {
+    id: "clean-box", label: "Clean box", desc: "White text on soft dark box",
+    swatch: { background: "rgba(23,11,16,0.6)", color: "#f7eef2" },
+    fill: "rgba(23,11,16,0.6)", color: "#ffffff", stroke: "transparent", strokeWidth: 0, uppercase: false,
+    weight: "600", size: 0.052, position: "bottom", karaoke: false, sparkle: false,
+  },
+  {
+    id: "sparkle-box", label: "Emoji bar pop", desc: "Centered caps with ✨",
+    swatch: { background: "#ffd23f", color: "#4a2338" },
+    fill: "rgba(23,11,16,0.55)", color: "#ffd23f", stroke: "transparent", strokeWidth: 0, uppercase: true,
+    weight: "800", size: 0.058, position: "center", karaoke: false, sparkle: true,
+  },
+  {
+    id: "warm-cream", label: "Warm cream", desc: "Cream serif-feel, bottom",
+    swatch: { background: "#f4d35e", color: "#170b10" },
+    fill: null, color: "#f4d35e", stroke: "#170b10", strokeWidth: 0.05, uppercase: false,
+    weight: "600", size: 0.054, position: "bottom", karaoke: false, sparkle: false,
+  },
 ];
 
 export const styleById = (id: string) =>
