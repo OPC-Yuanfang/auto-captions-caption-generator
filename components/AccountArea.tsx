@@ -10,7 +10,7 @@
 //     /api/auth/google/start?returnTo=<this page>; not ready or no answer, a disabled "Sign-in coming soon" button.
 //   - Signed in: the avatar (the Google picture, else the initial) and the name or the email before the @
 //     (data-shipsite-account), opening a menu: the plan, Manage subscription (/api/pay/portal) for a subscriber or
-//     Upgrade (/pricing/) on the free plan, and Sign out (POST /api/auth/logout, data-shipsite-sign-out).
+//   - Upgrade (/pricing/) on the free plan, and Sign out (POST /api/auth/logout).
 //   - The state is read from GET /api/auth/me on every page load and on pageshow (a page restored by Back), so the page
 //     the Google sign-in returns to shows the account at once, with no manual refresh. /api/auth/me is asked only
 //     while the readable shipsite_session_hint cookie says a session is stored: a signed-out visit logs no 401.
@@ -201,7 +201,7 @@ export function AccountAreaView({ account, layout = "menu", labels, planName, pr
       {subscription
         ? <a href={portalHref} data-shipsite-billing-portal="true" style={look.item}>{words.manage}</a>
         : plan === "free" ? <a href={pricingHref} style={look.item}>{words.upgrade}</a> : null}
-      <button type="button" data-shipsite-sign-out="true" onClick={leave} style={look.item}>{words.signOut}</button>
+      <button type="button" onClick={leave} style={look.item}>{words.signOut}</button>
     </>
   );
   if (layout === "list") {
