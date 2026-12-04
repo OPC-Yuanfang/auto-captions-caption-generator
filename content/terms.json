@@ -1,0 +1,40 @@
+{
+  "title": "Terms of Service – Auto Captions Caption Generator",
+  "description": "Terms for Auto Captions Caption Generator: captions in srt, vtt and txt formats, free on your device or with paid audio minutes in the cloud.",
+  "h1": "Terms of Service",
+  "heroText": "By using this site you agree to these terms. In short: caption videos you have the rights to; free captions run on your device, paid audio minutes come from your plan; the captions you generate are yours.",
+  "ctas": [
+    {
+      "label": "Use the caption generator",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "Read the refund policy",
+      "href": "/refund-policy/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "your-rights",
+      "title": "Videos you may caption",
+      "body": "Use the tool only on videos and audio you own or have permission to caption. The captions you generate from your own material belong to you. Do not use the site to transcribe other people's content without their permission."
+    },
+    {
+      "id": "the-service",
+      "title": "What the service does",
+      "body": "The site turns speech in your video into text captions with subtitle timing, downloadable in srt, vtt and txt formats. Free captions run on your own device and carry no watermark. Paid plans add cloud processing with a monthly allowance of audio minutes, and can apply animated caption styles. Captions make your videos more accessible to deaf and hard-of-hearing viewers, but automatic speech to text is not perfect: review the output before you publish it."
+    },
+    {
+      "id": "subscriptions",
+      "title": "Subscriptions and allowances",
+      "body": "Paid plans renew each month or year until cancelled. Your audio minute allowance resets at the start of each billing period and unused minutes do not roll over. When the allowance is used up you can wait for the reset or keep using the free device path."
+    },
+    {
+      "id": "availability",
+      "title": "Availability and liability",
+      "body": "The service is provided as is. We aim to keep it available and correct, but we do not promise it will be uninterrupted or error-free, and we are not liable for losses from captions you publish without checking. If a result looks wrong, tell us through the contact form and we will look at it."
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "title": "Contact Auto Captions Caption Generator",
+  "description": "Write to the team behind Auto Captions Caption Generator: a caption that looks wrong, a missing format, a billing question or a privacy request.",
+  "h1": "Contact us",
+  "heroText": "Send a message through the form on this page. Tell us what you were doing in the caption generator and what you expected, and we will read it and answer.",
+  "ctas": [
+    {
+      "label": "Open the caption generator",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "See plans and pricing",
+      "href": "/pricing/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-to-write",
+      "title": "What to write about",
+      "body": "Pick the kind of message below and include what it asks for, so we can act on it in one reply.",
+      "items": [
+        {
+          "title": "A result that looks wrong",
+          "body": "Include the video length, the language spoken, and the input and output you saw. Caption timing or a misheard word is fixed fastest with the file length and what the text should have said."
+        },
+        {
+          "title": "A missing format or feature",
+          "body": "If you need an export in srt, vtt or txt that the tool did not give, or a caption style you could not find such as animated captions, say where you looked and what you needed."
+        },
+        {
+          "title": "A paid plan or billing question",
+          "body": "Include the email address you paid with and roughly when. Questions about the Pro plan, audio minutes or a renewal go here."
+        },
+        {
+          "title": "A privacy or deletion request",
+          "body": "Say what you want removed and the account or email it belongs to. Audio you upload on a paid plan is deleted on request; see the privacy policy for what is stored."
+        }
+      ]
+    },
+    {
+      "id": "what-we-cannot-help",
+      "title": "What we cannot help with",
+      "body": "We cannot transcribe a file for you by email, edit captions in a video you already exported, or give legal advice on video accessibility rules. For those, run the tool on your file first; if the result is wrong, come back with the details above."
+    }
+  ]
+}

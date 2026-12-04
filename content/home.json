@@ -1,0 +1,151 @@
+{
+  "title": "Free Auto Caption Generator – No Watermark, In Your Browser",
+  "description": "Free auto caption generator in your browser: no sign-up, no watermark, 720p burned-in subtitles, SRT/VTT/TXT downloads. Pro: a faster server transcription and 1080p.",
+  "h1": "Free Auto Caption Generator",
+  "heroText": "Auto Captions Caption Generator is a free auto caption generator that runs in your browser. Drop in a video and timed captions appear on screen after a short wait that depends on your video's length — no sign-up, no watermark, and nothing is uploaded. Style the text and export the finished captions, or take the separate subtitle files into any editor. When you post weekly and want a faster server transcription with clean 1080p, [Pro starts at $9.99 a month](/pricing/).",
+  "ctas": [
+    {
+      "label": "Caption my video",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "See Pro plans",
+      "href": "/pricing/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "tool",
+      "title": "What the tool gives you",
+      "body": "The caption workspace is the first thing on this page: load a clip, watch the captions build, and leave with files you can post.",
+      "items": [
+        {
+          "title": "Caption styles and caption fonts",
+          "body": "Set the look before you export. The style and caption font you choose is exactly what renders into the burned-in MP4, so nothing has to be redone in an editor."
+        },
+        {
+          "title": "Burned-in subtitles or separate files",
+          "body": "Export a 720p MP4 with burned-in subtitles, or download an SRT file, a VTT file and a plain TXT transcript. Free results carry no watermark."
+        },
+        {
+          "title": "Runs on your device",
+          "body": "Transcription happens in your browser with no account. Your video is never uploaded, so a private or client clip stays on your machine."
+        },
+        {
+          "title": "Timing built for review",
+          "body": "Every caption is timed to the speech so subtitle timing stays in sync. Accuracy drops with heavy accents or loud background noise, so read the captions once before you publish."
+        }
+      ]
+    },
+    {
+      "id": "how-it-works",
+      "title": "How it works",
+      "body": "Four steps, one page, no install.",
+      "steps": [
+        {
+          "title": "Add your video",
+          "body": "Drop in a clip you have the rights to use. The free tier handles videos up to 10 minutes, with no sign-in and no count of how often you use it."
+        },
+        {
+          "title": "Watch the captions build",
+          "body": "The transcription runs entirely on your device, so a long talking-head clip takes a few minutes rather than seconds. A progress bar shows where it is; you can leave the tab open and come back."
+        },
+        {
+          "title": "Restyle and fix",
+          "body": "Read through the auto captions and correct any word the model heard differently. Change the caption style, position and font, then check how the text sits on the frame."
+        },
+        {
+          "title": "Export what you need",
+          "body": "Render burned-in subtitles into a 720p MP4, or save the SRT, VTT and TXT files for CapCut, Premiere or a YouTube caption track. Working with longer videos, 1080p or a deadline? [Pro covers those](/pricing/)."
+        }
+      ]
+    },
+    {
+      "id": "use-cases",
+      "title": "Who this is for",
+      "body": "Anyone who posts talking video and does not want to type subtitles by hand.",
+      "items": [
+        {
+          "title": "TikTok captions",
+          "body": "Most TikTok viewing starts with the sound off. TikTok captions keep the words on screen so the hook lands before anyone taps unmute, and styled text holds attention through the whole clip."
+        },
+        {
+          "title": "Reels and Shorts",
+          "body": "The same vertical video usually posts to more than one platform. One export covers Reels, Shorts and TikTok, so the caption step happens once, not three times."
+        },
+        {
+          "title": "Video accessibility",
+          "body": "Captions make a video usable for deaf and hard-of-hearing viewers and for anyone watching on a muted commute. They also make the spoken content searchable."
+        },
+        {
+          "title": "Talking-head and course videos",
+          "body": "Explainers, lessons and interviews carry the most speech, which is exactly where manual subtitle work hurts most. This is the job the tool is built around."
+        }
+      ]
+    },
+    {
+      "id": "closing",
+      "title": "Ready when your clip is",
+      "body": "Scroll back up, drop your video in, and walk away with postable captions."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Is this really free?",
+      "answer": "Yes. The free tier runs the whole job in your browser: auto captions with styles, a 720p burned-in export with no watermark, and SRT, VTT and TXT downloads. There is no sign-up and no daily limit on the browser tool. The only paid product is Pro, which adds server transcription for longer videos, 1080p export and speed."
+    },
+    {
+      "question": "How accurate are the captions?",
+      "answer": "Accuracy depends on the audio, not on a promise. Clear speech transcribes well; heavy accents, overlapping voices or loud background noise produce more corrections. Because every voice is different, plan one read-through before publishing — fixing a word in the editor takes seconds."
+    },
+    {
+      "question": "What is an SRT file?",
+      "answer": "An SRT file is a plain-text subtitle file that pairs each caption with its start and end time. Video editors, YouTube and most platforms accept SRT (and the similar VTT format), so you can attach captions to a video without rendering them into the picture."
+    },
+    {
+      "question": "Is my video uploaded anywhere?",
+      "answer": "On the free tier, no. Decoding, transcription and export all run on your device. Pro is the exception: it sends the extracted audio to our server for fast transcription, and the audio is deleted once transcription completes. The [privacy policy](/privacy/) has the details."
+    },
+    {
+      "question": "When does Pro make sense?",
+      "answer": "Three cases: your video runs past the free limit, you want a 1080p burned-in export, or your device is slow and you would rather pay for the faster result. [The pricing page](/pricing/) has the plan, its price and the monthly server minutes."
+    },
+    {
+      "question": "Who runs this site?",
+      "answer": "Auto Captions Caption Generator is an independent site run by its owner — no studio or agency behind it. If a caption result looks wrong or a feature you need is missing, the [contact form](/contact/) reaches the owner directly. The site is not affiliated with any platform or editor named on this page."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "name": "Free Auto Caption Generator – No Watermark, In Your Browser",
+        "url": "https://site.example/"
+      },
+      {
+        "@type": "SoftwareApplication",
+        "name": "Auto Captions Caption Generator",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Web browser",
+        "offers": [
+          {
+            "@type": "Offer",
+            "name": "Free",
+            "price": "0",
+            "priceCurrency": "USD"
+          },
+          {
+            "@type": "Offer",
+            "name": "Pro",
+            "price": "9.99",
+            "priceCurrency": "USD",
+            "unitText": "month"
+          }
+        ]
+      }
+    ]
+  }
+}

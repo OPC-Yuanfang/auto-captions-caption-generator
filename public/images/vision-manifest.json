@@ -1,0 +1,145 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-04T16:05:15.565Z",
+  "assets": {
+    "/images/creator-export-phone.png": {
+      "path": "/images/creator-export-phone.png",
+      "width": 867,
+      "height": 1300,
+      "orientation": "portrait",
+      "dominantColors": [
+        "#040505",
+        "#78655a",
+        "#2c241e",
+        "#55575a",
+        "#969287"
+      ],
+      "contentDescription": "A smiling woman with long curly hair outdoors holding a smartphone on a grip mount, appearing to record or photograph herself on a city sidewalk.",
+      "subjectTags": [
+        "woman",
+        "smartphone",
+        "selfie",
+        "outdoors",
+        "city",
+        "creator"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 88,
+      "suitableRoles": [
+        "hero-subject",
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-04T16:05:15.565Z",
+      "sourceEtag": "e43222e57e544fe38e0fd5f2298c1819"
+    },
+    "/images/editing-desk-night.png": {
+      "path": "/images/editing-desk-night.png",
+      "width": 867,
+      "height": 1300,
+      "orientation": "portrait",
+      "dominantColors": [
+        "#262626",
+        "#383838",
+        "#1b1b1b",
+        "#444444",
+        "#686868"
+      ],
+      "contentDescription": "A black-and-white desk setup with a monitor running video editing software with visible timeline, a laptop, keyboard, softbox light, and headphones in a dim studio room.",
+      "subjectTags": [
+        "desk",
+        "video-editing",
+        "monitor",
+        "laptop",
+        "studio",
+        "monochrome"
+      ],
+      "composition": "full-scene",
+      "textDensity": "some",
+      "qualityScore": 80,
+      "suitableRoles": [
+        "hero-subject",
+        "section-media",
+        "atmospheric-background"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-04T16:05:15.565Z",
+      "sourceEtag": "79323a3eaf9b5e6301862603b4c5c199"
+    },
+    "/images/hero-creator-vertical.png": {
+      "path": "/images/hero-creator-vertical.png",
+      "width": 1727,
+      "height": 1300,
+      "orientation": "landscape",
+      "dominantColors": [
+        "#ab9884",
+        "#978677",
+        "#b5a897",
+        "#bab4aa",
+        "#a68b74"
+      ],
+      "contentDescription": "A woman sits on a mat indoors, holding a smartphone mounted on a small tripod, tapping the screen; her face is partly out of frame, daylight room setting.",
+      "subjectTags": [
+        "smartphone",
+        "tripod",
+        "woman",
+        "indoors",
+        "recording",
+        "fitness"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 85,
+      "suitableRoles": [
+        "hero-subject",
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-04T16:05:15.565Z",
+      "sourceEtag": "edfb1ebbcb0aa6bd643a59923becb7ee"
+    },
+    "/images/muted-commute-phone.png": {
+      "path": "/images/muted-commute-phone.png",
+      "width": 979,
+      "height": 1300,
+      "orientation": "portrait",
+      "dominantColors": [
+        "#170a03",
+        "#28140a",
+        "#210c03",
+        "#382417",
+        "#2b2816"
+      ],
+      "contentDescription": "Hands holding a smartphone playing a video of a figure in a sunlit field, inside a moving train with blurred green scenery visible through the window.",
+      "subjectTags": [
+        "smartphone",
+        "video",
+        "train",
+        "commute",
+        "hands",
+        "window"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 78,
+      "suitableRoles": [
+        "hero-subject",
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-04T16:05:15.565Z",
+      "sourceEtag": "cf76d7d48d67c2c4a183569bd12d8661"
+    }
+  },
+  "vision": {
+    "lastVlmSuccessAt": "2026-12-04T16:05:15.565Z"
+  }
+}

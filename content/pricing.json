@@ -1,0 +1,164 @@
+{
+  "title": "Auto Caption Generator Pricing – Free & Pro Plans",
+  "description": "Start free in your browser. Pro is $9.99 a month for a fast server transcription, 60 minutes a month, 1080p export and videos up to 2 hours. Cancel anytime.",
+  "h1": "Pricing for Auto Captions Caption Generator",
+  "heroText": "Two plans, one job: captions ready to post. Free covers the whole task in your browser; Pro is for creators who publish every week and want the result back fast, in 1080p, on videos longer than ten minutes. Checkout runs through Stripe. Cancel anytime.",
+  "ctas": [
+    {
+      "label": "Use the free tool",
+      "href": "/",
+      "primary": false
+    },
+    {
+      "label": "Get Pro monthly",
+      "href": "/pricing/",
+      "primary": true,
+      "action": "checkout",
+      "product": "pro",
+      "provider": "stripe"
+    },
+    {
+      "label": "Get Pro yearly",
+      "href": "/pricing/",
+      "primary": false,
+      "action": "checkout",
+      "product": "pro-annual",
+      "provider": "stripe"
+    }
+  ],
+  "sections": [
+    {
+      "id": "plans",
+      "title": "The plans",
+      "body": "Every price below is what you pay for that plan, in US dollars, per the billing period on the card.",
+      "items": [
+        {
+          "title": "Free — $0",
+          "body": "The whole task in your browser: auto captions with styles, a 720p burned-in MP4 export, no watermark, and SRT, VTT and TXT downloads. Videos up to 10 minutes, no sign-in."
+        },
+        {
+          "title": "Pro — $9.99 a month",
+          "body": "Recommended. Skip the wait: your video runs on our server transcription and comes back in minutes, clean 1080p with no watermark. 60 server transcription minutes a month, videos up to 2 hours, the same SRT, VTT and TXT downloads."
+        },
+        {
+          "title": "Pro yearly — $8.25 a month",
+          "body": "The same Pro on annual billing, shown at its monthly equivalent: billed $99 a year, which saves about 17% against paying monthly — roughly two months free."
+        }
+      ]
+    },
+    {
+      "id": "comparison",
+      "title": "Free and Pro side by side",
+      "body": "For scale: AutoCaptions' free tier adds a watermark and caps exports at 720p ([its pricing page](https://autocaptions.org/pricing), read 4 Dec 2026); ours does not. Auto Captions Caption Generator is not affiliated with any product named here.",
+      "table": {
+        "caption": "What separates Free and Pro",
+        "columns": [
+          "Free",
+          "Pro"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Speed",
+              "Your device — the wait grows with video length"
+            ],
+            "status": "working",
+            "recordKey": "cmp-speed",
+            "observedAt": "2026-12-04"
+          },
+          {
+            "cells": [
+              "Burned-in export",
+              "720p"
+            ],
+            "status": "working",
+            "recordKey": "cmp-resolution",
+            "observedAt": "2026-12-04"
+          },
+          {
+            "cells": [
+              "Video length",
+              "Up to 10 minutes"
+            ],
+            "status": "working",
+            "recordKey": "cmp-length",
+            "observedAt": "2026-12-04"
+          },
+          {
+            "cells": [
+              "Server transcription minutes",
+              "None — the browser tool is free"
+            ],
+            "status": "working",
+            "recordKey": "cmp-minutes",
+            "observedAt": "2026-12-04"
+          },
+          {
+            "cells": [
+              "Watermark",
+              "None"
+            ],
+            "status": "working",
+            "recordKey": "cmp-watermark",
+            "observedAt": "2026-12-04"
+          },
+          {
+            "cells": [
+              "Caption downloads",
+              "SRT, VTT, TXT"
+            ],
+            "status": "working",
+            "recordKey": "cmp-downloads",
+            "observedAt": "2026-12-04"
+          }
+        ],
+        "lastCheckedAt": "2026-12-04"
+      }
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I cancel Pro?",
+      "answer": "Yes, anytime. Cancelling stops the next renewal and you keep Pro, including its server minutes, until the end of the period you already paid for. The [refund policy](/refund-policy/) covers refunds; the [terms](/terms/) cover the subscription itself."
+    },
+    {
+      "question": "How do refunds work?",
+      "answer": "Refunds are handled through our payment provider under the [refund policy](/refund-policy/). If a charge looks wrong, send a message through the [contact form](/contact/) with the email you paid from and the date of the charge."
+    },
+    {
+      "question": "What happens when my 60 monthly minutes run out?",
+      "answer": "The tool tells you plainly instead of failing silently, and you can finish the job on the [free browser tool](/) with no watermark at 720p. Your Pro allowance resets at the start of each billing month."
+    },
+    {
+      "question": "Which payment methods can I use?",
+      "answer": "Card, Apple Pay, Google Pay and Link, all through Stripe's checkout. Prices are in US dollars, and the payment page shows the exact amount and renewal terms before you confirm anything."
+    },
+    {
+      "question": "Where is my data in each plan?",
+      "answer": "Free never leaves your device. Pro sends the extracted audio to our server and deletes it once transcription finishes. The [privacy policy](/privacy/) lists what is kept and for how long."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "name": "Auto Caption Generator Pricing – Free & Pro Plans",
+        "url": "https://site.example/pricing/"
+      },
+      {
+        "@type": "SoftwareApplication",
+        "name": "Auto Captions Caption Generator",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Web browser",
+        "offers": {
+          "@type": "AggregateOffer",
+          "lowPrice": "0",
+          "highPrice": "99",
+          "priceCurrency": "USD",
+          "offerCount": "3"
+        }
+      }
+    ]
+  }
+}

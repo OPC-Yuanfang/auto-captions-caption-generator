@@ -1,0 +1,16 @@
+{
+  "name": "Auto Captions Caption Generator",
+  "short_name": "Auto Captions Caption Ge",
+  "description": "Free auto caption generator that runs in your browser. No sign-up, no watermark, 720p burned-in MP4 or SRT, VTT, TXT downloads. Pro adds the server fast lane, 1080p and 2-hour videos.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#170b10",
+  "theme_color": "#170b10",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any"
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "title": "Privacy Policy – Auto Captions Caption Generator",
+  "description": "Privacy policy: the free caption generator runs on your own device, and a paid plan sends audio to our server for speech to text. What we keep and delete.",
+  "h1": "Privacy Policy",
+  "heroText": "How this site handles your files and data. Short version: free captions are made on your own device and never uploaded; a paid plan sends audio to our server for speech to text, and we delete it on request.",
+  "ctas": [
+    {
+      "label": "Back to the caption generator",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "Contact us about your data",
+      "href": "/contact/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "free-device",
+      "title": "Free captions stay on your device",
+      "body": "Free captions run entirely in your browser: your video and audio never leave your device, nothing is uploaded, and no account or sign-in is needed. This is also why free captions carry no watermark: the file you get never passed through our servers."
+    },
+    {
+      "id": "paid-cloud-processing",
+      "title": "Paid plans and your audio",
+      "body": "On a paid plan, your audio minutes send the sound track of your file to our server, where a speech to text model produces the transcript and subtitle timing. We keep uploaded audio only as long as needed to produce your captions and to handle a support request about a wrong result. Ask through the contact form and we delete it."
+    },
+    {
+      "id": "account-data",
+      "title": "Accounts and payments",
+      "body": "If you buy a plan, our payment provider processes your card details; we receive your email address and the status of your subscription, not your card number. We do not sell data and we run no advertising trackers on this site."
+    },
+    {
+      "id": "changes",
+      "title": "Changes to this policy",
+      "body": "If how we handle data changes, we update this page and date the change at the top. Questions go through the contact form."
+    }
+  ]
+}
