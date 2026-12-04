@@ -1156,6 +1156,7 @@ a:hover { color: var(--accent); }
   .faq-list { grid-template-columns: 1fr 1fr; gap: 14px 28px; align-items: start; }
 }
 .closing-cta { margin: 4px 0 0; }
+.closing-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 16px; }
 .closing-link {
   display: inline-block;
   background: var(--accent);

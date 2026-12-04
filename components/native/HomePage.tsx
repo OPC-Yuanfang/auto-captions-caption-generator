@@ -29,12 +29,21 @@ export default function HomePage({ content, config }: NativeRouteProps) {
             <RichText text={`Style the text${c.heroText.split(" Style the text")[1] ?? ""}`} />
           </p>
           {c.sections
-            .filter((s: PageSection) => s.id !== "closing" && s.id !== "tool")
+            .filter((s: PageSection) => s.id !== "closing")
             .map((s: PageSection) => (
               <section key={s.id} id={s.id} className="section">
                 <h2 className="section-title">{s.title}</h2>
                 {s.body ? (
                   <p className="section-body"><RichText text={s.body} /></p>
+                ) : null}
+                {s.steps?.length ? (
+                  <ol className="point-list step-list">
+                    {s.steps.map((st) => (
+                      <li key={st.title}>
+                        <strong>{st.title}</strong> — <RichText text={st.body} />
+                      </li>
+                    ))}
+                  </ol>
                 ) : null}
                 {s.items?.length ? (
                   <ul className="point-list">
@@ -56,10 +65,24 @@ export default function HomePage({ content, config }: NativeRouteProps) {
           {c.sections
             .filter((s: PageSection) => s.id === "closing")
             .map((s: PageSection) => (
-              <section key={s.id} id={s.id} className="section closing-section" aria-label={s.title}>
-                <p className="closing-cta">
-                  <a className="closing-link" href="#tool">Caption my video</a>
-                </p>
+              <section key={s.id} id={s.id} className="section closing-section">
+                <h2 className="section-title">{s.title}</h2>
+                {s.body ? (
+                  <p className="section-body"><RichText text={s.body} /></p>
+                ) : null}
+                {c.ctas?.length ? (
+                  <div className="closing-actions">
+                    {c.ctas.map((cta) => (
+                      <a
+                        key={cta.label}
+                        className={cta.primary ? "cta-primary" : "cta-secondary"}
+                        href={cta.href === "/" ? "#tool" : cta.href}
+                      >
+                        {cta.label}
+                      </a>
+                    ))}
+                  </div>
+                ) : null}
               </section>
             ))}
         </div>

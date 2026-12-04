@@ -123,7 +123,8 @@
       {
         "@type": "WebPage",
         "name": "Free Auto Caption Generator – No Watermark, In Your Browser",
-        "url": "https://site.example/"
+        "url": "https://site.example/",
+        "dateModified": "2026-12-04"
       },
       {
         "@type": "SoftwareApplication",
