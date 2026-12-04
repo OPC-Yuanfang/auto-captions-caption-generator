@@ -22,7 +22,7 @@ export default function HomePage({ content, config }: NativeRouteProps) {
               <RichText text={c.heroText.split(" Style the text")[0]} />
             </p>
           </div>
-          <div id="tool" className="tool-mount">
+          <div className="tool-mount">
             <CaptionTool ui={ui} />
           </div>
           <p className="lede lede-after">

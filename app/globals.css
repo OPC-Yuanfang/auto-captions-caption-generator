@@ -412,6 +412,14 @@ a:hover { color: var(--accent); }
   cursor: pointer;
 }
 .sample-btn:hover { color: var(--text); }
+.tool-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 10px 14px;
+  margin-top: 12px;
+}
+.tool-foot .dropzone-note { margin: 0; }
 .dropzone-arrow { color: var(--accent); }
 .video-meta {
   display: flex;
@@ -612,7 +620,7 @@ a:hover { color: var(--accent); }
   font-size: var(--type-small);
   background: var(--surface);
 }
-.stage-chip.is-active { border-color: var(--accent-line); color: var(--text); background: var(--accent-soft); }
+.stage-chip.active { border-color: var(--accent-line); color: var(--text); background: var(--accent-soft); }
 .stage-chip.done { border-color: var(--ok-line); color: var(--secondary); background: var(--ok-soft); }
 .timing-row {
   display: flex;
@@ -630,8 +638,9 @@ a:hover { color: var(--accent); }
   background: var(--surface-alt);
   overflow: hidden;
 }
-.result-video-wrap { position: relative; background: #000; line-height: 0; }
+.result-video-wrap { position: relative; background: #000; line-height: 0; max-width: 640px; }
 .result-video-wrap video { width: 100%; height: auto; display: block; }
+.result-canvas { width: 100%; height: auto; display: block; }
 .result-head {
   display: flex;
   align-items: baseline;
@@ -786,6 +795,18 @@ a:hover { color: var(--accent); }
   gap: 12px;
 }
 .offer-card h4 { margin: 0; font-size: 1.05rem; }
+.done-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 10px 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--accent-soft);
+}
+.done-bar-text { margin: 0; font-size: var(--type-small); font-weight: 600; }
 .offer-card ul { margin: 0; padding-left: 20px; display: grid; gap: 6px; font-size: var(--type-small); color: var(--text-muted); }
 .offer-btn {
   display: inline-flex;
@@ -1197,3 +1218,6 @@ a:hover { color: var(--accent); }
 /* Comparison table: scroll inside its own box on narrow screens */
 .table-scroll { overflow-x: auto; }
 .table-scroll .compare-table { min-width: 520px; }
+.result-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.result-video-wrap .result-canvas { position: relative; z-index: 1; }
+.play-btn:disabled { opacity: 0.5; cursor: not-allowed; }

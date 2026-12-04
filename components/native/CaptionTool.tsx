@@ -53,6 +53,7 @@ export default function CaptionTool({ ui }: { ui: UiStrings }) {
   const [editingId, setEditingId] = useState<string | null>(null);
   const [editText, setEditText] = useState("");
   const [playing, setPlaying] = useState(false);
+  const [videoError, setVideoError] = useState(false);
   const [rendering, setRendering] = useState(false);
   const [videoUrl, setVideoUrl] = useState<string | null>(null);
   const [hasVideo, setHasVideo] = useState(false);
@@ -471,6 +472,7 @@ export default function CaptionTool({ ui }: { ui: UiStrings }) {
   const wordCount = pills.reduce((n, p) => n + p.words.length, 0);
 
   return (
+      <>
     <div
       className="tool-card"
       data-state={phase === "done" ? "success" : working ? "working" : restoredDraft ? "draft" : phase}
@@ -478,6 +480,7 @@ export default function CaptionTool({ ui }: { ui: UiStrings }) {
       data-operation="transcribe"
     >
       {/* Input + start: the one main path */}
+      {phase !== "done" ? (
       <div
         className={`dropzone${dragOver ? " drag-over" : ""}`}
         onDragOver={(e) => {
@@ -502,7 +505,7 @@ export default function CaptionTool({ ui }: { ui: UiStrings }) {
           aria-label={ui.chooseFile ?? "Choose a video file"}
           tabIndex={-1}
         />
-        <p className="dropzone-title">{restoredDraft && phase !== "done" ? (ui.dropzoneDraft ?? "Caption draft restored") : ui.dropzoneTitle ?? "Drop your video here"}</p>
+        <p className="dropzone-title">{restoredDraft ? (ui.dropzoneDraft ?? "Caption draft restored") : ui.dropzoneTitle ?? "Drop your video here"}</p>
         <p className="dropzone-sub">
           {fileName
             ? fileName
@@ -512,15 +515,11 @@ export default function CaptionTool({ ui }: { ui: UiStrings }) {
         <button type="button" className="choose-btn" onClick={(e) => { e.stopPropagation(); inputRef.current?.click(); }}>
           {ui.chooseFile ?? "Choose file"}
         </button>
-        <button type="button" className="sample-btn" data-shipsite-example="sintel-trailer-1080p" onClick={(e) => { e.stopPropagation(); void loadSample(); }}>
-          {ui.loadSample ?? "Try the sample clip"}
-        </button>
-        <p className="dropzone-note" data-shipsite-example-credit>
-          {ui.sampleCredit ?? "Sample: “Sintel” trailer — © Blender Foundation, CC BY 3.0"} ·{" "}
-          {ui.modelNote ?? "First run loads a 51 MB speech model into your browser; it stays cached."}
-        </p>
       </div>
+      ) : null}
 
+      {phase !== "done" ? (
+      <>
       <div className="style-row">
             <label className="style-label" htmlFor="style">{ui.styleLabel ?? "Caption style"}</label>
             <select
@@ -569,20 +568,30 @@ export default function CaptionTool({ ui }: { ui: UiStrings }) {
             className="primary-btn"
             data-jtbd-action="transcribe"
             onClick={() => {
-              if (phase === "done") {
-                reset();
-                inputRef.current?.click();
-              } else if (!fileRef.current) {
+              if (!fileRef.current) {
                 inputRef.current?.click();
               } else {
                 void runJob(fileRef.current);
               }
             }}
           >
-            {phase === "done" ? (ui.primaryAgain ?? "Caption another video") : fileRef.current ? (ui.primaryReady ?? "Caption my video") : (ui.primaryWaiting ?? "Choose a video to caption")}
+            {fileRef.current ? (ui.primaryReady ?? "Caption my video") : (ui.primaryWaiting ?? "Choose a video to caption")}
           </button>
         )}
       </div>
+      </>
+      ) : null}
+
+      {phase === "done" ? (
+        <div className="done-bar">
+          <p className="done-bar-text">
+            {pills.length} {ui.pillCount ?? "captions"} · {wordCount} {ui.wordCount ?? "words"} · style {styleId}
+          </p>
+          <button type="button" className="choose-btn" onClick={() => { reset(); inputRef.current?.click(); }}>
+            {ui.primaryAgain ?? "Caption another video"}
+          </button>
+        </div>
+      ) : null}
 
       {error ? (
         <p className="error-note" role="alert">
@@ -607,9 +616,9 @@ export default function CaptionTool({ ui }: { ui: UiStrings }) {
           {hasVideo ? (
             <div className="result-video-wrap">
               <canvas ref={canvasRef} width={dims.w} height={dims.h} className="result-canvas" aria-label={ui.previewLabel ?? "Caption preview"} role="img" />
-              <video ref={videoElRef} src={videoUrl ?? undefined} muted playsInline className="visually-hidden-input" onEnded={() => setPlaying(false)} aria-hidden="true" tabIndex={-1} />
+              <video ref={videoElRef} src={videoUrl ?? undefined} muted playsInline className="result-video" onEnded={() => setPlaying(false)} onError={() => { setVideoError(true); setPlaying(false); }} onLoadedData={() => setVideoError(false)} />
               <div className="play-row">
-                <button type="button" className="play-btn" aria-label={playing ? (ui.pause ?? "Pause") : (ui.play ?? "Play")} aria-pressed={playing} onClick={togglePlay}>
+                <button type="button" className="play-btn" aria-label={playing ? (ui.pause ?? "Pause") : (ui.play ?? "Play")} aria-pressed={playing} disabled={videoError} title={videoError ? "Your browser can't play this preview format — captions and exports still work." : undefined} onClick={togglePlay}>
                   {playing ? "❚❚" : "▶"}
                 </button>
                 <input
@@ -723,6 +732,16 @@ export default function CaptionTool({ ui }: { ui: UiStrings }) {
           </div>
         </div>
       ) : null}
-    </div>
+
+      <div className="tool-foot">
+        <button type="button" className="sample-btn" data-shipsite-example="caption-generator" onClick={() => void loadSample()}>
+          {ui.sampleButton ?? "Try the sample clip"}
+        </button>
+        <p className="fine sample-credit" data-shipsite-example-credit="caption-generator">
+          <a href="https://durian.blender.org/" target="_blank" rel="noopener noreferrer">&ldquo;Sintel&rdquo; trailer</a> by Blender Foundation, CC BY 3.0
+        </p>
+      </div>
+      </div>
+    </>
   );
 }

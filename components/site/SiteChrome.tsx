@@ -107,6 +107,9 @@ export function SiteFooter({ config }: { config: ChromeConfig }) {
             <span>Auto Captions Caption Generator</span>
           </a>
           <p>Free in-browser captions: no sign-up, no watermark, real SRT, VTT and TXT files.</p>
+          <p className="footer-credit">
+            Made with <a href="https://shipsite.ai" rel="noopener">ShipSite.ai</a>
+          </p>
         </div>
         {groups.map((group) => (
           <div className="footer-group" key={group.title}>

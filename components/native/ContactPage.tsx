@@ -19,9 +19,10 @@ export default function ContactPage({ content: c, config }: NativeRouteProps) {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          email: new FormData(form).get("email"),
-          message: new FormData(form).get("message"),
-        }),
+        name: new FormData(form).get("name"),
+        email: new FormData(form).get("email"),
+        message: new FormData(form).get("message"),
+      }),
       });
       const data = (await res.json().catch(() => ({}))) as { error?: string };
       setStatus(
@@ -48,6 +49,16 @@ export default function ContactPage({ content: c, config }: NativeRouteProps) {
           </div>
           <div className="contact-grid">
             <form className="contact-form" data-shipsite-contact onSubmit={onSubmit}>
+              <label className="tool-section" htmlFor="contact-name">
+                Your name (optional)
+                <input
+                  id="contact-name"
+                  className="tool-select"
+                  type="text"
+                  name="name"
+                  autoComplete="name"
+                />
+              </label>
               <label className="tool-section" htmlFor="contact-email">
                 Your email (for the reply)
                 <input

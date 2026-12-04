@@ -33,6 +33,7 @@ export async function handleContact(request, env) {
   } catch {
     return json({ error: "invalid_json", message: "The message could not be read. Please try again." }, 400);
   }
+  const name = String(body?.name ?? "").trim().slice(0, 200);
   const email = String(body?.email ?? "").trim();
   const message = String(body?.message ?? "").trim();
   if (!EMAIL_RE.test(email) || email.length > MAX_EMAIL) {
@@ -48,17 +49,26 @@ export async function handleContact(request, env) {
   const windowStart = Date.now() - 3600_000;
   try {
     const recent = await env.DB
-      .prepare("SELECT COUNT(*) AS n FROM shipsite_contact_messages WHERE ip = ? AND created_at > ?")
+      .prepare("SELECT COUNT(*) AS n FROM shipsite_contact_messages WHERE json_extract(payload, '$.ip') = ? AND created_at > ?")
       .bind(ip, windowStart)
       .first();
     if ((recent?.n ?? 0) >= 5) {
       return json({ error: "rate_limited", message: "You have sent several messages recently. Please try again in a little while." }, 429);
     }
+    const bytes = crypto.getRandomValues(new Uint8Array(8));
+    const id = "msg_" + Array.from(bytes, (b) => b.toString(16).padStart(2, "0")).join("");
+    const payload = JSON.stringify({
+      name,
+      email,
+      message,
+      ip,
+      user_agent: (request.headers.get("User-Agent") ?? "").slice(0, 300),
+    });
     const result = await env.DB
-      .prepare("INSERT INTO shipsite_contact_messages (email, message, ip, user_agent, created_at) VALUES (?, ?, ?, ?, ?)")
-      .bind(email, message, ip, (request.headers.get("User-Agent") ?? "").slice(0, 300), Date.now())
+      .prepare("INSERT INTO shipsite_contact_messages (id, path, payload, created_at) VALUES (?, ?, ?, ?)")
+      .bind(id, new URL(request.url).pathname, payload, Date.now())
       .run();
-    return json({ ok: true, id: result.meta?.last_row_id ?? null, message: "Message received — we will reply to your email." });
+    return json({ ok: true, id, message: "Message received — we will reply to your email." });
   } catch (error) {
     console.error("contact-store-failed:", error?.message ?? error);
     return json({ error: "storage_failed", message: "The message could not be stored. Please try again in a moment." }, 500);
