@@ -34,7 +34,7 @@ export function RichText({ text }: { text: string }) {
 // sections in order — never by id.
 
 export function CtaLink({ cta, className }: { cta: PageCta; className?: string }) {
-  if (cta.action === "checkout" && cta.product) {
+  if (cta.action === "coming-soon" || (cta.action === "checkout" && cta.product)) {
     return (
       <span className={className ?? "plan-soon"} role="status">
         {ui.ctaComingSoon}
