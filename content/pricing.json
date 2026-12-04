@@ -1,6 +1,6 @@
 {
   "title": "Auto Caption Generator Pricing – Free & Pro Plans",
-  "description": "Start free in your browser. Pro is $9.99 a month for a fast server transcription, 60 minutes a month, 1080p export and videos up to 2 hours. Cancel anytime.",
+  "description": "Start free in your browser. Pro is $9.99 a month for a fast server transcription, 60 minutes a month, 1080p export and videos up to 2 hours. It is not on sale yet.",
   "h1": "Pricing for Auto Captions Caption Generator",
   "heroText": "Two plans, one job: captions ready to post. Free covers the whole task in your browser; Pro is for creators who publish every week and want the result back fast, in 1080p, on videos longer than ten minutes. Checkout runs through Stripe. Cancel anytime.",
   "ctas": [
@@ -49,10 +49,11 @@
     {
       "id": "comparison",
       "title": "Free and Pro side by side",
-      "body": "For scale: AutoCaptions' free tier adds a watermark and caps exports at 720p ([its pricing page](https://autocaptions.org/pricing), read 4 Dec 2026); ours does not. Auto Captions Caption Generator is not affiliated with any product named here.",
+      "body": "For scale: AutoCaptions' free tier adds a watermark ([its pricing page](https://autocaptions.org/pricing), read 4 Dec 2026); ours never does — free captions here export clean at 720p. Auto Captions Caption Generator is not affiliated with any product named here.",
       "table": {
         "caption": "What separates Free and Pro",
         "columns": [
+          "Feature",
           "Free",
           "Pro"
         ],

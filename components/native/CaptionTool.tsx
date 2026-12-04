@@ -7,6 +7,7 @@ import {
   useRef,
   useState,
 } from "react";
+import { track } from "@/lib/events";
 import {
   ASPECTS,
   CAPTION_STYLES,
@@ -46,6 +47,7 @@ export default function CaptionTool({ ui }: { ui: UiStrings }) {
   const [pills, setPills] = useState<CaptionPill[]>([]);
   const [noSpeech, setNoSpeech] = useState(false);
   const [clipSeconds, setClipSeconds] = useState(0);
+  const [showWaitOffer, setShowWaitOffer] = useState(false);
   const [styleId, setStyleId] = useState("clean");
   const [aspect, setAspect] = useState<AspectId>("16:9");
   const [editingId, setEditingId] = useState<string | null>(null);
@@ -94,6 +96,14 @@ export default function CaptionTool({ ui }: { ui: UiStrings }) {
     if (phase !== "reading" && phase !== "model" && phase !== "transcribing") return;
     const t = setInterval(() => setElapsed((Date.now() - startedAt.current) / 1000), 250);
     return () => clearInterval(t);
+  }, [phase]);
+
+  // After 15 seconds of work, one offer: Pro's faster path (coming soon).
+  useEffect(() => {
+    const working = phase === "reading" || phase === "model" || phase === "transcribing";
+    if (!working) { setShowWaitOffer(false); return; }
+    const t = setTimeout(() => setShowWaitOffer(true), 15000);
+    return () => clearTimeout(t);
   }, [phase]);
 
   // ── decode + run ───────────────────────────────────────────────────────
@@ -157,9 +167,14 @@ export default function CaptionTool({ ui }: { ui: UiStrings }) {
     }
     const audio = decoded;
     const duration = audio.duration;
+    const jobMs0 = Date.now();
+    track("task_start", { attempt_id: startedAt.current, source: file.type || "file" });
     if (duration > FREE_MAX_SECONDS) {
       setPhase("error");
       setLimitHit(true);
+      const message = "too_long";
+      track("task_error", { reason: message });
+      track("tool_job", { outcome: "error", reason: message, ms: Date.now() - jobMs0, lane: "device", dur_s: Math.round(duration), fmt: (file.name.split(".").pop() ?? "").toLowerCase(), next: undefined });
       setError(
         ui.errTooLong ??
           `This clip runs ${Math.round(duration / 60)} minutes; the free tier handles videos up to 10 minutes.`,
@@ -203,11 +218,15 @@ export default function CaptionTool({ ui }: { ui: UiStrings }) {
         setPills(groupWords(words));
         setPhase("done");
         setProgress(100);
+        track("task_complete", {});
+        track("tool_job", { outcome: "ok", ms: Date.now() - startedAt.current, lane: "device", dur_s: Math.round(duration), fmt: (fileRef.current?.name.split(".").pop() ?? "").toLowerCase() });
         worker.terminate();
         workerRef.current = null;
       } else if (m.type === "error") {
         setPhase("error");
         setError((ui.errFailed) + (m.message ? ` (${m.message})` : "."));
+        track("task_error", { reason: String(m.message ?? "failed").slice(0, 40) });
+        track("tool_job", { outcome: "error", reason: String(m.message ?? "failed").slice(0, 40), ms: Date.now() - startedAt.current, lane: "device", dur_s: Math.round(duration) });
         worker.terminate();
         workerRef.current = null;
       }
@@ -479,10 +498,10 @@ export default function CaptionTool({ ui }: { ui: UiStrings }) {
         <button type="button" className="choose-btn" onClick={(e) => { e.stopPropagation(); inputRef.current?.click(); }}>
           {ui.chooseFile ?? "Choose file"}
         </button>
-        <button type="button" className="sample-btn" onClick={(e) => { e.stopPropagation(); void loadSample(); }}>
+        <button type="button" className="sample-btn" data-shipsite-example="sintel-trailer-1080p" onClick={(e) => { e.stopPropagation(); void loadSample(); }}>
           {ui.loadSample ?? "Try the sample clip"}
         </button>
-        <p className="dropzone-note">
+        <p className="dropzone-note" data-shipsite-example-credit>
           {ui.sampleCredit ?? "Sample: “Sintel” trailer — © Blender Foundation, CC BY 3.0"} ·{" "}
           {ui.modelNote ?? "First run loads a 51 MB speech model into your browser; it stays cached."}
         </p>
@@ -522,11 +541,19 @@ export default function CaptionTool({ ui }: { ui: UiStrings }) {
               {fmtClock(elapsed, false)}
               {estimate ? ` / ~${fmtClock(estimate, false)}` : ""}
             </p>
+            {showWaitOffer ? (
+              <div className="wait-offer" data-shipsite-wait-offer="waitlist">
+                <p className="offer-title">Pro skips the wait</p>
+                <p className="offer-copy">Pro transcription runs on our server and returns in minutes instead of the video&apos;s length. Pro is coming soon — not on sale yet.</p>
+                <a className="offer-inline" href="/pricing/">{ui.offerBtn}</a>
+              </div>
+            ) : null}
           </>
         ) : (
           <button
             type="button"
             className="primary-btn"
+            data-jtbd-action="transcribe"
             aria-disabled={phase !== "done"}
             onClick={() => {
               if (phase === "done") {
@@ -556,7 +583,7 @@ export default function CaptionTool({ ui }: { ui: UiStrings }) {
       ) : null}
 
       {phase === "done" && (pills.length > 0 || noSpeech) ? (
-        <div className="result-frame result-enter" data-state="success">
+        <div className="result-frame result-enter" data-state="success" data-tool-output="captions">
           <div className="result-head">
             <h3>{ui.resultTitle ?? "Your captions"}</h3>
             <p className="fine">
@@ -669,12 +696,12 @@ export default function CaptionTool({ ui }: { ui: UiStrings }) {
             <button type="button" className="dl" onClick={() => download(`${baseName}.txt`, toTXT(pills))}>
               {ui.downloadTxt}
             </button>
-            <div className="offer-card" data-shipsite-paywall="result" data-shipsite-cta="1080p" data-shipsite-offer="pro">
+            <div className="offer-card" data-shipsite-paywall="result" data-shipsite-moment="result" data-shipsite-cta="1080p-upgrade" data-shipsite-offer="pro">
               <p className="offer-title">{ui.upsell1080}</p>
               <p className="offer-body">
                 {ui.upsell1080Desc}
               </p>
-              <a className="offer-btn" href="/pricing/">
+              <a className="offer-btn" data-shipsite-cta="1080p-upgrade" href="/pricing/">
                 {ui.offerBtn}
               </a>
               <p className="offer-terms">{ui.offerTerms}</p>

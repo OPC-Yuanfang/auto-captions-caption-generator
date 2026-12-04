@@ -1,7 +1,8 @@
 "use client";
 
-import { useId, useState } from "react";
+import { useId, useState, useEffect } from "react";
 import { usePathname } from "next/navigation";
+import { track, installShipsiteFunnel } from "@/lib/events";
 
 // The site's shared header and footer. Every page renders SiteHeader and
 // SiteFooter; all words come from the site config (nav, footerGroups,
@@ -31,10 +32,16 @@ export function SiteHeader({ config, currentPath }: { config: ChromeConfig; curr
   // `currentPath` stays as an override for tests and static renders.
   const pathname = usePathname();
   const path = currentPath ?? pathname ?? "/";
+  useEffect(() => {
+    installShipsiteFunnel(track);
+    track("page_view", { entrance: true });
+  }, []);
   const isActive = (href: string) =>
     href === "/" ? path === "/" : path === href || path.startsWith(href.endsWith("/") ? href : href + "/");
 
   return (
+    <>
+    <a href="#main" className="skip-link">Skip to content</a>
     <header className="site-header">
       <div className="wrap header-inner">
         <a className="brand" href="/" aria-label={config.brandName}>
@@ -43,7 +50,7 @@ export function SiteHeader({ config, currentPath }: { config: ChromeConfig; curr
           ) : (
             <BrandMark />
           )}
-          <span>Auto Captions</span>
+          <span>Auto Captions Caption Generator</span>
         </a>
         <nav className="header-nav" aria-label="Main">
           {config.nav.map((item) => (
@@ -56,7 +63,7 @@ export function SiteHeader({ config, currentPath }: { config: ChromeConfig; curr
               {item.label}
             </a>
           ))}
-          <a className="header-link" href="/contact/">Contact</a>
+          <a className="header-link" href="/contact/" aria-current={isActive("/contact/") ? "page" : undefined}>Contact</a>
         </nav>
         <button
           type="button"
@@ -81,6 +88,7 @@ export function SiteHeader({ config, currentPath }: { config: ChromeConfig; curr
         ))}
       </nav>
     </header>
+    </>
   );
 }
 
@@ -96,7 +104,7 @@ export function SiteFooter({ config }: { config: ChromeConfig }) {
             ) : (
               <BrandMark />
             )}
-            <span>Auto Captions</span>
+            <span>Auto Captions Caption Generator</span>
           </a>
           <p>Free in-browser captions: no sign-up, no watermark, real SRT, VTT and TXT files.</p>
         </div>

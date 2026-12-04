@@ -29,7 +29,7 @@ export default function HomePage({ content, config }: NativeRouteProps) {
             <RichText text={`Style the text${c.heroText.split(" Style the text")[1] ?? ""}`} />
           </p>
           {c.sections
-            .filter((s: PageSection) => s.id !== "closing")
+            .filter((s: PageSection) => s.id !== "closing" && s.id !== "tool")
             .map((s: PageSection) => (
               <section key={s.id} id={s.id} className="section">
                 <h2 className="section-title">{s.title}</h2>

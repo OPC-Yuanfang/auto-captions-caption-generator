@@ -60,7 +60,7 @@ export default function PricingPage({ content: c, config }: NativeRouteProps) {
                   <RichText text={comparison.body} />
                 </p>
               )}
-              <div className="table-wrap">
+              <div className="table-wrap table-scroll">
                 <table className="compare-table">
                   <thead>
                     <tr>

@@ -23,7 +23,7 @@ export default function LegalDoc({ content, config, slug }: NativeRouteProps & {
             </section>
           ) : null}
           <p className="legal-back">
-            <a className="closing-link" href={slug === "refund-policy" ? "/pricing/" : "/"}>Back</a>
+            <a className="legal-back-link" href={slug === "refund-policy" ? "/pricing/" : "/"}>Back to the caption tool</a>
           </p>
           </article>
         </div>
