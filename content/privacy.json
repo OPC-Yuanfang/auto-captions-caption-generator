@@ -2,7 +2,7 @@
   "title": "Privacy Policy – Auto Captions Caption Generator",
   "description": "Privacy policy: the free caption generator runs on your own device, and a paid plan sends audio to our server for speech to text. What we keep and delete.",
   "h1": "Privacy Policy",
-  "heroText": "How this site handles your files and data. Short version: free captions are made on your own device and never uploaded; a paid plan sends audio to our server for speech to text, and we delete it on request.",
+  "heroText": "How this site handles your files and data. Short version: free captions are made on your own device and never uploaded; a paid plan sends audio to our server for speech to text, and we delete it once transcription finishes.",
   "ctas": [
     {
       "label": "Back to the caption generator",
@@ -24,7 +24,7 @@
     {
       "id": "paid-cloud-processing",
       "title": "Paid plans and your audio",
-      "body": "On a paid plan, your audio minutes send the sound track of your file to our server, where a speech to text model produces the transcript and subtitle timing. We keep uploaded audio only as long as needed to produce your captions and to handle a support request about a wrong result. Ask through the contact form and we delete it."
+      "body": "On a paid plan, your audio minutes send the sound track of your file to our server, where a speech to text model produces the transcript and subtitle timing. We keep uploaded audio only as long as needed to produce your captions: it is deleted once transcription finishes."
     },
     {
       "id": "account-data",
@@ -39,7 +39,7 @@
     {
       "id": "your-files",
       "title": "Your Files",
-      "body": "Files processed in the cloud are uploaded to the operator's own storage. The switch beside the upload control is on by default: while it is on, a file is kept for at most 7 days, used only to test and improve this tool's quality, shared with no one else, and then deleted automatically with the deletion checked; with it off, the file is deleted as soon as the job finishes. Processing that runs on your device uploads no file. The site records only an anonymous summary of each job (such as its length, format and whether it succeeded), never a file's content or name."
+      "body": "Files processed in the cloud are uploaded to the operator's own storage. The switch beside the upload control is off by default: a file is deleted as soon as the job finishes; if you turn it on, the file is kept for at most 7 days, used only to test and improve this tool's quality, shared with no one else, and then deleted automatically. Processing that runs on your device uploads no file. The site records only an anonymous summary of each job (such as its length, format and whether it succeeded), never a file's content or name."
     }
   ]
 }

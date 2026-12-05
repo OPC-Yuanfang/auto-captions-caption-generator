@@ -632,14 +632,21 @@ a:hover { color: var(--accent); }
 }
 
 .result-frame {
-  margin-top: 24px;
+  margin-top: 16px;
   border: 1px solid var(--line);
   border-radius: var(--radius);
   background: var(--surface-alt);
   overflow: hidden;
 }
-.result-video-wrap { position: relative; background: #000; line-height: 0; max-width: 640px; }
+.result-video-wrap { position: relative; background: #000; line-height: 0; max-width: 460px; }
 .result-video-wrap video { width: 100%; height: auto; display: block; }
+@media (min-width: 900px) {
+  .result-frame { display: grid; grid-template-columns: minmax(340px, 460px) 1fr; grid-template-areas: "head head" "video cues" "export export"; column-gap: 16px; }
+  .result-frame > .result-head { grid-area: head; }
+  .result-frame > .result-video-wrap { grid-area: video; }
+  .result-frame > .pill-strip { grid-area: cues; max-height: 300px; align-self: start; }
+  .result-frame > .export-row { grid-area: export; }
+}
 .result-canvas { width: 100%; height: auto; display: block; }
 .result-head {
   display: flex;

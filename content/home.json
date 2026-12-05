@@ -23,7 +23,7 @@
       "items": [
         {
           "title": "Caption styles and caption fonts",
-          "body": "Set the look before you export. The style and caption font you choose is exactly what renders into the burned-in MP4, so nothing has to be redone in an editor."
+          "body": "Set the look before you export: the style you choose is exactly what renders into the burned-in MP4."
         },
         {
           "title": "Burned-in subtitles or separate files",
@@ -35,7 +35,7 @@
         },
         {
           "title": "Timing built for review",
-          "body": "Every caption is timed to the speech so subtitle timing stays in sync. Accuracy drops with heavy accents or loud background noise, so read the captions once before you publish."
+          "body": "Every caption is timed to the speech so subtitles stay in sync. Accuracy drops with heavy accents or loud background noise, so read them once before publishing."
         }
       ]
     },
@@ -69,7 +69,7 @@
       "items": [
         {
           "title": "TikTok captions",
-          "body": "Most TikTok viewing starts with the sound off. TikTok captions keep the words on screen so the hook lands before anyone taps unmute, and styled text holds attention through the whole clip."
+          "body": "Most TikTok viewing starts with the sound off. Captions keep the words on screen so the hook lands before anyone taps unmute."
         },
         {
           "title": "Reels and Shorts",
@@ -77,18 +77,13 @@
         },
         {
           "title": "Video accessibility",
-          "body": "Captions make a video usable for deaf and hard-of-hearing viewers and for anyone watching on a muted commute. They also make the spoken content searchable."
+          "body": "Captions make a video usable for deaf and hard-of-hearing viewers and for anyone watching on a muted commute."
         },
         {
           "title": "Talking-head and course videos",
-          "body": "Explainers, lessons and interviews carry the most speech, which is exactly where manual subtitle work hurts most. This is the job the tool is built around."
+          "body": "Explainers, lessons and interviews carry the most speech, which is exactly where manual subtitle work hurts most."
         }
       ]
-    },
-    {
-      "id": "closing",
-      "title": "Ready when your clip is",
-      "body": "Scroll back up, drop your video in, and walk away with postable captions."
     }
   ],
   "faq": [
