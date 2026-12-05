@@ -7,19 +7,7 @@
     {
       "label": "Use the free tool",
       "href": "/",
-      "primary": false
-    },
-    {
-      "label": "Get Pro monthly",
-      "href": "/pricing/",
-      "primary": true,
-      "action": "coming-soon"
-    },
-    {
-      "label": "Get Pro yearly",
-      "href": "/pricing/",
-      "primary": false,
-      "action": "coming-soon"
+      "primary": true
     }
   ],
   "sections": [
@@ -27,18 +15,39 @@
       "id": "plans",
       "title": "The plans",
       "body": "Every price below is what you pay for that plan, in US dollars, per the billing period on the card.",
+      "billingLabels": {
+        "monthly": "Monthly",
+        "annual": "Annual"
+      },
       "items": [
         {
-          "title": "Free — $0",
-          "body": "The whole task in your browser: auto captions with styles, a 720p burned-in MP4 export, no watermark, and SRT, VTT and TXT downloads. Videos up to 10 minutes, no sign-in."
+          "title": "Free",
+          "price": "$0",
+          "body": "The whole task in your browser: auto captions with styles, a 720p burned-in MP4 export, no watermark, and SRT, VTT and TXT downloads. Videos up to 10 minutes, no sign-in.",
+          "cta": {
+            "label": "Use the free tool",
+            "href": "/"
+          }
         },
         {
-          "title": "Pro — $9.99 a month",
-          "body": "Recommended. Skip the wait: your video runs on our server transcription and comes back in minutes, clean 1080p with no watermark. 60 server transcription minutes a month, videos up to 2 hours, the same SRT, VTT and TXT downloads."
-        },
-        {
-          "title": "Pro yearly — $8.25 a month",
-          "body": "The same Pro on annual billing, shown at its monthly equivalent: billed $99 a year, which saves about 17% against paying monthly — roughly two months free."
+          "title": "Pro",
+          "recommended": true,
+          "billing": {
+            "monthly": {
+              "price": "$9.99",
+              "per": "a month"
+            },
+            "annual": {
+              "price": "$8.25",
+              "per": "a month",
+              "note": "billed $99 a year, which saves about 17% against paying monthly — roughly two months free"
+            }
+          },
+          "body": "Skip the wait: your video runs on our server transcription and comes back in minutes, clean 1080p with no watermark. 60 server transcription minutes a month, videos up to 2 hours, the same SRT, VTT and TXT downloads.",
+          "cta": {
+            "label": "Coming soon",
+            "action": "coming-soon"
+          }
         }
       ]
     },

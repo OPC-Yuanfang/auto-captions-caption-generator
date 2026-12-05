@@ -54,11 +54,27 @@ export type PageTable = {
 
 export type PageVideo = { src: string; title: string };
 
+// A plan card's price for one billing period. The annual variant shows the
+// monthly equivalent as the big price, with a note for the amount actually
+// billed per year (the pricing contract's display rule).
+export type PagePlanBilling = { price: string; per?: string; note?: string };
+
+export type PageItem = {
+  title: string;
+  body: string;
+  price?: string;
+  per?: string;
+  billing?: { monthly: PagePlanBilling; annual: PagePlanBilling };
+  recommended?: boolean;
+  cta?: PageCta;
+};
+
 export type PageSection = {
   id: string;
   title: string;
   body: string;
-  items?: { title: string; body: string }[];
+  items?: PageItem[];
+  billingLabels?: { monthly: string; annual: string };
   image?: PageImage;
   video?: PageVideo;
   table?: PageTable;

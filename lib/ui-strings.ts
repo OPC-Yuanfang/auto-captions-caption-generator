@@ -88,13 +88,14 @@ const primary = {
   proComingSoon:
     "Pro is coming soon — sign-in and checkout arrive first. Everything above is free today.",
   ctaComingSoon: "Coming soon",
+  planRecommended: "Recommended",
   offerTerms: "Free 720p exports stay free. Cancel anytime.",
   upsell1080Desc: "Pro renders this export at 1080p. Free exports at 720p.",
   reset: "Start over",
 
   // Extra tool strings
   errFailed: "Transcription failed",
-  errExport: "The MP4 export failed",
+  errExport: "The MP4 export failed — your captions are safe in this browser. Try again in a moment, or download the subtitle files instead.",
   stageRead: "Reading your video",
   stageModel: "Loading the speech model",
   stageTranscribe: "Transcribing",

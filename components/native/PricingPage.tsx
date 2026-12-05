@@ -2,9 +2,7 @@ import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { CtaLink, RichText, SectionBlocks, FaqList } from "@/components/site/PageBlocks";
 import type { PageSection } from "@/lib/content";
 import type { NativeRouteProps } from "./registry";
-import { uiStringsFor } from "@/lib/ui-strings";
-
-const ui = uiStringsFor("en");
+import PricingPlans from "./PricingPlans";
 
 export default function PricingPage({ content: c, config }: NativeRouteProps) {
   const plans = c.sections.find((s: PageSection) => s.id === "plans");
@@ -32,23 +30,7 @@ export default function PricingPage({ content: c, config }: NativeRouteProps) {
             <section className="section" id={plans.id} aria-labelledby={plans.id}>
               <h2 className="section-title">{plans.title}</h2>
               {plans.body && <p className="section-lede"><RichText text={plans.body} /></p>}
-              <div className="plan-grid">
-                {(plans.items ?? []).map((p, i) => (
-                  <div className="plan-card" key={i}>
-                    <p className="plan-name">{p.title}</p>
-                    <p className="plan-terms"><RichText text={p.body} /></p>
-                  </div>
-                ))}
-              </div>
-              <div className="cta-row">
-                {(plans.items ?? [])
-                  .filter((p) => p.title.startsWith("Pro —"))
-                  .map((p) => (
-                    <span key={p.title} className="plan-soon">
-                      {ui.proComingSoon}
-                    </span>
-                  ))}
-              </div>
+              <PricingPlans plans={plans} />
             </section>
           )}
 

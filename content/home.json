@@ -5,19 +5,14 @@
   "heroText": "Drop in a video and timed captions appear in your browser — free, no sign-up, no watermark, and nothing is uploaded. Style the text and export the finished captions, or take the separate subtitle files into any editor. When you post weekly and want a faster server transcription with clean 1080p, [Pro starts at $9.99 a month](/pricing/).",
   "ctas": [
     {
-      "label": "Caption my video",
-      "href": "/",
+      "label": "Choose a video to caption",
+      "href": "#tool",
       "primary": true
-    },
-    {
-      "label": "See Pro plans",
-      "href": "/pricing/",
-      "primary": false
     }
   ],
   "sections": [
     {
-      "id": "tool",
+      "id": "features",
       "title": "What the tool gives you",
       "body": "The caption workspace is the first thing on this page: load a clip, watch the captions build, and leave with files you can post.",
       "items": [

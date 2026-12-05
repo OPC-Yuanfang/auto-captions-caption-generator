@@ -55,6 +55,7 @@ export default function CaptionTool({ ui }: { ui: UiStrings }) {
   const [playing, setPlaying] = useState(false);
   const [videoError, setVideoError] = useState(false);
   const [rendering, setRendering] = useState(false);
+  const [exportInfo, setExportInfo] = useState<string | null>(null);
   const [videoUrl, setVideoUrl] = useState<string | null>(null);
   const [hasVideo, setHasVideo] = useState(false);
   const [restoredDraft, setRestoredDraft] = useState(false);
@@ -337,7 +338,7 @@ export default function CaptionTool({ ui }: { ui: UiStrings }) {
     const video = videoElRef.current;
     if (!video) return;
     if (video.paused) {
-      void video.play();
+      video.play().catch(() => setPlaying(false));
       setPlaying(true);
       drawLoop();
     } else {
@@ -376,6 +377,7 @@ export default function CaptionTool({ ui }: { ui: UiStrings }) {
     if (!file) return;
     setRendering(true);
     setError(null);
+    setExportInfo(null);
     try {
       const mb = await import("mediabunny");
       const { Output, Mp4OutputFormat, BufferTarget, VideoSampleSource, AudioBufferSource, VideoSampleSink, VideoSample, Input, BlobSource, ALL_FORMATS, Quality } =
@@ -454,8 +456,9 @@ export default function CaptionTool({ ui }: { ui: UiStrings }) {
       a.download = `${baseName}-captioned-720p.mp4`;
       a.click();
       setTimeout(() => URL.revokeObjectURL(a.href), 8000);
-    } catch (err: any) {
-      setError((ui.errExport) + (err?.message ? ` (${err.message})` : "."));
+      setExportInfo(`${ui.mp4Ready} · ${(blob.size / 1048576).toFixed(1)} MB · ${a.download}`);
+    } catch {
+      setError(ui.errExport);
     } finally {
       setRendering(false);
     }
@@ -616,7 +619,7 @@ export default function CaptionTool({ ui }: { ui: UiStrings }) {
           {hasVideo ? (
             <div className="result-video-wrap">
               <canvas ref={canvasRef} width={dims.w} height={dims.h} className="result-canvas" aria-label={ui.previewLabel ?? "Caption preview"} role="img" />
-              <video ref={videoElRef} src={videoUrl ?? undefined} muted playsInline className="result-video" onEnded={() => setPlaying(false)} onError={() => { setVideoError(true); setPlaying(false); }} onLoadedData={() => setVideoError(false)} />
+              <video ref={videoElRef} src={videoUrl ?? undefined} muted playsInline preload="metadata" className="result-video" onEnded={() => setPlaying(false)} onError={() => { setVideoError(true); setPlaying(false); }} onCanPlay={() => setVideoError(false)} onLoadedData={() => setVideoError(false)} />
               <div className="play-row">
                 <button type="button" className="play-btn" aria-label={playing ? (ui.pause ?? "Pause") : (ui.play ?? "Play")} aria-pressed={playing} disabled={videoError} title={videoError ? "Your browser can't play this preview format — captions and exports still work." : undefined} onClick={togglePlay}>
                   {playing ? "❚❚" : "▶"}
@@ -707,19 +710,25 @@ export default function CaptionTool({ ui }: { ui: UiStrings }) {
           </div>
 
           <div className="export-row">
-            <button type="button" className="export-btn" disabled={rendering || !hasVideo} title={hasVideo ? undefined : (ui.draftNoVideo ?? "Choose the video again to render the burned-in MP4.")} onClick={() => void renderMp4()}>
-              {rendering ? (ui.rendering ?? "Rendering…") : ui.downloadMp4}
-            </button>
-            <button type="button" className="dl" onClick={() => download(`${baseName}.srt`, toSRT(pills))}>
-              {ui.downloadSrt}
-            </button>
-            <button type="button" className="dl" onClick={() => download(`${baseName}.vtt`, toVTT(pills))}>
-              {ui.downloadVtt}
-            </button>
-            <button type="button" className="dl" onClick={() => download(`${baseName}.txt`, toTXT(pills))}>
-              {ui.downloadTxt}
-            </button>
-            <div className="offer-card" data-shipsite-paywall="result" data-shipsite-moment="result" data-shipsite-cta="1080p-upgrade" data-shipsite-offer="pro">
+            <div className="export-btns">
+              <button type="button" className="export-btn" disabled={rendering || !hasVideo} title={hasVideo ? undefined : (ui.draftNoVideo ?? "Choose the video again to render the burned-in MP4.")} onClick={() => void renderMp4()}>
+                {rendering ? (ui.rendering ?? "Rendering…") : ui.downloadMp4}
+              </button>
+              <button type="button" className="dl" onClick={() => download(`${baseName}.srt`, toSRT(pills))}>
+                {ui.downloadSrt}
+              </button>
+              <button type="button" className="dl" onClick={() => download(`${baseName}.vtt`, toVTT(pills))}>
+                {ui.downloadVtt}
+              </button>
+              <button type="button" className="dl" onClick={() => download(`${baseName}.txt`, toTXT(pills))}>
+                {ui.downloadTxt}
+              </button>
+            </div>
+            {exportInfo ? (
+              <p className="export-done" role="status">{exportInfo}</p>
+            ) : null}
+          </div>
+          <div className="offer-card" data-shipsite-paywall="result" data-shipsite-moment="result" data-shipsite-cta="1080p-upgrade" data-shipsite-offer="pro">
               <p className="offer-title">{ui.upsell1080}</p>
               <p className="offer-body">
                 {ui.upsell1080Desc}
@@ -729,7 +738,6 @@ export default function CaptionTool({ ui }: { ui: UiStrings }) {
               </a>
               <p className="offer-terms">{ui.offerTerms}</p>
             </div>
-          </div>
         </div>
       ) : null}
 
