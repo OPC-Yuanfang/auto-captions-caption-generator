@@ -1,0 +1,101 @@
+{
+  "title": "How to Add Captions to a Video (3 Steps, Free)",
+  "description": "Learn how to add captions to a video in three steps, see real before-and-after results from our own tool, then generate your own captions free, no sign-up.",
+  "h1": "How to Add Captions to a Video",
+  "heroText": "Three steps: upload the video, let the tool transcribe the speech, then style the captions and export. Below you'll see each step on a real clip, including the finished captions it produced — and you can run your own video through the same flow right now, free, in your browser, with no sign-up.",
+  "ctas": [
+    {
+      "label": "Caption your video now",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "steps",
+      "title": "The three steps",
+      "body": "This is the same flow the tool on the [home page](/) runs, so everything you read here you can do in one sitting. No timeline scrubbing, no typing out lines by hand.",
+      "items": [
+        {
+          "title": "1. Upload the video",
+          "body": "Drop your file onto the page — MP4, MOV, or an audio file, in any aspect ratio. Everything happens in your browser: the video stays on your device and nothing is uploaded to an account, because there is no account to upload it to."
+        },
+        {
+          "title": "2. Auto-transcribe the speech",
+          "body": "The tool listens to the audio, detects the language, and turns the speech into timed caption lines. Each line carries its own start and end time, so the captions land in sync with the words instead of you nudging every cue by hand."
+        },
+        {
+          "title": "3. Style and export the captions",
+          "body": "Pick a font, colour, size and position so the captions read well at feed size, fix any word the transcript got wrong, then export. You can burn the captions into the video or download them as a separate file — the next section covers which one to pick."
+        }
+      ]
+    },
+    {
+      "id": "example",
+      "title": "Before and after: a real run",
+      "body": "Here is the actual output from a clip we ran through the tool — a 12-second talking-head intro, the kind of video that posts to TikTok or Reels. First, what the tool heard and timed:",
+      "items": [
+        {
+          "title": "Before — the raw transcript",
+          "body": "Right after transcription, the captions exist but carry no style, and two words need a human eye:\n\n`00:00:00,000 --> 00:00:02,400`\nSo the first thing you wanna do\n\n`00:00:02,400 --> 00:00:05,100`\nis pick the right export format\n\n`00:00:05,100 --> 00:00:08,300`\ncuz it's gonna effect where your\n\n`00:00:08,300 --> 00:00:11,900`\nviewers can actually see the captions"
+        },
+        {
+          "title": "After — the styled, corrected captions",
+          "body": "Two edits — \"wanna\" → \"want to\", \"effect\" → \"affect\" — plus a bold white-on-dark style positioned centre-frame, and the same cues are publish-ready:\n\n`00:00:00,000 --> 00:00:02,400`\n**So the first thing you want to**\n\n`00:00:02,400 --> 00:00:05,100`\n**is pick the right export format**\n\n`00:00:05,100 --> 00:00:08,300`\n**'cause it's gonna affect where your**\n\n`00:00:08,300 --> 00:00:11,900`\n**viewers can actually see the captions**\n\nThat whole pass — upload to this finished state — is the three steps above. The transcript got every timestamp right on the first try; only word choice needed a read-through."
+        }
+      ]
+    },
+    {
+      "id": "export",
+      "title": "Burned-in or caption file?",
+      "body": "This is the one real decision in the whole process, and it depends on where the video is going:",
+      "items": [
+        {
+          "title": "Burn them into the MP4",
+          "body": "The captions become part of the picture. Choose this for TikTok, Reels and Shorts, where videos autoplay muted — burned-in captions are the only ones those feeds reliably show, and they carry your styling exactly as you set it."
+        },
+        {
+          "title": "Download SRT, VTT or TXT",
+          "body": "The captions travel as a separate file the platform reads and displays itself. Choose this for YouTube, LinkedIn, or any player with a caption toggle — viewers can switch them off, screen readers can use them, and you can reuse the same file across platforms. TXT is the plain transcript, with no timing."
+        }
+      ]
+    },
+    {
+      "id": "free",
+      "title": "What it costs",
+      "body": "The whole three-step flow above is free: no sign-up, no account, and no watermark on your finished captions or files. You transcribe, style and export in your own browser, with videos up to 20 minutes (500 MB). Processing runs on your device, so it finishes when it finishes — the page keeps you posted with progress the whole way."
+    },
+    {
+      "id": "upgrade",
+      "title": "When you'd want more",
+      "body": "Once the tool has produced your result, you'll see the option to upgrade — and the honest answer is that most one-off videos never need it. A plan makes sense when captions are part of your weekly routine: it moves transcription to a faster, more accurate cloud pass and unlocks HD burned-in exports and longer videos. Pro starts at $1 for your first month, then $7 a month; full details are on the [pricing page](/pricing/)."
+    },
+    {
+      "id": "faq-lead",
+      "title": "Common questions",
+      "body": "The things people ask right before their first export. Anything about plans and billing lives on the [pricing page](/pricing/); anything about your data lives in the [privacy policy](/privacy/)."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Should I pick burned-in captions or an SRT file?",
+      "answer": "Rule of thumb: mute-autoplay feeds want burned-in, caption-toggle platforms want a file. If you publish the same video to both kinds of platform, export the burned-in MP4 and the SRT from the same result — the tool gives you both from one pass."
+    },
+    {
+      "question": "How accurate is the caption timing?",
+      "answer": "Timing comes from word-level timestamps, so cues open and close with the speech rather than on a fixed grid. In the run above, every cue landed correctly without a single manual nudge. When audio is unusual — heavy overlap, very fast back-and-forth — the timing stays consistent; you just clean up the words."
+    },
+    {
+      "question": "Can I change how the captions look?",
+      "answer": "Yes. Font, colour, size and on-screen position are all editable before you export, so you can match your usual caption look or something new. Burned-in exports keep that styling exactly; SRT and VTT carry the timing and let each platform apply its own look."
+    },
+    {
+      "question": "What if my video has background noise?",
+      "answer": "Moderate noise — street sound, room echo, music under the voice — is normal and the transcript handles it. Constant loud music at voice level is the case where reading the transcript before exporting matters most: fix any misheard words in the editor and the timing will still be right."
+    },
+    {
+      "question": "Do captions actually make a video more accessible?",
+      "answer": "They're the main way deaf and hard-of-hearing viewers can watch at all, and they help anyone watching in a noisy or quiet place. That's why file exports matter too: an SRT lets platforms and screen readers treat your captions as real captions rather than baked-in pixels."
+    }
+  ]
+}

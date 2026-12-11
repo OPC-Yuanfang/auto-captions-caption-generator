@@ -135,6 +135,10 @@ export default function HomePage({ content, config }: NativeRouteProps) {
                 </a>
               ),
             )}
+            <p className="ss-tool-note">
+              Prefer a walkthrough first? Read{" "}
+              <a href="/how-to-add-captions-to-a-video/">How to Add Captions to a Video</a>
+            </p>
           </div>
         </section>
       </main>
