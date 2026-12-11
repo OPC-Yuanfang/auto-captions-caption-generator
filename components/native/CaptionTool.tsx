@@ -747,7 +747,7 @@ export default function CaptionTool({ ui, note }: { ui: UiStrings; note?: string
       data-operation="transcribe"
       aria-label={ui.toolAria}
     >
-      <div className="ss-tool" data-tool="cue-transcriber">
+      <div className="ss-tool" data-tool="cue-transcriber" data-state={working ? "working" : phase === "done" ? "done" : phase === "error" ? "error" : "empty"}>
         <div className="ss-tool-body">
           {/* Input + start: the one main path (the result replaces it once captions exist) */}
           {phase !== "done" ? (

@@ -20,7 +20,7 @@
 // script-src is sent for that response, with a console note so the gap is
 // observable.
 import { handleContact } from "./backend/contact.mjs";
-import { handleEvents } from "./backend/events.mjs";
+import { handleEvents, handleStats } from "./backend/events.mjs";
 
 const cspManifestCache = new WeakMap();
 
@@ -127,6 +127,11 @@ export default {
       const eventsResponse = await handleEvents(request, env);
       eventsResponse.headers.set("X-Content-Type-Options", "nosniff");
       return eventsResponse;
+    }
+    if (pathname === "/api/_site/stats") {
+      const statsResponse = await handleStats(request, env);
+      statsResponse.headers.set("X-Content-Type-Options", "nosniff");
+      return statsResponse;
     }
     const response = await env.ASSETS.fetch(request);
     const headers = new Headers(response.headers);

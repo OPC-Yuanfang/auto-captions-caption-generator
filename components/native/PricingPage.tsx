@@ -71,7 +71,7 @@ const CARDS: PlanCard[] = [
       unit: "first month",
       struck: "$7/mo",
       sub: "then $7/mo · new customers only",
-      button: "Get Pro — $1 first month",
+      button: "Get Pro — $1 first month, then $7/month",
       product: "pro",
       note: "New customers: $6 off the first month.",
     },
@@ -79,7 +79,7 @@ const CARDS: PlanCard[] = [
       big: "$5.83",
       unit: "/mo",
       sub: "billed $70 yearly · save 17%",
-      button: "Get Pro yearly",
+      button: "Get Pro yearly — $5.83/mo, billed $70 a year",
       product: "pro-annual",
       note: "Save $14 a year against monthly billing.",
     },
@@ -99,7 +99,7 @@ const CARDS: PlanCard[] = [
       big: "$15",
       unit: "/mo",
       sub: "billed month to month · cancel anytime",
-      button: "Get Max",
+      button: "Get Max — $15/month, cancel anytime",
       product: "max",
       note: "No minimum term.",
     },
@@ -107,7 +107,7 @@ const CARDS: PlanCard[] = [
       big: "$12.50",
       unit: "/mo",
       sub: "billed $150 yearly · save 17%",
-      button: "Get Max yearly",
+      button: "Get Max yearly — $12.50/mo, billed $150 a year",
       product: "max-annual",
       note: "Save $30 a year against monthly billing.",
     },
@@ -130,9 +130,23 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
   const faqSec = sections.find((s) => s.id === "faq");
   const faq = c.faq ?? [];
   const [yearly, setYearly] = useState(false);
+  // The site's own trust proof beside the offer: the real count of results
+  // finished in the last 7 days, read from the events sink (null = unknown,
+  // the line then simply does not name a number — never a made-up one).
+  const [results7d, setResults7d] = useState<number | null>(null);
 
   useEffect(() => {
     track("price_view");
+    let alive = true;
+    fetch("/api/_site/stats")
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => {
+        if (alive && d && typeof d.results7d === "number") setResults7d(d.results7d);
+      })
+      .catch(() => {});
+    return () => {
+      alive = false;
+    };
   }, []);
 
   return (
@@ -182,6 +196,9 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
                     <div
                       className={card.recommended ? "ss-plan-card ss-plan-rec" : "ss-plan-card"}
                       key={card.tier}
+                      {...(card.tier !== "free"
+                        ? { "data-shipsite-paywall": "", "data-shipsite-moment": "page", "data-shipsite-offer": card.tier }
+                        : {})}
                     >
                       <div className="ss-plan-head">
                         <h3>{card.name}</h3>
@@ -232,6 +249,15 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
                   );
                 })}
               </div>
+              <p className="ss-plan-note ss-plan-trust">
+                {results7d !== null ? (
+                  <>
+                    Real results finished here in the last 7 days: <strong>{results7d}</strong>.{" "}
+                  </>
+                ) : null}
+                Plans renew monthly or yearly and you can cancel anytime. Refunds follow our{" "}
+                <a href="/refund-policy/">refund and cancellation policy</a>.
+              </p>
             </div>
           </section>
         ) : null}

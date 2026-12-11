@@ -1035,12 +1035,12 @@
     }
   ],
   "footerNote": "Auto Captions Caption Generator is an independent site and is not affiliated with TikTok, YouTube, CapCut or any caption tool named here. Transcription is automatic and imperfect — review your captions before you publish.",
+  "attribution": false,
   "freeFirstLaunch": {
     "reason": "no_domain",
     "deferred": [
       "own_domain",
       "google_sign_in"
     ]
-  },
-  "attribution": false
+  }
 }

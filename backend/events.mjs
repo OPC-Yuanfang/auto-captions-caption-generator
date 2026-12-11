@@ -66,3 +66,24 @@ export async function handleEvents(request, env) {
   }
   return json({ ok: true });
 }
+
+// GET /api/_site/stats — the site's own trust proof beside the offer on the
+// pricing page: how many real results (task_complete events) were finished in
+// the last 7 days. Probe events (the checks' own runs, tagged probe: true in
+// props) are excluded, so the number is the visitors' real count. A plain
+// count only: no paths, no ip, nothing that names a visitor.
+export async function handleStats(request, env) {
+  if (request.method !== "GET") return json({ error: "method_not_allowed" }, 405);
+  if (!env.DB) return json({ ok: true, results7d: null }, 200);
+  try {
+    await ensureSchema(env.DB);
+    const since = Date.now() - 7 * 24 * 60 * 60 * 1000;
+    const row = await env.DB
+      .prepare("SELECT COUNT(*) AS n FROM shipsite_events WHERE name = 'task_complete' AND created_at >= ? AND props NOT LIKE '%probe%'")
+      .bind(since)
+      .first();
+    return json({ ok: true, results7d: Number(row?.n ?? 0) });
+  } catch {
+    return json({ ok: true, results7d: null }, 200);
+  }
+}
