@@ -55,7 +55,10 @@ export default function HowToAddCaptionsPage({ content, config }: NativeRoutePro
   const steps = sec("steps");
   const example = sec("example");
   const exportSec = sec("export");
-  const prose = ["free", "upgrade"].map(sec).filter((s): s is Sec => Boolean(s));
+  /** Prose-only sections in content order: the guide's later sections, then the cost notes. */
+  const prose = ["vertical-video", "platform-upload", "export-checklist", "no-speech", "free", "upgrade"]
+    .map(sec)
+    .filter((s): s is Sec => Boolean(s));
   const faqSec = sec("faq-lead");
   const faq = c.faq ?? [];
   const ctas = c.ctas ?? [];

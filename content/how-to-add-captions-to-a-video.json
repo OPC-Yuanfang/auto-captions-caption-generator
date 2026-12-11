@@ -5,7 +5,7 @@
   "heroText": "Three steps: upload the video, let the tool transcribe the speech, then style the captions and export. Below you'll see each step on a real clip, including the finished captions it produced — and you can run your own video through the same flow right now, free, in your browser, with no sign-up.",
   "ctas": [
     {
-      "label": "Caption your video now",
+      "label": "Open the free auto caption generator",
       "href": "/",
       "primary": true
     }
@@ -49,6 +49,26 @@
       "body": "Follow this once with your own video in front of you — it is the third step above, taken slowly:\n\n1. Finish your word fixes in the editor first, so both exports come from the same corrected cues.\n2. Ask where the video is going. A mute-autoplay feed (TikTok, Reels, Shorts) shows burned-in captions reliably, so pick the burned-in MP4 there.\n3. A platform with a caption toggle (YouTube, LinkedIn) reads a sidecar file instead — pick SRT, VTT or TXT and upload it alongside the video.\n4. Publishing the same video to both kinds of platform? Export twice from the same result: the tool gives you the burned-in MP4 and the SRT from one pass.",
       "id": "export",
       "title": "Step 3 in detail: burned-in or caption file?"
+    },
+    {
+      "body": "Vertical video (9:16) is the case most people bring to this tool, and nothing about the flow changes: drop in the portrait file and the transcription runs the same way. What does change is styling. Portrait frames are narrow, so keep caption lines short — roughly 32–42 characters — and place them in the middle of the frame, not the bottom: on TikTok and Reels the bottom third sits under the interface, the caption button and the description, and burned-in captions there get covered. White bold text on a dark band reads best at feed size; pick the style in step 3 and check it against a portrait preview before you export.",
+      "id": "vertical-video",
+      "title": "Vertical video (TikTok, Reels, Shorts)"
+    },
+    {
+      "body": "Once the captions are exported, getting them onto the platform is one upload. For YouTube, publish the video as usual and upload the SRT under Subtitles — choose 'With timing' so the cues land exactly where the tool put them, then hit Publish; viewers can turn them on or off, and search can read the text. LinkedIn works the same way: add the SRT on the video step of the post. Facebook and Instagram accept SRT uploads on some post types and apply their own styling elsewhere — when a platform styles captions itself, burn nothing in; when there is no sidecar option (most feed uploads), use the burned-in MP4 from the same run.",
+      "id": "platform-upload",
+      "title": "Uploading captions to each platform"
+    },
+    {
+      "body": "Before you publish, run this 60-second check: play the whole video once with captions on and watch for a cue that opens late or lingers after the sentence ends; skim every line for a misheard name or homophone; confirm the style is readable at the size your audience actually watches (shrink the window to phone size); and if you exported a sidecar file, open the SRT in a text editor and confirm the timestamps read HH:MM:SS,mmm with the comma. Fix anything in the editor and re-export — both formats come from the same pass, so nothing gets out of step.",
+      "id": "export-checklist",
+      "title": "A 60-second check before you publish"
+    },
+    {
+      "body": "A video with no speech gives the tool nothing to transcribe, and that is by design: captions are a transcript of speech, not a description of visuals. For a music-only or silent video you have two honest options. If it needs no captions, skip the step — many feed videos do. If it does need on-screen text (a lyric, a place name, a step label), type those lines yourself as text overlays in your editor, or build a small SRT by hand in a text editor using the same HH:MM:SS,mmm timestamps the tool's SRT export produces, then upload it alongside the video wherever an SRT is accepted.",
+      "id": "no-speech",
+      "title": "What if the video has no speech?"
     },
     {
       "body": "Everything you just walked through costs nothing: the transcription in step 2, the styling in step 3, and both exports — burned-in MP4 and the SRT, VTT or TXT file. No sign-up opens, no account is created, and no watermark is added at any step. Videos up to 20 minutes (500 MB) run on your own device, so processing finishes when your device finishes, with a progress readout the whole way.",
