@@ -58,9 +58,13 @@ function probeDuration(url: string): Promise<number> {
   });
 }
 
-/** Decode a file's audio track; null when the browser cannot open it. */
+/** Decode a file's audio track at 16 kHz (what Whisper expects); null when the browser cannot open it. */
 async function decodeAudio(file: File): Promise<AudioBuffer | null> {
-  const ac = new AudioContext();
+  // decodeAudioData resamples to the context's rate, so decoding at 16 kHz
+  // hands the worker audio Whisper can read. At the default 44.1/48 kHz the
+  // worker would hear ~3x-slowed audio and transcribe nothing (this is what
+  // made real-speech samples come back with zero cues).
+  const ac = new AudioContext({ sampleRate: 16000 });
   try {
     const bytes = await file.arrayBuffer();
     const decoded = await ac.decodeAudioData(bytes);
@@ -342,7 +346,11 @@ export default function CaptionTool({ ui, note }: { ui: UiStrings; note?: string
                 s: Math.max(0, Math.min(w.s, realDur - 0.08)),
                 e: Math.min(Math.max(w.s + 0.08, w.e), realDur),
               }))
-              .filter((x) => x.s < realDur - 0.08);
+              // Keep any word with real characters: Whisper's timestamps on
+              // very short clips can land far past the end, so a filter on
+              // time alone drops real words (it zeroed a 2s sample). Drop
+              // only punctuation-only hallucinations.
+              .filter((x) => /[^\p{P}\p{S}\s]/u.test(x.w) && x.e > x.s);
             setPills(groupWords(words));
             setNoSpeechReason(words.length === 0 ? "silent" : null);
             setProgress(100);
