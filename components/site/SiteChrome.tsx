@@ -1,9 +1,11 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import type { ReactNode } from "react";
 import { Header, Footer } from "@/components/Layout";
 import { uiStringsFor } from "@/lib/ui-strings";
+import type { SiteConfig } from "@/lib/site-config";
 
 const ui = uiStringsFor("en");
 
@@ -23,16 +25,16 @@ function BrandMark() {
 }
 
 export function SiteHeader({
-  path,
-  nav,
-  brandLogo,
+  config,
+  currentPath,
 }: {
-  path: string;
-  nav?: NavLink[];
-  brandLogo?: string | null;
+  config: SiteConfig;
+  currentPath?: string;
 }) {
-  const links: ReactNode[] = (nav?.length
-    ? nav
+  const pathname = usePathname();
+  const path = currentPath ?? pathname ?? "/";
+  const links: ReactNode[] = (config.nav?.length
+    ? config.nav
     : [
         { label: ui.navHome, href: "/" },
         { label: ui.navPricing, href: "/pricing/" },
@@ -50,8 +52,8 @@ export function SiteHeader({
       <Header
       brand={
         <Link href="/" className="ss-brand">
-          {brandLogo ? (
-            <img src={brandLogo} alt="" width={22} height={22} className="ss-brand-mark" />
+          {config.brandLogo ? (
+            <img src={config.brandLogo} alt="" width={22} height={22} className="brand-logo" />
           ) : (
             <BrandMark />
           )}
@@ -65,9 +67,9 @@ export function SiteHeader({
   );
 }
 
-export function SiteFooter({ groups }: { groups?: LinkGroup[] }) {
-  const cols: LinkGroup[] = groups?.length
-    ? groups
+export function SiteFooter({ config }: { config: SiteConfig }) {
+  const cols: LinkGroup[] = config.footerGroups?.length
+    ? config.footerGroups
     : [
         {
           title: ui.footerProduct,

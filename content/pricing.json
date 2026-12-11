@@ -8,38 +8,6 @@
       "label": "Use it free",
       "href": "/",
       "primary": false
-    },
-    {
-      "label": "Get Pro — $1 first month",
-      "href": "/pricing/",
-      "primary": true,
-      "action": "checkout",
-      "product": "pro",
-      "provider": "stripe"
-    },
-    {
-      "label": "Get Pro yearly",
-      "href": "/pricing/",
-      "primary": true,
-      "action": "checkout",
-      "product": "pro-annual",
-      "provider": "stripe"
-    },
-    {
-      "label": "Get Max",
-      "href": "/pricing/",
-      "primary": true,
-      "action": "checkout",
-      "product": "max",
-      "provider": "stripe"
-    },
-    {
-      "label": "Get Max yearly",
-      "href": "/pricing/",
-      "primary": true,
-      "action": "checkout",
-      "product": "max-annual",
-      "provider": "stripe"
     }
   ],
   "sections": [

@@ -53,7 +53,7 @@ export default function HomePage({ content, config }: NativeRouteProps) {
 
   return (
     <>
-      <SiteHeader path="/" nav={config?.nav} brandLogo={config?.brandLogo} />
+      <SiteHeader config={config} />
       <main id="main">
         <header className="ss-hero">
           <h1>{c.h1}</h1>
@@ -138,7 +138,7 @@ export default function HomePage({ content, config }: NativeRouteProps) {
           </div>
         </section>
       </main>
-      <SiteFooter groups={config?.footerGroups} />
+      <SiteFooter config={config} />
     </>
   );
 }

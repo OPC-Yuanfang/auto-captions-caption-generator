@@ -26,7 +26,7 @@ export default function LegalDoc({ route, content, config }: NativeRouteProps) {
   const c = content as unknown as LegalContent;
   return (
     <>
-      <SiteHeader path={route.path} nav={config.nav} brandLogo={config.brandLogo} />
+      <SiteHeader config={config} />
       <main id="main">
         <header className="ss-hero ss-doc-hero">
           <h1>{c.h1}</h1>
@@ -54,7 +54,7 @@ export default function LegalDoc({ route, content, config }: NativeRouteProps) {
           ))}
         </article>
       </main>
-      <SiteFooter groups={config.footerGroups} />
+      <SiteFooter config={config} />
     </>
   );
 }

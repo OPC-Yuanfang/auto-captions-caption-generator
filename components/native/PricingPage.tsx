@@ -17,8 +17,6 @@ type Sec = {
 };
 type Faq = { question: string; answer: string };
 
-const checkoutHref = (plan: string) => `/api/pay/checkout?plan=${plan}`;
-
 type PlanCard = {
   tier: "free" | "pro" | "max";
   name: string;
@@ -132,7 +130,6 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
   const faqSec = sections.find((s) => s.id === "faq");
   const faq = c.faq ?? [];
   const [yearly, setYearly] = useState(false);
-  const entry = c.ctas?.find((t) => t.primary && t.product === "pro");
 
   useEffect(() => {
     track("price_view");
@@ -140,18 +137,16 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
 
   return (
     <>
-      <SiteHeader path="/pricing/" nav={config?.nav} brandLogo={config?.brandLogo} />
+      <SiteHeader config={config} />
       <main id="main">
         <section className="ss-hero ss-hero-pricing" aria-label={c.h1}>
           <h1>{c.h1}</h1>
           <p className="ss-hero-lead">{c.heroText}</p>
           <div className="ss-actions ss-hero-actions">
-            <a className="ss-primary ss-primary-link" href={checkoutHref("pro")}>
-              {entry?.label ?? "Get Pro — $1 first month"}
-            </a>
-            <a className="ss-quiet" href="/">
+            <a className="ss-primary ss-primary-link" href="/">
               {c.ctas?.find((t) => !t.primary)?.label ?? "Use it free"}
             </a>
+            <p className="ss-plan-note">Paid plans coming soon — nothing to buy today.</p>
           </div>
         </section>
 
@@ -183,7 +178,6 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
               </div>
               <div className="ss-plan-grid" data-billing={yearly ? "year" : "month"}>
                 {CARDS.map((card) => {
-                  const pick = yearly ? card.yearly : card.monthly;
                   return (
                     <div
                       className={card.recommended ? "ss-plan-card ss-plan-rec" : "ss-plan-card"}
@@ -226,21 +220,14 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
                           </a>
                           <p className="ss-plan-note">{card.freeNote}</p>
                         </>
-                      ) : pick ? (
+                      ) : (
                         <>
-                          <a
-                            className="ss-primary ss-plan-btn"
-                            href={checkoutHref(pick.product)}
-                            data-shipsite-checkout
-                            data-product={pick.product}
-                          >
-                            {pick.button}
-                          </a>
-                          <p className="ss-plan-note" hidden={yearly !== (pick === card.yearly)}>
-                            {pick.note}
+                          <p className="ss-plan-note" hidden={!(yearly === !!card.yearly)}>
+                            {yearly ? card.yearly?.sub : card.monthly?.sub}
                           </p>
+                          <p className="ss-plan-note">Coming soon — nothing to buy today.</p>
                         </>
-                      ) : null}
+                      )}
                     </div>
                   );
                 })}
@@ -309,7 +296,7 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
           </section>
         ) : null}
       </main>
-      <SiteFooter groups={config?.footerGroups} />
+      <SiteFooter config={config} />
     </>
   );
 }
