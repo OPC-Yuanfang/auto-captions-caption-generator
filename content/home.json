@@ -5,7 +5,7 @@
   "heroText": "Upload a video, let your device transcribe the speech, and download a ready SRT file — free, with no watermark and no sign-up. This auto caption generator runs entirely in your browser, so your footage is never uploaded, and the finished captions are yours to take anywhere: SRT, VTT or plain text.",
   "ctas": [
     {
-      "label": "Generate captions now",
+      "label": "Choose a video to start",
       "href": "/",
       "primary": true
     },
@@ -75,23 +75,23 @@
     },
     {
       "id": "free-no-watermark",
-      "title": "免费与无水印说明",
-      "body": "这是一个免费的自动字幕生成器，无水印。生成字幕文件（SRT/VTT）不需要付费，也不会在导出的字幕或视频上添加任何水印。你可以直接把生成的字幕用于 YouTube、抖音、剪映等平台。关键词：free auto caption generator no watermark、caption generator no watermark、free subtitle generator no watermark。"
+      "title": "Free auto caption generator, no watermark",
+      "body": "This is a free auto caption generator with no watermark. Generating a subtitle file (SRT or VTT) costs nothing, and nothing is stamped on your exported captions or video, so you can take the captions straight to YouTube, TikTok or your editor."
     },
     {
       "id": "why-no-watermark",
-      "title": "为什么字幕文件没有水印",
-      "body": "字幕文件本身是纯文本（SRT / VTT 格式），只是时间和文字，不存在水印一说。很多同类工具把水印加在视频导出上并按导出收费；本站把字幕生成做在浏览器本地，免费导出字幕文件，需要烧录进视频时才涉及升级。"
+      "title": "Why a subtitle file has no watermark",
+      "body": "A subtitle file is plain text — SRT and VTT are just timestamps and words — so there is nothing for a watermark to live on. Many similar tools stamp their watermark on the video export and charge per export; this site runs the caption generator in your browser and exports the subtitle file free, and paid plans only add speed and accuracy, never a cleaner file."
     },
     {
       "id": "export-formats",
-      "title": "导出格式与用途",
-      "body": "支持导出 SRT 和 VTT 字幕文件，可直接上传到 YouTube、B 站、Vimeo 等平台，也可以导入剪映、Premiere 等编辑器。"
+      "title": "Export formats and where they work",
+      "body": "Export SRT and VTT subtitle files, ready to upload straight to YouTube or Vimeo, or to import into editors like CapCut and Premiere."
     },
     {
       "id": "faq-extra",
-      "title": "常见问题补充",
-      "body": "问：免费版有水印吗？答：没有，字幕文件是纯文本，无水印、无付费墙。问：需要登录吗？答：不需要，打开页面即可使用。"
+      "title": "Two quick answers",
+      "body": "Does the free version carry a watermark? No — subtitle files are plain text: no watermark, no paywall. Do you need to log in? No — open the page and start."
     }
   ],
   "faq": [
