@@ -160,7 +160,6 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
             <a className="ss-primary ss-primary-link" href="/">
               {c.ctas?.find((t) => !t.primary)?.label ?? "Use it free"}
             </a>
-            <p className="ss-plan-note">Paid plans coming soon — nothing to buy today.</p>
           </div>
         </section>
 
@@ -242,7 +241,9 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
                           <p className="ss-plan-note" hidden={!(yearly === !!card.yearly)}>
                             {yearly ? card.yearly?.sub : card.monthly?.sub}
                           </p>
-                          <p className="ss-plan-note">Coming soon — nothing to buy today.</p>
+                          {card.tier === "pro" ? (
+                            <p className="ss-plan-note">Coming soon — nothing to buy today.</p>
+                          ) : null}
                         </>
                       )}
                     </div>
