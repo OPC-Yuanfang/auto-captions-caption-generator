@@ -1,165 +1,203 @@
 {
-  "title": "Auto Caption Generator Pricing – Free & Pro Plans",
-  "description": "Start free in your browser. Pro is $9.99 a month for a fast server transcription, 60 minutes a month, 1080p export and videos up to 2 hours. It is not on sale yet.",
-  "h1": "Pricing for Auto Captions Caption Generator",
-  "heroText": "Two plans, one job: captions ready to post. Free covers the whole task in your browser; Pro is for creators who publish every week and want the result back fast, in 1080p, on videos longer than ten minutes. Checkout runs through Stripe. Cancel anytime.",
+  "title": "Pricing – Auto Captions Caption Generator",
+  "description": "Free browser transcription with SRT download, or a paid plan from $7 a month. $1 first month for new customers, cancel anytime.",
+  "h1": "Auto caption generator pricing",
+  "heroText": "Plans for creators who publish on a schedule. The full tool stays free in your browser; a plan buys a faster, more accurate cloud pass and longer files. Every price below is what you pay today.",
   "ctas": [
     {
-      "label": "Use the free tool",
+      "label": "Use it free",
       "href": "/",
       "primary": false
     },
     {
-      "label": "Get Pro monthly",
+      "label": "Get Pro — $1 first month",
       "href": "/pricing/",
       "primary": true,
-      "action": "coming-soon"
+      "action": "checkout",
+      "product": "pro",
+      "provider": "stripe"
     },
     {
       "label": "Get Pro yearly",
       "href": "/pricing/",
-      "primary": false,
-      "action": "coming-soon"
+      "primary": true,
+      "action": "checkout",
+      "product": "pro-annual",
+      "provider": "stripe"
+    },
+    {
+      "label": "Get Max",
+      "href": "/pricing/",
+      "primary": true,
+      "action": "checkout",
+      "product": "max",
+      "provider": "stripe"
+    },
+    {
+      "label": "Get Max yearly",
+      "href": "/pricing/",
+      "primary": true,
+      "action": "checkout",
+      "product": "max-annual",
+      "provider": "stripe"
     }
   ],
   "sections": [
     {
       "id": "plans",
-      "title": "The plans",
-      "body": "Every price below is what you pay for that plan, in US dollars, per the billing period on the card.",
+      "title": "Plans",
+      "body": "Free is the whole tool. Pro is the faster cloud pass sized for weekly publishing; Max is sized for daily publishing and long files.",
       "items": [
         {
-          "title": "Free — $0",
-          "body": "The whole task in your browser: auto captions with styles, a 720p burned-in MP4 export, no watermark, and SRT, VTT and TXT downloads. Videos up to 10 minutes, no sign-in."
+          "title": "Free",
+          "body": "$0. Browser transcription and editing on your own device, SRT/VTT/TXT download with no watermark, videos up to 20 minutes (500 MB). No account needed."
         },
         {
-          "title": "Pro — $9.99 a month",
-          "body": "Recommended. Skip the wait: your video runs on our server transcription and comes back in minutes, clean 1080p with no watermark. 60 server transcription minutes a month, videos up to 2 hours, the same SRT, VTT and TXT downloads."
+          "title": "Pro — monthly",
+          "body": "$1 for your first month (new customers only), then $7/month. Cloud transcription on a stronger, faster model: 120 audio minutes a month, videos up to 60 minutes, priority queue."
         },
         {
-          "title": "Pro yearly — $8.25 a month",
-          "body": "The same Pro on annual billing, shown at its monthly equivalent: billed $99 a year, which saves about 17% against paying monthly — roughly two months free."
+          "title": "Pro — yearly",
+          "body": "$5.83/month, save 17%, billed $70 yearly. The same 120 audio minutes and 60-minute files as monthly Pro."
+        },
+        {
+          "title": "Max — monthly",
+          "body": "$15/month. 480 audio minutes a month, videos up to 3 hours, captions translated into 10+ languages, priority email support."
+        },
+        {
+          "title": "Max — yearly",
+          "body": "$12.50/month, save 17%, billed $150 yearly. The same 480 minutes, 3-hour files and translation as monthly Max."
         }
       ]
     },
     {
       "id": "comparison",
-      "title": "Free and Pro side by side",
-      "body": "For scale: AutoCaptions' free tier adds a watermark ([its pricing page](https://autocaptions.org/pricing), read 4 Dec 2026); ours never does — free captions here export clean at 720p. Auto Captions Caption Generator is not affiliated with any product named here.",
+      "title": "What changes between plans",
+      "body": "Only these rows differ. The [terms](/terms/), [privacy policy](/privacy/) and [refund policy](/refund-policy/) apply to every plan the same way.",
       "table": {
-        "caption": "What separates Free and Pro",
+        "caption": "Plan differences",
         "columns": [
-          "Feature",
           "Free",
-          "Pro"
+          "Pro",
+          "Max"
         ],
         "rows": [
           {
             "cells": [
-              "Speed",
-              "Your device — the wait grows with video length",
-              "Our server — minutes, not the video's length"
+              "Price today",
+              "$0",
+              "$1 first month, then $7/mo"
             ],
             "status": "working",
-            "recordKey": "cmp-speed",
-            "observedAt": "2026-12-04"
+            "recordKey": "plan-price-today"
           },
           {
             "cells": [
-              "Burned-in export",
-              "720p",
-              "1080p"
+              "Yearly billing",
+              "—",
+              "$70 ($5.83 per month)"
             ],
             "status": "working",
-            "recordKey": "cmp-resolution",
-            "observedAt": "2026-12-04"
+            "recordKey": "plan-price-yearly"
           },
           {
             "cells": [
-              "Video length",
-              "Up to 10 minutes",
-              "Up to 2 hours"
+              "Cloud transcription minutes per month",
+              "none",
+              "120"
             ],
             "status": "working",
-            "recordKey": "cmp-length",
-            "observedAt": "2026-12-04"
+            "recordKey": "plan-audio-minutes"
           },
           {
             "cells": [
-              "Server transcription minutes",
-              "None — the browser tool is free",
-              "60 a month"
+              "Longest single video",
+              "20 min",
+              "60 min"
             ],
             "status": "working",
-            "recordKey": "cmp-minutes",
-            "observedAt": "2026-12-04"
+            "recordKey": "plan-max-video"
           },
           {
             "cells": [
-              "Watermark",
-              "None",
-              "None"
+              "Caption translation",
+              "—",
+              "—"
             ],
             "status": "working",
-            "recordKey": "cmp-watermark",
-            "observedAt": "2026-12-04"
-          },
-          {
-            "cells": [
-              "Caption downloads",
-              "SRT, VTT, TXT",
-              "SRT, VTT, TXT"
-            ],
-            "status": "working",
-            "recordKey": "cmp-downloads",
-            "observedAt": "2026-12-04"
+            "recordKey": "plan-translation"
           }
-        ],
-        "lastCheckedAt": "2026-12-04"
+        ]
       }
+    },
+    {
+      "id": "faq",
+      "title": "Billing questions",
+      "body": "How the money side works. Checkout runs on Stripe, and you can cancel anytime."
     }
   ],
   "faq": [
     {
-      "question": "Can I cancel Pro?",
-      "answer": "Yes, anytime. Cancelling stops the next renewal and you keep Pro, including its server minutes, until the end of the period you already paid for. The [refund policy](/refund-policy/) covers refunds; the [terms](/terms/) cover the subscription itself."
+      "question": "How does the $1 first month work?",
+      "answer": "Your first month of Pro costs $1 instead of $7 if you are a new customer. After that first month the card on file is charged $7 each month unless you cancel. Checkout shows the renewal price before you pay."
+    },
+    {
+      "question": "What counts as an audio minute?",
+      "answer": "Each minute of speech you send to the cloud model uses one minute of your monthly allowance. Browser transcription never touches it. The allowance resets at the start of every billing cycle."
+    },
+    {
+      "question": "Can I cancel?",
+      "answer": "Yes, any time, in one step from your account. Your plan stays active until the end of the period you already paid for, and billing stops after that."
     },
     {
       "question": "How do refunds work?",
-      "answer": "Refunds are handled through our payment provider under the [refund policy](/refund-policy/). If a charge looks wrong, send a message through the [contact form](/contact/) with the email you paid from and the date of the charge."
-    },
-    {
-      "question": "What happens when my 60 monthly minutes run out?",
-      "answer": "The tool tells you plainly instead of failing silently, and you can finish the job on the [free browser tool](/) with no watermark at 720p. Your Pro allowance resets at the start of each billing month."
-    },
-    {
-      "question": "Which payment methods can I use?",
-      "answer": "Card, Apple Pay, Google Pay and Link, all through Stripe's checkout. Prices are in US dollars, and the payment page shows the exact amount and renewal terms before you confirm anything."
-    },
-    {
-      "question": "Where is my data in each plan?",
-      "answer": "Free never leaves your device. Pro sends the extracted audio to our server and deletes it once transcription finishes. The [privacy policy](/privacy/) lists what is kept and for how long."
+      "answer": "Refunds and cancellations follow the [refund and cancellation policy](/refund-policy/), which checkout links to as well. If a charge looks wrong, message us on the [contact page](/contact/) with the date and amount and we will sort it out."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": "WebPage",
-        "name": "Auto Caption Generator Pricing – Free & Pro Plans",
-        "url": "https://site.example/pricing/"
-      },
-      {
         "@type": "SoftwareApplication",
         "name": "Auto Captions Caption Generator",
         "applicationCategory": "MultimediaApplication",
         "operatingSystem": "Web browser",
-        "offers": {
-          "@type": "AggregateOffer",
-          "lowPrice": "0",
-          "highPrice": "99",
-          "priceCurrency": "USD",
-          "offerCount": "3"
+        "description": "Browser caption generator with a free on-device tier and paid cloud transcription plans.",
+        "offers": [
+          {
+            "@type": "Offer",
+            "name": "Free",
+            "price": "0",
+            "priceCurrency": "USD"
+          },
+          {
+            "@type": "Offer",
+            "name": "Pro",
+            "price": "7",
+            "priceCurrency": "USD"
+          },
+          {
+            "@type": "Offer",
+            "name": "Pro yearly",
+            "price": "70",
+            "priceCurrency": "USD"
+          },
+          {
+            "@type": "Offer",
+            "name": "Max",
+            "price": "15",
+            "priceCurrency": "USD"
+          },
+          {
+            "@type": "Offer",
+            "name": "Max yearly",
+            "price": "150",
+            "priceCurrency": "USD"
+          }
+        ],
+        "publisher": {
+          "@type": "Organization",
+          "name": "Auto Captions Caption Generator"
         }
       }
     ]

@@ -1,0 +1,29 @@
+{
+  "title": "Request a Refund",
+  "description": "Start a refund request for a charge from Auto Captions Caption Generator: what to include and what happens next.",
+  "h1": "Request a Refund",
+  "heroText": "Charges are refunded when they were made in error, made after cancellation, or when a paid cloud transcription failed to deliver a usable result. Send the request through the contact form; the full rules are in the refund and cancellation policy.",
+  "ctas": [
+    {
+      "label": "Open the contact form",
+      "href": "/contact/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-to-include",
+      "title": "What to include",
+      "body": "One message is enough if it carries three things: the name on the order, the date of the charge, and one line on what went wrong. Requests are read by the owner, not a ticket queue."
+    },
+    {
+      "id": "what-happens-next",
+      "title": "What happens next",
+      "body": "Approved refunds go back to the payment method used for the charge. Cancelling a plan does not need a refund request; cancellation is covered on the refund and cancellation policy page and stops the next charge by itself."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage"
+  }
+}

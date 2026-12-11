@@ -9,8 +9,10 @@
 //     pricing contract, one large filled button straight to checkout with the entry offer, one terms line, and at most
 //     one secondary line (the free workaround).
 //   - WaitCompare (the wait moment): directly under the progress indicator from the start of the wait, the free path's
-//     estimate beside the paid path's typical time, one button. It renders nothing while either number is unknown,
-//     or when the paid path is not faster.
+//     estimate beside the paid path's typical time. Soft by default (owner, 2026-12-07: 「等待的过程中可以加付费墙，接受
+//     做弱一点，然后出结果后的付费墙做强一点」): one light line with the comparison and a text link, dismissible, shown on
+//     the first free run too; `strong` makes it the full card. The strong card belongs after the result (OfferCard).
+//     It renders nothing while either number is unknown, or when the paid path is not faster.
 //   - LimitCard (the limit moment): inside or right under the control that met the free plan's allowance, the free
 //     allowance beside the paid one, one button, the free workaround as one secondary line.
 //   - BottomSheet (a phone with no room at the control): the same single offer as a sheet from the bottom, at most
@@ -24,11 +26,12 @@
 //
 // Every word is a prop (lib/ui-strings.ts and the contract), never a literal here, and every price comes from the
 // pricing contract's entry offer: offer.button, offer.terms and offer.href are the contract's own (Shipsite's brief
-// gives them). The button links /api/pay/checkout only. There is no slot for counts, reviews or deadlines.
+// gives them). The button links /api/pay/checkout only, rel="nofollow" (a crawler that follows it opens a real
+// checkout). There is no slot for counts, reviews or deadlines.
 //
 // Funnel and experiment marks (selling funnel contract): each card carries data-shipsite-paywall with
 // data-shipsite-moment, data-shipsite-offer and, when given, data-shipsite-variant; its button carries
-// data-shipsite-cta with the same tags. With `experiment` the card also carries
+// data-shipsite-cta with the same tags, data-shipsite-checkout and data-product. With `experiment` the card also carries
 // data-experiment and data-variant (lib/experiments.ts applyExperimentAttributes shows the assigned one).
 
 import { createContext, useContext, useEffect, useId, useLayoutEffect, useReducer, useRef, useState } from "react";
@@ -154,7 +157,7 @@ function cardMarks(moment: PaywallMoment, offer: PaywallOffer, marks: Marks): Re
 }
 
 function ctaMarks(moment: PaywallMoment, offer: PaywallOffer, marks: Marks): Record<string, string> {
-  const out: Record<string, string> = { "data-shipsite-cta": "", "data-shipsite-moment": moment, "data-shipsite-offer": offer.id };
+  const out: Record<string, string> = { "data-shipsite-cta": "", "data-shipsite-moment": moment, "data-shipsite-offer": offer.id, "data-shipsite-checkout": "", "data-product": offer.tierId };
   if (marks.variant && TAG.test(marks.variant)) out["data-shipsite-variant"] = marks.variant;
   return out;
 }
@@ -174,6 +177,9 @@ const look = {
   factValue: { margin: 0, fontVariantNumeric: "tabular-nums", fontWeight: 700 },
   track: { gridColumn: "1 / -1", height: "6px", borderRadius: "999px", background: "var(--line, rgba(127, 127, 127, 0.25))", overflow: "hidden" },
   sheet: { position: "fixed", insetInline: 0, bottom: 0, zIndex: 60, boxSizing: "border-box", display: "grid", gap: "8px", padding: "16px 16px calc(16px + env(safe-area-inset-bottom, 0px))", background: "var(--surface, Canvas)", color: "var(--text, CanvasText)", borderTop: "1px solid var(--line, rgba(127, 127, 127, 0.35))", borderRadius: "var(--radius, 16px) var(--radius, 16px) 0 0", boxShadow: "0 -8px 32px rgba(0, 0, 0, 0.18)", overflowY: "auto", outline: "none" },
+  line: { margin: 0, display: "flex", flexWrap: "wrap", alignItems: "baseline", gap: "4px 12px", fontSize: "0.875rem", color: "var(--text-muted, inherit)" },
+  link: { color: "var(--accent, inherit)", fontWeight: 600, textDecoration: "underline", textUnderlineOffset: "2px", overflowWrap: "anywhere" },
+  close: { marginInlineStart: "auto", minWidth: "32px", minHeight: "32px", padding: 0, border: "none", background: "transparent", color: "inherit", font: "inherit", fontSize: "1.125rem", lineHeight: 1, cursor: "pointer" },
   dismiss: { boxSizing: "border-box", width: "100%", minHeight: "44px", padding: "10px 16px", border: "1px solid var(--line, currentColor)", borderRadius: "var(--radius-control, 10px)", background: "transparent", color: "var(--text, inherit)", font: "inherit", fontWeight: 600, cursor: "pointer" },
 } satisfies Record<string, CSSProperties>;
 
@@ -197,7 +203,7 @@ function Title({ level, id, children }: { level: HeadingLevel; id: string; child
 function Checkout({ moment, offer, marks }: { moment: PaywallMoment; offer: PaywallOffer; marks: Marks }) {
   return (
     <>
-      <span role="status" {...ctaMarks(moment, offer, marks)} style={{ ...look.button, opacity: 0.7 }}>{offer.button} — coming soon</span>
+      <a href={offer.href} rel="nofollow" {...ctaMarks(moment, offer, marks)} style={look.button}>{offer.button}</a>
       {offer.terms ? <p style={look.terms}>{offer.terms}</p> : null}
     </>
   );
@@ -266,15 +272,31 @@ export type WaitCompareProps = Marks & {
   lang?: string;
   formatSeconds?: (seconds: number) => string;
   headingLevel?: HeadingLevel;
+  /** The full card instead of the light line; the wait stays soft unless a reliable experiment says otherwise. */
+  strong?: boolean;
+  /** The light line's close control's accessible name ("Hide"); the line is dismissible only with it. */
+  dismissLabel?: string;
 };
 
-export function WaitCompare({ offer, title, freeSeconds, paidSeconds, freeLabel, paidLabel, lang, formatSeconds, headingLevel = 3, ...marks }: WaitCompareProps) {
+export function WaitCompare({ offer, title, freeSeconds, paidSeconds, freeLabel, paidLabel, lang, formatSeconds, headingLevel = 3, strong = false, dismissLabel, ...marks }: WaitCompareProps) {
   const mine = useMomentSlot("wait", marks.experiment);
   const titleId = useTitleId();
-  if (!mine || !offerIsShowable(offer) || !title.trim() || !waitIsComparable(freeSeconds, paidSeconds)) return null;
+  const [hidden, setHidden] = useState(false);
+  if (hidden || !mine || !offerIsShowable(offer) || !title.trim() || !waitIsComparable(freeSeconds, paidSeconds)) return null;
   const free = freeSeconds as number;
   const paid = paidSeconds as number;
   const say = formatSeconds ?? ((seconds: number) => formatWait(seconds, lang));
+  if (!strong) {
+    // The light line: the pain and the comparison in one row, a text link to the same checkout, never over the tool.
+    const hide = () => setHidden(true);
+    return (
+      <p id={titleId} {...cardMarks("wait", offer, marks)} style={look.line}>
+        <span>{title} · {freeLabel} {say(free)} · {paidLabel} {say(paid)}</span>
+        <a href={offer.href} rel="nofollow" {...ctaMarks("wait", offer, marks)} style={look.link}>{offer.button}</a>
+        {dismissLabel ? <button type="button" style={look.close} aria-label={dismissLabel} onClick={hide}>×</button> : null}
+      </p>
+    );
+  }
   return (
     <section aria-labelledby={titleId} {...cardMarks("wait", offer, marks)} style={look.card}>
       <Title level={headingLevel} id={titleId}>{title}</Title>

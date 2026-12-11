@@ -14,11 +14,14 @@ _(none yet)_
 _(none yet)_
 
 ## Product decisions
+- 2026-12-04 · Caption tool ships exactly 15 free style presets (karaoke ×2, emoji ×2 included) in lib/captions.ts CAPTION_STYLES — the parity T3 "match ~15 preset groups" line; keep the count at 15+ and all free. — why: QA blocked T3 at 7 styles (under half the decided set); adding 8 data-driven presets fixed it and verified on the live deploy. (from run_12c3fdfe-c8b)
 - 2026-12-04 · Maker chose build: The home route's full loop completes logged out: click the run button (it carries the data-jtbd-action hook), the sample clip transcribes as before, the result — why: QA run run_a64b2a94-8a1-infra-qa blocked on 12 findings, all defects in the built export/download path and controls: the MP4 encoder is called without config.quality (inline "config.quality must be provided"), SRT/VTT/TXT controls never pro (from run_a64b2a94-8a1-infra-qa)
 
 ## Open issues
+- 2026-12-11 · 对拍表设计契约（本轮 check_design 全绿）已再次写全首屏六项修复，并新增：到达态不渲染结果区、手机页眉菜单按钮、按压加深而非变浅、时间戳用 tabular 数字而非 mono（mono 仅限 SRT 预览 pre）、描边框仅工具卡一个、页眉页脚无细线改用色阶分隔——工程师照 visual_recipe.css 实现。 — why: 首屏实测曾阻断 6 项；本轮渲染又实测出控件态与 design-tell 类阻断，均已在 t1.7–t1.10 修复并通过校验。 (from run_4608df2f-600-design)
 - 2026-12-04 · 首屏渲染实测的 6 项修复（手机首屏位置、done 时刻结果取代输入区、chip/secondary/dl 状态与对比度、结果入场动画、error 时刻、正文 ≥15px）已全部写进契约的 prose「首屏各时刻」/Components 节与 visual_recipe.css；工程师照此实现，勿再重画首页。 — why: render_draft（t1.13）逐项实测发现这些阻断项；契约是唯一交付物，改文档即修。 (from run_5ddc431b-bf8-design)
 
 ## Lessons
+- 2026-12-05 · The home page must keep the frozen `closing` section (id closing) — the content contract's content-section-anchor check blocks without #closing rendered; trimming for the ~5-screen page-length rule must go through tighte — why: Repair run_12c3fdfe-c8b: dropping the closing section failed run_build_check with "frozen sections missing rendered anchors: #closing"; restoring it verbatim kept the page at 4444px ≈ 4.94 screens, so both constraints hold together. (from run_eae84448-f72)
 - 2026-12-04 · free_first_entry_points is also measured at the content level: a CTA in content/*.json with "action": "checkout" + "product"/"provider" fails the check even when no rendered control exists. While the site launches free f — why: Three run_build_checks failed on a tree grepped clean of data-shipsite-checkout in source, dist and DOM; the trigger was content/pricing.json's two checkout CTAs. Changing them to coming-soon (rendered output identical) made the check pass. (from run_a64b2a94-8a1)
 - 2026-12-04 · render_draft 的控件表会把「只写了 rest 态、缺 :active/:hover 对比」判为阻断：每个控件（含芯片和下载按钮）必须在 CSS 里写全 hover/focus/active，且按压是加深非变浅；样式芯片类选择控件不写 not-ready 态（那是主按钮专属）。 — why: 本次首屏渲染因此被打回 4 项 controls 类阻断。 (from run_5ddc431b-bf8-design)

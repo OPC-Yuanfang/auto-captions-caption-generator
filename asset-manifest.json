@@ -5,12 +5,11 @@
     "/images/hero-creator-vertical.png",
     "/images/muted-commute-phone.png",
     "/images/vision-manifest.json",
-    "/images/entities/cmp-speed.svg",
-    "/images/entities/cmp-resolution.svg",
-    "/images/entities/cmp-length.svg",
-    "/images/entities/cmp-minutes.svg",
-    "/images/entities/cmp-watermark.svg",
-    "/images/entities/cmp-downloads.svg"
+    "/images/entities/plan-price-today.svg",
+    "/images/entities/plan-price-yearly.svg",
+    "/images/entities/plan-audio-minutes.svg",
+    "/images/entities/plan-max-video.svg",
+    "/images/entities/plan-translation.svg"
   ],
   "missing": []
 }

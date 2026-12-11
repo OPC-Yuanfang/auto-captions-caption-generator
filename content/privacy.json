@@ -1,45 +1,44 @@
 {
   "title": "Privacy Policy – Auto Captions Caption Generator",
-  "description": "Privacy policy: the free caption generator runs on your own device, and a paid plan sends audio to our server for speech to text. What we keep and delete.",
+  "description": "How Auto Captions Caption Generator handles your video, audio and caption text: free use never uploads your file, and each paid cloud minute sends your input to this site's server.",
   "h1": "Privacy Policy",
-  "heroText": "How this site handles your files and data. Short version: free captions are made on your own device and never uploaded; a paid plan sends audio to our server for speech to text, and we delete it on request.",
+  "heroText": "This policy covers the caption generator at Auto Captions Caption Generator and its paid plans. The short version: the free result is made on your own device and that file is never uploaded; each cloud minute sends your input to this site's server for transcription.",
   "ctas": [
     {
       "label": "Back to the caption generator",
       "href": "/",
       "primary": true
-    },
-    {
-      "label": "Contact us about your data",
-      "href": "/contact/",
-      "primary": false
     }
   ],
   "sections": [
     {
-      "id": "free-device",
-      "title": "Free captions stay on your device",
-      "body": "Free captions run entirely in your browser: your video and audio never leave your device, nothing is uploaded, and no account or sign-in is needed. This is also why free captions carry no watermark: the file you get never passed through our servers."
+      "id": "free-lane",
+      "title": "Free use: your file stays on your device",
+      "body": "When you use the free tool, the speech-to-text work happens in your browser on your own device. Your video or audio file is never uploaded to any server, and the caption text you edit is processed locally too."
     },
     {
-      "id": "paid-cloud-processing",
-      "title": "Paid plans and your audio",
-      "body": "On a paid plan, your audio minutes send the sound track of your file to our server, where a speech to text model produces the transcript and subtitle timing. We keep uploaded audio only as long as needed to produce your captions and to handle a support request about a wrong result. Ask through the contact form and we delete it."
+      "id": "cloud-lane",
+      "title": "Paid cloud transcription",
+      "body": "Paid plans buy cloud minutes for a stronger cloud model with more accurate transcription and subtitle timing. Each cloud minute sends your input to this site's server to run that transcription, and the result comes back to your browser. This site does not sell or share that input with advertisers or data brokers."
     },
     {
-      "id": "account-data",
-      "title": "Accounts and payments",
-      "body": "If you buy a plan, our payment provider processes your card details; we receive your email address and the status of your subscription, not your card number. We do not sell data and we run no advertising trackers on this site."
+      "id": "payments",
+      "title": "Payments",
+      "body": "Subscriptions are billed through a payment provider. The site never sees or stores your card details; the provider handles the charge and passes only what billing requires, such as a receipt identifier and the plan you bought."
+    },
+    {
+      "id": "your-choices",
+      "title": "Your choices and requests",
+      "body": "You can use the whole free tool without an account. To ask what data is held about you or to have it deleted, write through the contact form and say what you want removed. Cookie use is described on the cookies page, and the terms page covers your rights and responsibilities as a user."
     },
     {
       "id": "changes",
       "title": "Changes to this policy",
-      "body": "If how we handle data changes, we update this page and date the change at the top. Questions go through the contact form."
-    },
-    {
-      "id": "your-files",
-      "title": "Your Files",
-      "body": "Files processed in the cloud are uploaded to the operator's own storage. The switch beside the upload control is on by default: while it is on, a file is kept for at most 7 days, used only to test and improve this tool's quality, shared with no one else, and then deleted automatically with the deletion checked; with it off, the file is deleted as soon as the job finishes. Processing that runs on your device uploads no file. The site records only an anonymous summary of each job (such as its length, format and whether it succeeded), never a file's content or name."
+      "body": "If the way the site handles data changes, this page is updated with the new description. The version you read here is the one that applies to your use today."
     }
-  ]
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage"
+  }
 }

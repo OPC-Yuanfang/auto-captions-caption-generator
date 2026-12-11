@@ -1,48 +1,57 @@
 {
   "title": "Contact Auto Captions Caption Generator",
-  "description": "Write to the team behind Auto Captions Caption Generator: a caption that looks wrong, a missing format, a billing question or a privacy request.",
-  "h1": "Contact us",
-  "heroText": "Send a message through the form on this page. Tell us what you were doing in the caption generator and what you expected, and we will read it and answer.",
+  "description": "Write to Auto Captions Caption Generator: report a wrong transcription, ask for a feature, or get help with billing, privacy or deletion.",
+  "h1": "Contact Auto Captions Caption Generator",
+  "heroText": "The caption generator is built and run by its owner as an independent site. The fastest way to reach them is the message form on this page: it goes straight to the site's own mailbox, and replies usually come within a few days.",
   "ctas": [
     {
-      "label": "Open the caption generator",
+      "label": "Try the caption generator",
       "href": "/",
       "primary": true
     },
     {
-      "label": "See plans and pricing",
+      "label": "See plans and prices",
       "href": "/pricing/",
       "primary": false
     }
   ],
   "sections": [
     {
-      "id": "what-to-write",
+      "id": "what-to-write-about",
       "title": "What to write about",
-      "body": "Pick the kind of message below and include what it asks for, so we can act on it in one reply.",
+      "body": "Every message reaches the owner directly. Include what you were doing and what you expected, so the message can be acted on without a follow-up.",
       "items": [
         {
           "title": "A result that looks wrong",
-          "body": "Include the video length, the language spoken, and the input and output you saw. Caption timing or a misheard word is fixed fastest with the file length and what the text should have said."
+          "body": "Tell us the language of the speech, roughly how long the file was, and whether you used the free on-device result or a paid cloud minute. Attach or describe the cue whose subtitle timing looks off, and the text you expected."
         },
         {
-          "title": "A missing format or feature",
-          "body": "If you need an export in srt, vtt or txt that the tool did not give, or a caption style you could not find such as animated captions, say where you looked and what you needed."
+          "title": "A missing feature",
+          "body": "Say what you tried to do and where you got stuck. Requests for extra export formats, editor changes and speech-to-text languages all go here."
         },
         {
-          "title": "A paid plan or billing question",
-          "body": "Include the email address you paid with and roughly when. Questions about the Pro plan, audio minutes or a renewal go here."
+          "title": "Billing or a plan question",
+          "body": "Include the name on the order and the date of the charge. Questions about Pro or Max, the $1 first-month offer, credits or cancellation are answered here."
         },
         {
-          "title": "A privacy or deletion request",
-          "body": "Say what you want removed and the account or email it belongs to. Audio you upload on a paid plan is deleted on request; see the privacy policy for what is stored."
+          "title": "Privacy or deletion",
+          "body": "Say what you want removed and the account or purchase it belongs to. Deletion requests are handled on this page only; there is no separate account dashboard to write to."
         }
       ]
     },
     {
-      "id": "what-we-cannot-help",
-      "title": "What we cannot help with",
-      "body": "We cannot transcribe a file for you by email, edit captions in a video you already exported, or give legal advice on video accessibility rules. For those, run the tool on your file first; if the result is wrong, come back with the details above."
+      "id": "what-we-cannot-help-with",
+      "title": "What this site cannot help with",
+      "body": "This site makes caption files; it does not edit your videos, host them, or settle copyright questions about the material you caption. For help inside another app that opens your finished SRT, VTT or TXT file, that app's own support is the right place."
+    },
+    {
+      "id": "before-you-write",
+      "title": "Before you write",
+      "body": "Many answers are already on the site: how the free on-device transcription works and what the paid cloud minutes add is on the pricing page, and how your files and text are handled is in the privacy policy. If your question is one of those, the page is often faster than a message."
     }
-  ]
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage"
+  }
 }
