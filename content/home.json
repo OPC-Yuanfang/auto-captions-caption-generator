@@ -1,7 +1,7 @@
 {
   "title": "Auto Caption Generator – Free, No Watermark, SRT Download",
   "description": "Turn a video into timed auto captions right in your browser. Edit each cue, download SRT, VTT or TXT free — no watermark, no sign-up.",
-  "h1": "Auto Caption Generator",
+  "h1": "Auto Captions Caption Generator",
   "heroText": "Upload a video, let your device transcribe the speech, and download a ready SRT file — free, with no watermark and no sign-up. This auto caption generator runs entirely in your browser, so your footage is never uploaded, and the finished captions are yours to take anywhere: SRT, VTT or plain text.",
   "ctas": [
     {
@@ -42,7 +42,13 @@
           "title": "Take the file",
           "body": "Download SRT for editors and YouTube, VTT for web players, or TXT when you only want the transcript. All three are free and carry no watermark."
         }
-      ]
+      ],
+      "image": {
+        "src": "/images/muted-commute-phone.png",
+        "alt": "Watching a video with the sound muted on a train",
+        "credit": "GURYAN via Pexels",
+        "sourceUrl": "https://www.pexels.com/photo/traveling-by-train-with-scenic-phone-display-38274163/"
+      }
     },
     {
       "id": "use-cases",
@@ -65,13 +71,7 @@
           "title": "Video accessibility",
           "body": "Deaf and hard-of-hearing viewers, and anyone watching muted, get the same words at the same time."
         }
-      ],
-      "image": {
-        "src": "/images/muted-commute-phone.png",
-        "alt": "Watching a video with the sound muted on a train",
-        "credit": "GURYAN via Pexels",
-        "sourceUrl": "https://www.pexels.com/photo/traveling-by-train-with-scenic-phone-display-38274163/"
-      }
+      ]
     }
   ],
   "faq": [

@@ -86,46 +86,41 @@
             "cells": [
               "Price today",
               "$0",
-              "$1 first month, then $7/mo"
-            ],
-            "status": "working",
-            "recordKey": "plan-price-today"
+              "$1 first month, then $7/mo",
+              "$15/mo"
+            ]
           },
           {
             "cells": [
               "Yearly billing",
               "—",
-              "$70 ($5.83 per month)"
-            ],
-            "status": "working",
-            "recordKey": "plan-price-yearly"
+              "$70 ($5.83 per month)",
+              "$150 ($12.50 per month)"
+            ]
           },
           {
             "cells": [
               "Cloud transcription minutes per month",
               "none",
-              "120"
-            ],
-            "status": "working",
-            "recordKey": "plan-audio-minutes"
+              "120",
+              "480"
+            ]
           },
           {
             "cells": [
               "Longest single video",
               "20 min",
-              "60 min"
-            ],
-            "status": "working",
-            "recordKey": "plan-max-video"
+              "60 min",
+              "3 hours"
+            ]
           },
           {
             "cells": [
               "Caption translation",
               "—",
-              "—"
-            ],
-            "status": "working",
-            "recordKey": "plan-translation"
+              "—",
+              "10+ languages"
+            ]
           }
         ]
       }
