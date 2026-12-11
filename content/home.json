@@ -1,16 +1,16 @@
 {
-  "title": "Free Auto Caption Generator – No Watermark, In Your Browser",
-  "description": "Free auto caption generator in your browser: no sign-up, no watermark, 720p burned-in subtitles, SRT/VTT/TXT downloads. Pro: a faster server transcription and 1080p.",
-  "h1": "Auto Captions Caption Generator – Free, No Watermark, in Your Browser",
-  "heroText": "Drop in a video and timed captions appear in your browser — free, no sign-up, no watermark, and nothing is uploaded. Style the text and export the finished captions, or take the separate subtitle files into any editor. When you post weekly and want a faster server transcription with clean 1080p, [Pro starts at $9.99 a month](/pricing/).",
+  "title": "Auto Caption Generator – Free, No Watermark, SRT Download",
+  "description": "Turn a video into timed auto captions right in your browser. Edit each cue, download SRT, VTT or TXT free — no watermark, no sign-up.",
+  "h1": "Auto Captions Caption Generator",
+  "heroText": "Upload a video, let your device transcribe the speech, and download a ready SRT file — free, with no watermark and no sign-up. This auto caption generator runs entirely in your browser, so your footage is never uploaded, and the finished captions are yours to take anywhere: SRT, VTT or plain text.",
   "ctas": [
     {
-      "label": "Caption my video",
+      "label": "Generate captions now",
       "href": "/",
       "primary": true
     },
     {
-      "label": "See Pro plans",
+      "label": "See what the paid plans add",
       "href": "/pricing/",
       "primary": false
     }
@@ -18,135 +18,167 @@
   "sections": [
     {
       "id": "tool",
-      "title": "What the tool gives you",
-      "body": "The caption workspace is the first thing on this page: load a clip, watch the captions build, and leave with files you can post.",
-      "items": [
-        {
-          "title": "Caption styles and caption fonts",
-          "body": "Set the look before you export. The style and caption font you choose is exactly what renders into the burned-in MP4, so nothing has to be redone in an editor."
-        },
-        {
-          "title": "Burned-in subtitles or separate files",
-          "body": "Export a 720p MP4 with burned-in subtitles, or download an SRT file, a VTT file and a plain TXT transcript. Free results carry no watermark."
-        },
-        {
-          "title": "Runs on your device",
-          "body": "Transcription happens in your browser with no account. Your video is never uploaded, so a private or client clip stays on your machine."
-        },
-        {
-          "title": "Timing built for review",
-          "body": "Every caption is timed to the speech so subtitle timing stays in sync. Accuracy drops with heavy accents or loud background noise, so read the captions once before you publish."
-        }
-      ]
+      "title": "The tool",
+      "body": "Drop in a video up to 20 minutes (500 MB) and the transcription, editing and download all happen on this page. Nothing leaves your device unless you later buy a plan and choose the faster cloud pass."
     },
     {
       "id": "how-it-works",
       "title": "How it works",
-      "body": "Four steps, one page, no install.",
+      "body": "This caption generator takes you from upload to subtitle file in four steps — no account, no install.",
       "steps": [
         {
           "title": "Add your video",
-          "body": "Drop in a clip you have the rights to use. The free tier handles videos up to 10 minutes, with no sign-in and no count of how often you use it."
+          "body": "Pick a file from your device. It is read locally, so your footage stays where it is."
         },
         {
-          "title": "Watch the captions build",
-          "body": "The transcription runs entirely on your device, so a long talking-head clip takes a few minutes rather than seconds. A progress bar shows where it is; you can leave the tab open and come back."
+          "title": "Let your device do the speech to text",
+          "body": "An open-source speech recognition model runs in your browser and turns spoken words into caption cues with start and end times. Clear five-minute audio usually finishes in a couple of minutes; longer files wait longer."
         },
         {
-          "title": "Restyle and fix",
-          "body": "Read through the auto captions and correct any word the model heard differently. Change the caption style, position and font, then check how the text sits on the frame."
+          "title": "Fix the details",
+          "body": "Open any cue to correct a word or nudge its subtitle timing. Clips with background noise or overlapping speakers may need a few edits here."
         },
         {
-          "title": "Export what you need",
-          "body": "Render burned-in subtitles into a 720p MP4, or save the SRT, VTT and TXT files for CapCut, Premiere or a YouTube caption track. Working with longer videos, 1080p or a deadline? [Pro covers those](/pricing/)."
+          "title": "Take the file",
+          "body": "Download SRT for editors and YouTube, VTT for web players, or TXT when you only want the transcript. All three are free and carry no watermark."
         }
-      ]
+      ],
+      "image": {
+        "src": "/images/muted-commute-phone.png",
+        "alt": "Watching a video with the sound muted on a train",
+        "credit": "GURYAN via Pexels",
+        "sourceUrl": "https://www.pexels.com/photo/traveling-by-train-with-scenic-phone-display-38274163/"
+      }
     },
     {
       "id": "use-cases",
-      "title": "Who this is for",
-      "body": "Anyone who posts talking video and does not want to type subtitles by hand.",
+      "title": "Where the captions go",
+      "body": "Most of these files end up on a publishing deadline. A few places they earn their keep.",
       "items": [
         {
           "title": "TikTok captions",
-          "body": "Most TikTok viewing starts with the sound off. TikTok captions keep the words on screen so the hook lands before anyone taps unmute, and styled text holds attention through the whole clip."
+          "body": "Most short-video viewing happens with the sound off. A timed caption file keeps every line on screen at the right moment, without typing cues by hand."
         },
         {
-          "title": "Reels and Shorts",
-          "body": "The same vertical video usually posts to more than one platform. One export covers Reels, Shorts and TikTok, so the caption step happens once, not three times."
+          "title": "YouTube and podcasts",
+          "body": "Upload the SRT alongside your video so the platform can render subtitles and index your spoken words for search."
+        },
+        {
+          "title": "Your own caption styles",
+          "body": "The file is a sidecar, not burned-in subtitles, so your editor or player stays in charge of caption fonts, colors and animation."
         },
         {
           "title": "Video accessibility",
-          "body": "Captions make a video usable for deaf and hard-of-hearing viewers and for anyone watching on a muted commute. They also make the spoken content searchable."
-        },
-        {
-          "title": "Talking-head and course videos",
-          "body": "Explainers, lessons and interviews carry the most speech, which is exactly where manual subtitle work hurts most. This is the job the tool is built around."
+          "body": "Deaf and hard-of-hearing viewers, and anyone watching muted, get the same words at the same time."
         }
       ]
-    },
-    {
-      "id": "closing",
-      "title": "Ready when your clip is",
-      "body": "Scroll back up, drop your video in, and walk away with postable captions."
     }
   ],
   "faq": [
     {
-      "question": "Is this really free?",
-      "answer": "Yes. The free tier runs the whole job in your browser: auto captions with styles, a 720p burned-in export with no watermark, and SRT, VTT and TXT downloads. There is no sign-up and no daily limit on the browser tool. The only paid product is Pro, which adds server transcription for longer videos, 1080p export and speed."
-    },
-    {
-      "question": "How accurate are the captions?",
-      "answer": "Accuracy depends on the audio, not on a promise. Clear speech transcribes well; heavy accents, overlapping voices or loud background noise produce more corrections. Because every voice is different, plan one read-through before publishing — fixing a word in the editor takes seconds."
-    },
-    {
       "question": "What is an SRT file?",
-      "answer": "An SRT file is a plain-text subtitle file that pairs each caption with its start and end time. Video editors, YouTube and most platforms accept SRT (and the similar VTT format), so you can attach captions to a video without rendering them into the picture."
+      "answer": "An SRT file is a plain-text subtitle format: numbered cues, each with a start and end timestamp and the line to show. Players and editors read those timestamps and display each cue at the right moment. It is the most widely accepted subtitle file, which is why this tool downloads it by default."
     },
     {
-      "question": "Is my video uploaded anywhere?",
-      "answer": "On the free tier, no. Decoding, transcription and export all run on your device. Pro is the exception: it sends the extracted audio to our server for fast transcription, and the audio is deleted once transcription completes. The [privacy policy](/privacy/) has the details."
+      "question": "Will my downloads have a watermark?",
+      "answer": "No. SRT, VTT and TXT are plain text files, so there is nothing to watermark, and the free tool adds no logo or quality loss. Paid plans change speed, accuracy and file length, not the cleanliness of the file — the [pricing page](/pricing/) lists what each plan adds."
     },
     {
-      "question": "When does Pro make sense?",
-      "answer": "Three cases: your video runs past the free limit, you want a 1080p burned-in export, or your device is slow and you would rather pay for the faster result. [The pricing page](/pricing/) has the plan, its price and the monthly server minutes."
+      "question": "What about background noise?",
+      "answer": "The browser model handles clear speech well. Heavy background noise, strong accents or overlapping voices raise the error rate, and you may spend longer fixing cues. If that describes your footage, the paid plans use a stronger cloud model that copes better with noisy audio."
     },
     {
-      "question": "Who runs this site?",
-      "answer": "Auto Captions Caption Generator is an independent site run by its owner — no studio or agency behind it. If a caption result looks wrong or a feature you need is missing, the [contact form](/contact/) reaches the owner directly. The site is not affiliated with any platform or editor named on this page."
+      "question": "Can I burn the subtitles into the video?",
+      "answer": "Not here. You get separate SRT, VTT or TXT files rather than burned-in subtitles. Any editor — CapCut, Premiere, DaVinci Resolve — can import the SRT and render the text onto the frames if you want it baked in."
+    },
+    {
+      "question": "Do you keep my video?",
+      "answer": "The free tool runs on your device and the file is never uploaded. Only a paid cloud job sends audio to the server, and it is used to make your captions and nothing else. The [privacy policy](/privacy/) has the full picture."
+    },
+    {
+      "question": "Something looks wrong in my captions. What now?",
+      "answer": "Edit the cue directly on this page — both the text and the timing are editable. If the transcription itself is badly off, or a feature you need is missing, write through the form on the [contact page](/contact/) and say how long the video was and what you expected."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": "WebPage",
-        "name": "Free Auto Caption Generator – No Watermark, In Your Browser",
-        "url": "https://site.example/",
-        "dateModified": "2026-12-04"
-      },
-      {
         "@type": "SoftwareApplication",
         "name": "Auto Captions Caption Generator",
         "applicationCategory": "MultimediaApplication",
         "operatingSystem": "Web browser",
-        "offers": [
+        "description": "Browser-based auto caption generator that transcribes video speech on your device and downloads SRT, VTT or TXT files free, with no watermark.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "Auto Captions Caption Generator"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
           {
-            "@type": "Offer",
-            "name": "Free",
-            "price": "0",
-            "priceCurrency": "USD"
+            "@type": "Question",
+            "name": "What is an SRT file?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "An SRT file is a plain-text subtitle format: numbered cues, each with a start and end timestamp and the line to show. Players and editors read those timestamps and display each cue at the right moment."
+            }
           },
           {
-            "@type": "Offer",
-            "name": "Pro",
-            "price": "9.99",
-            "priceCurrency": "USD",
-            "unitText": "month"
+            "@type": "Question",
+            "name": "Will my downloads have a watermark?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. SRT, VTT and TXT are plain text files, so there is nothing to watermark, and the free tool adds no logo or quality loss."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What about background noise?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The browser model handles clear speech well; heavy noise or overlapping voices raise the error rate. The paid plans use a stronger cloud model for noisy audio."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I burn the subtitles into the video?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Not here — you get separate SRT, VTT or TXT files. Any editor can import the SRT and render the text onto the frames."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do you keep my video?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The free tool runs on your device and the file is never uploaded. Only a paid cloud job sends audio to the server, and only to make your captions."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Something looks wrong in my captions. What now?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Edit the cue directly — text and timing are both editable. If the transcription is badly off, write through the contact form with the video length and what you expected."
+            }
           }
         ]
       }
     ]
+  },
+  "hero": {
+    "src": "/images/hero-creator-vertical.png",
+    "alt": "Creator filming a vertical video on a phone",
+    "caption": "Caption your vertical videos before they go out.",
+    "credit": "Polina Tankilevitch via Pexels",
+    "sourceUrl": "https://www.pexels.com/photo/woman-using-a-cellphone-7670099/"
   }
 }

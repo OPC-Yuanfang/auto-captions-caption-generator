@@ -33,7 +33,7 @@ export type PageCta = {
   label: string;
   href: string;
   primary?: boolean;
-  action?: "link" | "google_login" | "checkout" | "coming-soon";
+  action?: "link" | "google_login" | "checkout";
   product?: string;
   provider?: "stripe" | "paypal" | "creem";
 };

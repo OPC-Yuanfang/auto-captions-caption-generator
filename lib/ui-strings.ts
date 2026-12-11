@@ -1,173 +1,183 @@
-// The words the site's own code writes, in every language the site serves.
-//
-// Page copy lives in content/*.json. Everything else a visitor reads comes
-// from here: a tool's labels, buttons, placeholders, progress and result
-// states, error messages and their fixes, aria-labels, the header's and the
-// footer's own words. A component never writes a sentence inline.
-//
-// How a page uses it: the page (a server component) knows its language
-// (the resolved locale's code, or siteConfig.language) and passes
-// `uiStringsFor(language)` to its "use client" tool as a prop; the tool
-// renders `t.someKey`. This module imports nothing, so a client component
-// that does import it ships only these strings, never lib/site-config.json.
+// Every word the site's own code writes for a visitor comes from here, by key.
+// Pages pass uiStringsFor(language) into client tools as props; the strings
+// themselves stay English for this site's audience.
 
-/** Every string the site's code uses, in the primary language. */
-const primary = {
-  // Chrome
+export type UiStrings = {
+  // chrome
+  brandWordmark: string;
+  navHome: string;
+  navPricing: string;
+  navContact: string;
+  menuLabel: string;
+  footerProduct: string;
+  footerSupport: string;
+  footerLegal: string;
+  footerRefund: string;
+  footerPrivacy: string;
+  footerTerms: string;
+  footerRefundPolicy: string;
+  footerCookies: string;
+  footerNote: string;
+  poweredBy: string;
+  skipToContent: string;
+
+  // tool — input state
+  toolAria: string;
+  dropTitle: string;
+  dropHint: string;
+  fileButton: string;
+  fileInputAria: string;
+  runNotReady: string;
+  runReady: string;
+  runWorking: string;
+  limitsNote: string;
+  moreOptions: string;
+  styleLabel: string;
+  sampleLabel: string;
+  sampleHint: string;
+  sampleFailed: string;
+
+  // tool — working state
+  progressLabel: string;
+  stageRead: string;
+  stageModel: string;
+  stageTranscribe: string;
+  stageChipsRead: string;
+  stageChipsModel: string;
+  stageChipsTranscribe: string;
+  waitNote: string;
+
+  // tool — error states
+  errTooLarge: string;
+  errTooLong: string;
+  errFailed: string;
+  errNoSpeech: string;
+  errNoSpeechHint: string;
+  errUnreadable: string;
+  chooseAnother: string;
+
+  // tool — result state
+  resultTitle: string;
+  draftRestored: string;
+  startOver: string;
+  metaCues: string;
+  metaWords: string;
+  styleChipsLabel: string;
+  playLabel: string;
+  pauseLabel: string;
+  seekLabel: string;
+  playheadLabel: string;
+  addCue: string;
+  deleteCue: string;
+  noCuesYet: string;
+  cueTextAria: string;
+  snapStart: string;
+  snapEnd: string;
+  wordEditAria: string;
+  wordSeekAria: string;
+  srtTitle: string;
+  downloadSrt: string;
+  downloadVtt: string;
+  downloadTxt: string;
+  contactFormTitle: string;
+  contactEmailLabel: string;
+  contactMessageLabel: string;
+  contactSendLabel: string;
+  contactSending: string;
+  contactStored: string;
+  contactSendFailed: string;
+  downloadAria: string;
+
+  // page furniture
+  faqTitle: string;
+};
+
+export const uiStringsEn: UiStrings = {
+  brandWordmark: "Auto Captions",
+  navHome: "Home",
+  navPricing: "Pricing",
+  navContact: "Contact",
+  menuLabel: "Menu",
+  footerProduct: "Product",
+  footerSupport: "Support",
+  footerLegal: "Legal",
+  footerRefund: "Request a refund",
+  footerPrivacy: "Privacy policy",
+  footerTerms: "Terms of service",
+  footerRefundPolicy: "Refund & cancellation policy",
+  footerCookies: "Cookie policy",
+  footerNote:
+    "Auto Captions Caption Generator is an independent tool and is not affiliated with TikTok, YouTube, Instagram or any other platform mentioned on this site.",
+  poweredBy: "Site by ShipSite",
   skipToContent: "Skip to content",
-  openMenu: "Open menu",
-  closeMenu: "Close menu",
 
-  // Upload / dropzone
-  dropTitle: "Drop your video here",
-  dropHint: "MP4, WebM or MOV — up to 10 minutes on the free tier",
-  choose: "Choose video",
-  dropNow: "Drop the video to load it",
-  replaceVideo: "Replace video",
-  sampleButton: "Try the sample clip",
-  sampleSize: "15 MB, CC BY 3.0",
-  sampleAttribution: "Sample: Sintel trailer, (c) Blender Foundation, CC BY 3.0 — durian.blender.org",
-  sampleLoading: "Loading the sample clip…",
-  videoLoaded: "Video loaded",
-  lengthLabel: "Length",
+  toolAria: "Caption generator",
+  dropTitle: "Add a video to caption",
+  dropHint: "MP4, WebM, MOV or an audio file — it stays on your device.",
+  fileButton: "Choose file",
+  fileInputAria: "Choose the video or audio file to caption",
+  runNotReady: "Choose a video to start",
+  runReady: "Transcribe on device",
+  runWorking: "Transcribing…",
+  limitsNote: "Up to 20 minutes or 500 MB · free · no watermark · nothing uploads",
+  moreOptions: "More options",
+  styleLabel: "Caption style",
+  sampleLabel: "Try it first: run the sample clip",
+  sampleHint: "Blender's Sintel trailer, about 14 MB, CC BY — a real transcribe on your device.",
+  sampleFailed: "The sample clip could not be loaded",
 
-  // Style chips
-  stylesLabel: "Caption style",
-  moreStyles: "More styles",
-  styleClean: "Clean",
-  styleCleanDesc: "Plain white, bottom",
-  styleKaraoke: "Karaoke",
-  styleKaraokeDesc: "Words fill in yellow",
-  styleClassic: "Classic yellow",
-  styleClassicDesc: "Yellow bar, dark text",
-  styleOutline: "Bold outline",
-  styleOutlineDesc: "Heavy white with a dark edge",
-  styleEmoji: "Emoji pop",
-  styleEmojiDesc: "White text with emoji accents",
-  styleNeon: "Neon",
-  styleNeonDesc: "Cyan glow on dark",
-  styleBox: "Minimal box",
-  styleBoxDesc: "Text in a quiet box",
-  fontSize: "Text size",
-  position: "Position",
-  posBottom: "Bottom",
-  posMiddle: "Middle",
-  posTop: "Top",
+  progressLabel: "Progress",
+  stageRead: "Reading your file",
+  stageModel: "Loading the speech model",
+  stageTranscribe: "Transcribing",
+  stageChipsRead: "Read",
+  stageChipsModel: "Model",
+  stageChipsTranscribe: "Transcribe",
+  waitNote: "Clear five-minute audio usually finishes in a couple of minutes on one device — longer files wait longer. The page keeps working while it runs.",
 
-  // Start / progress
-  startNotReady: "Add a video to caption",
-  startReady: "Caption my video",
-  stop: "Stop",
-  working: "Working…",
-  stageDecoding: "Reading the audio track",
-  stageLoading: "Loading the caption model",
-  stageTranscribing: "Transcribing",
-  stageDone: "Done",
-  elapsedLabel: "Elapsed",
-  estimateLabel: "about {minutes} left",
-  estimateSoon: "almost done",
-  progressOf: "{done} of {total} segments",
-  modelNotice: "First run downloads the caption model (about 45 MB) once, then it is cached.",
+  errTooLarge: "That file is over 500 MB. Trim it or export a smaller copy, then try again.",
+  errTooLong: "That file runs past 20 minutes. Trim it to 20 minutes or less, then try again.",
+  errFailed: "The transcription failed on this file.",
+  errNoSpeech: "No captions found in this file.",
+  errNoSpeechHint: "If it does have speech, try a clearer copy — otherwise add cues by hand below.",
+  errUnreadable: "This file's audio track could not be opened, so there is nothing to transcribe yet — add cues by hand below.",
+  chooseAnother: "Choose another file",
 
-  // Result
   resultTitle: "Your captions",
-  resultHint: "Fix a word right in its caption — the export uses what you see.",
-  noSpeech: "No speech was detected in this video. Try another clip, or check that its audio track has sound.",
-  draftRestored: "Draft restored from your last visit.",
-  exportTitle: "Export",
-  downloadMp4: "Download MP4 (720p)",
+  draftRestored: "Draft restored from your last visit on this device.",
+  startOver: "Caption another video",
+  metaCues: "cues",
+  metaWords: "words",
+  styleChipsLabel: "Caption style",
+  playLabel: "Play",
+  pauseLabel: "Pause",
+  seekLabel: "Scrub the preview",
+  playheadLabel: "Playhead",
+  addCue: "Add cue at playhead",
+  deleteCue: "Delete this cue",
+  noCuesYet: "No cues yet — add one at the playhead and type its text.",
+  cueTextAria: "Caption text",
+  snapStart: "Set start to the playhead",
+  snapEnd: "Set end to the playhead",
+  wordEditAria: "Edit this word",
+  wordSeekAria: "Jump the playhead here",
+  srtTitle: "SRT preview",
   downloadSrt: "Download SRT",
   downloadVtt: "Download VTT",
   downloadTxt: "Download TXT",
-  rendering: "Rendering your MP4…",
-  renderProgress: "{percent}% rendered",
-  mp4Ready: "MP4 ready",
-  proLine: "Pro adds server transcription for longer videos, 1080p export and speed.",
-  upsell1080: "1080p burn-in",
-  offerBtn: "About Pro plans",
-  proComingSoon:
-    "Pro is coming soon — sign-in and checkout arrive first. Everything above is free today.",
-  ctaComingSoon: "Coming soon",
-  offerTerms: "Free 720p exports stay free. Cancel anytime.",
-  upsell1080Desc: "Pro renders this export at 1080p. Free exports at 720p.",
-  reset: "Start over",
+  downloadAria: "Download captions",
 
-  // Extra tool strings
-  errFailed: "Transcription failed",
-  errExport: "The MP4 export failed",
-  stageRead: "Reading your video",
-  stageModel: "Loading the speech model",
-  stageTranscribe: "Transcribing",
-  chooseFile: "Choose video",
-  dropzoneLabel: "Choose a video",
-  dropzoneDraft: "Draft restored",
-  dropzoneTitle: "Drop your video here",
-  dropzoneHint: "MP4, WebM or MOV — nothing leaves your browser",
-  loadSample: "Try the sample clip",
-  sampleCredit: "Sample: Sintel trailer, Blender Foundation (CC BY)",
-  modelNote: "The speech model loads from this site — one-time, about 40 MB.",
-  primaryWorking: "Captioning…",
-  progressLabel: "Transcription progress",
-  primaryAgain: "Caption another video",
-  primaryReady: "Caption my video",
-  primaryWaiting: "Choose a video to caption",
-  limitLink: "Pro handles videos up to 2 hours",
-  pillCount: "captions",
-  wordCount: "words",
-  previewLabel: "Caption preview",
-  pause: "Pause",
-  play: "Play",
-  seekLabel: "Preview position",
-  aspectLabel: "Canvas shape",
-  draftNoVideo: "Draft restored. Choose the video again to preview and render the burned-in MP4.",
-  styleLabel: "Caption style",
-  pillStripLabel: "Caption list",
-  editLabel: "Edit",
-  saveEdit: "Save",
-  cancelEdit: "Cancel",
-  editWord: "Edit",
+  contactFormTitle: "Write to the owner",
+  contactEmailLabel: "Your email",
+  contactMessageLabel: "Your message",
+  contactSendLabel: "Send the message",
+  contactSending: "Sending…",
+  contactStored: "Stored. Your message is in the site's mailbox and the owner replies to this email address.",
+  contactSendFailed: "The message did not go through. Try again in a moment.",
 
-  // Errors
-  errUnsupported:
-    "This file could not be opened in the browser. Try an MP4, WebM or MOV file with an audio track.",
-  errTooLarge: "This file is over {limit}. Trim the clip or pick a smaller one.",
-  errTooLong: "The free tier handles videos up to {minutes} minutes. Trim the clip, or move long videos to Pro.",
-  errDecode: "This video's audio could not be opened. Export it as an MP4 or WebM with a standard audio track and try again.",
-  errModel: "The caption model could not load. Check your connection and try again.",
-  errCancelled: "Transcription stopped. Your draft is kept.",
-  errNoAudio: "This video has no audio track to transcribe.",
-  errRender: "This browser could not render the MP4. The SRT, VTT and TXT downloads still work.",
-  errGeneric: "Something went wrong. Your draft is kept — try again.",
-} satisfies Record<string, string>;
-
-export type UiStringKey = keyof typeof primary;
-export type UiStrings = Record<UiStringKey, string>;
-
-/** Each secondary language, keyed by its locale code ("es", "pt"). Written
- * for that market, not translated word for word: its examples, units and
- * genres are the ones its visitors know. A key left out shows the primary
- * text, which QA reports on that locale's pages. */
-const translations: Record<string, Partial<UiStrings>> = {
+  faqTitle: "Questions people ask",
 };
 
-/** The strings of one language, the primary text filling any key it lacks. */
-export function uiStringsFor(language: string): UiStrings {
-  const code = (language || "").trim().toLowerCase();
-  const own = translations[code] ?? translations[code.split("-")[0]] ?? {};
-  return { ...primary, ...own } as UiStrings;
-}
-
-/** Fill "{name}" slots: formatMessage(t.toolErrorTooLarge, { limit: "50 MB" }). */
-export function formatMessage(template: string, values: Record<string, string | number>): string {
-  return template.replace(/\{(\w+)\}/g, (slot, name: string) => (name in values ? String(values[name]) : slot));
-}
-
-/** A number as this language writes it (1,234.5 or 1.234,5). */
-export function formatNumber(value: number, language: string, options?: Intl.NumberFormatOptions): string {
-  return new Intl.NumberFormat(language || "en", options).format(value);
-}
-
-/** A price in its own currency, as this language writes it (R$ 29,90, 9,99 €). */
-export function formatPrice(amount: number, currency: string, language: string): string {
-  return new Intl.NumberFormat(language || "en", { style: "currency", currency }).format(amount);
+export function uiStringsFor(_language?: string): UiStrings {
+  return uiStringsEn;
 }

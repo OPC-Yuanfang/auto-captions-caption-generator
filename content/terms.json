@@ -1,40 +1,44 @@
 {
   "title": "Terms of Service – Auto Captions Caption Generator",
-  "description": "Terms for Auto Captions Caption Generator: captions in srt, vtt and txt formats, free on your device or with paid audio minutes in the cloud.",
+  "description": "The terms for using Auto Captions Caption Generator: what the tool does, what it does not promise, and the rules for free use and paid plans.",
   "h1": "Terms of Service",
-  "heroText": "By using this site you agree to these terms. In short: caption videos you have the rights to; free captions run on your device, paid audio minutes come from your plan; the captions you generate are yours.",
+  "heroText": "These terms govern your use of Auto Captions Caption Generator, an independent site run by its owner and not affiliated with any video platform, editor or caption brand named on the site. By using the tool or buying a plan you accept them.",
   "ctas": [
     {
       "label": "Use the caption generator",
       "href": "/",
       "primary": true
-    },
-    {
-      "label": "Read the refund policy",
-      "href": "/refund-policy/",
-      "primary": false
     }
   ],
   "sections": [
     {
-      "id": "your-rights",
-      "title": "Videos you may caption",
-      "body": "Use the tool only on videos and audio you own or have permission to caption. The captions you generate from your own material belong to you. Do not use the site to transcribe other people's content without their permission."
-    },
-    {
       "id": "the-service",
-      "title": "What the service does",
-      "body": "The site turns speech in your video into text captions with subtitle timing, downloadable in srt, vtt and txt formats. Free captions run on your own device and carry no watermark. Paid plans add cloud processing with a monthly allowance of audio minutes, and can apply animated caption styles. Captions make your videos more accessible to deaf and hard-of-hearing viewers, but automatic speech to text is not perfect: review the output before you publish it."
+      "title": "What the service is",
+      "body": "The site turns a video or audio file's speech into timed captions you can review and edit in the browser, then download as SRT, VTT or TXT, and the free downloads carry no watermark. The free result is made on your device; paid plans add cloud minutes for a stronger cloud model, described on the pricing page. Extra formats such as animated captions, when offered, are described on the page that sells them."
     },
     {
-      "id": "subscriptions",
-      "title": "Subscriptions and allowances",
-      "body": "Paid plans renew each month or year until cancelled. Your audio minute allowance resets at the start of each billing period and unused minutes do not roll over. When the allowance is used up you can wait for the reset or keep using the free device path."
+      "id": "accuracy",
+      "title": "Accuracy and your review",
+      "body": "Automatic transcription, including paid cloud transcription, makes mistakes: names, numbers, accents and noisy audio can come out wrong. You are responsible for reviewing captions before publishing them, including subtitle timing and spelling. The service is provided as it is, without a promise of perfect results."
     },
     {
-      "id": "availability",
-      "title": "Availability and liability",
-      "body": "The service is provided as is. We aim to keep it available and correct, but we do not promise it will be uninterrupted or error-free, and we are not liable for losses from captions you publish without checking. If a result looks wrong, tell us through the contact form and we will look at it."
+      "id": "your-content",
+      "title": "Your files and your rights to them",
+      "body": "You keep the rights to the files you caption and the captions you produce. You confirm the material you upload for cloud transcription is yours to process, and you do not use the tool to caption material whose rights you do not hold. Video accessibility obligations for your published content stay yours."
+    },
+    {
+      "id": "plans-and-billing",
+      "title": "Plans, billing and cancellation",
+      "body": "Paid plans, their prices and their monthly cloud-minute allowances are stated on the pricing page. Subscriptions renew until cancelled; cancelling is done as described in the refund and cancellation policy, and the intro price of $1 for the first month applies to new customers only."
+    },
+    {
+      "id": "changes",
+      "title": "Changes and contact",
+      "body": "These terms may be updated; the version on this page applies to your current use. Questions about the terms, a plan or a charge go through the contact form, and the owner reads every message."
     }
-  ]
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage"
+  }
 }

@@ -1,91 +1,142 @@
-import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
-import { RichText, SectionBlocks, FaqList } from "@/components/site/PageBlocks";
-import { uiStringsFor } from "@/lib/ui-strings";
-import type { PageSection } from "@/lib/content";
+import { SiteFooter, SiteHeader } from "../site/SiteChrome";
 import CaptionTool from "./CaptionTool";
+import { renderInline } from "@/lib/inline";
+import { uiStringsFor } from "@/lib/ui-strings";
 import type { NativeRouteProps } from "./registry";
 
+const ui = uiStringsFor("en");
+
+type Img = { src?: string; alt?: string; caption?: string; credit?: string; sourceUrl?: string };
+type Sec = {
+  id?: string;
+  title?: string;
+  body?: string;
+  steps?: { title: string; body: string }[];
+  items?: { title: string; body: string }[];
+  image?: Img;
+};
+type Faq = { question: string; answer: string };
+type Cta = { label: string; href: string; primary?: boolean };
+
 export default function HomePage({ content, config }: NativeRouteProps) {
-  const c = content;
-  const ui = uiStringsFor("en");
+  const c = content as unknown as {
+    h1?: string;
+    heroText?: string;
+    sections?: Sec[];
+    faq?: Faq[];
+    ctas?: Cta[];
+    hero?: Img;
+  };
+  const sections = c.sections ?? [];
+  const toolBody = sections.find((s) => s.id === "tool")?.body;
+  const contentSections = sections.filter((s) => s.id !== "tool");
+  const faq = c.faq ?? [];
+  const ctas = c.ctas ?? [];
+
+  const figure = (img: Img | undefined, ratio: { w: number; h: number }) =>
+    img?.src ? (
+      <figure className="ss-media">
+        <img src={img.src} alt={img.alt ?? ""} loading="lazy" width={ratio.w} height={ratio.h} />
+        <figcaption>
+          {img.caption}
+          {img.credit ? (
+            <>
+              {" · "}
+              <a href={img.sourceUrl} target="_blank" rel="noopener noreferrer nofollow">
+                {img.credit}
+              </a>
+            </>
+          ) : null}
+        </figcaption>
+      </figure>
+    ) : null;
+
   return (
     <>
       <SiteHeader config={config} />
-      <main id="main" className="page-main">
-        <div className="container">
-          <div className="page-head">
-            <h1 className="page-title">
-              {c.h1.replace(/\s*Generator$/, "").trim()}{" "}
-              <span className="karaoke-word">Generator</span>
-            </h1>
-            <p className="lede">
-              <RichText text={c.heroText.split(" Style the text")[0]} />
-            </p>
-          </div>
-          <div className="tool-mount">
-            <CaptionTool ui={ui} />
-          </div>
-          <p className="lede lede-after">
-            <RichText text={`Style the text${c.heroText.split(" Style the text")[1] ?? ""}`} />
-          </p>
-          {c.sections
-            .filter((s: PageSection) => s.id !== "closing")
-            .map((s: PageSection) => (
-              <section key={s.id} id={s.id} className="section">
-                <h2 className="section-title">{s.title}</h2>
-                {s.body ? (
-                  <p className="section-body"><RichText text={s.body} /></p>
-                ) : null}
-                {s.steps?.length ? (
-                  <ol className="point-list step-list">
-                    {s.steps.map((st) => (
-                      <li key={st.title}>
-                        <strong>{st.title}</strong> — <RichText text={st.body} />
-                      </li>
-                    ))}
-                  </ol>
-                ) : null}
-                {s.items?.length ? (
-                  <ul className="point-list">
-                    {s.items.map((it) => (
-                      <li key={it.title}>
-                        <strong>{it.title}</strong> — <RichText text={it.body} />
-                      </li>
-                    ))}
-                  </ul>
-                ) : null}
-              </section>
-            ))}
-          {c.faq?.length ? (
-            <section id="faq" className="section">
-              <h2 className="section-title">Frequently asked questions</h2>
-              <FaqList faq={c.faq} />
-            </section>
-          ) : null}
-          {c.sections
-            .filter((s: PageSection) => s.id === "closing")
-            .map((s: PageSection) => (
-              <section key={s.id} id={s.id} className="section closing-section">
-                <h2 className="section-title">{s.title}</h2>
-                {s.body ? (
-                  <p className="section-body"><RichText text={s.body} /></p>
-                ) : null}
-                {c.ctas?.length ? (
-                  <div className="closing-actions">
-                    {c.ctas.map((cta) => (
-                      <a
-                        key={cta.label}
-                        className={cta.primary ? "cta-primary" : "cta-secondary"}
-                        href={cta.href === "/" ? "#tool" : cta.href}
-                      >
-                        {cta.label}
-                      </a>
-                    ))}
+      <main id="main">
+        <header className="ss-hero">
+          <h1>{c.h1}</h1>
+          <p className="ss-hero-lead">{c.heroText}</p>
+        </header>
+
+        <CaptionTool ui={ui} note={toolBody} />
+
+        {contentSections.map((s) => {
+          const steps = s.steps ?? [];
+          const items = s.items ?? [];
+          const band = items.length > 0;
+          return (
+            <section key={s.id ?? s.title} className={`ss-section${band ? " ss-band" : ""}`} id={s.id ?? undefined}>
+              <div className="ss-container">
+                {steps.length ? (
+                  <div className="ss-split">
+                    <div className="ss-split-main">
+                      <h2>{s.title}</h2>
+                      {s.body ? <p className="ss-body">{renderInline(s.body, `${s.id ?? "sec"}-body`)}</p> : null}
+                      <ol className="ss-steps">
+                        {steps.map((st) => (
+                          <li key={st.title}>
+                            <strong>{st.title}</strong>
+                            <span>{renderInline(st.body, `step-${st.title.slice(0, 16)}`)}</span>
+                          </li>
+                        ))}
+                      </ol>
+                    </div>
+                    {figure(s.image, { w: 720, h: 540 })}
                   </div>
-                ) : null}
-              </section>
-            ))}
-        </div>
+                ) : (
+                  <>
+                    <h2>{s.title}</h2>
+                    {s.body ? <p className="ss-body">{renderInline(s.body, `${s.id ?? "sec"}-body`)}</p> : null}
+                    {items.length ? (
+                      <div className="ss-cards" data-columns="2">
+                        {items.map((item) => (
+                          <div className="ss-card" key={item.title}>
+                            <strong>{item.title}</strong>
+                            <span>{renderInline(item.body, `item-${item.title.slice(0, 16)}`)}</span>
+                          </div>
+                        ))}
+                      </div>
+                    ) : null}
+                  </>
+                )}
+              </div>
+            </section>
+          );
+        })}
+
+        {faq.length ? (
+          <section className="ss-section" id="faq">
+            <div className="ss-container">
+              <h2>{ui.faqTitle}</h2>
+              <div className="ss-faq">
+                {faq.map((f) => (
+                  <details className="ss-faq-item" key={f.question}>
+                    <summary>{f.question}</summary>
+                    <p className="ss-body">{renderInline(f.answer, `faq-${f.question.slice(0, 12)}`)}</p>
+                  </details>
+                ))}
+              </div>
+            </div>
+          </section>
+        ) : null}
+
+        <section className="ss-section ss-band ss-closing" id="closing" aria-label={ctas[0]?.label}>
+          <div className="ss-container ss-actions">
+            {ctas.map((cta, i) =>
+              cta.primary ? (
+                <a key={i} className="ss-primary ss-primary-link" href="#tool">
+                  {cta.label}
+                </a>
+              ) : (
+                <a key={i} className="ss-quiet" href={cta.href}>
+                  {cta.label}
+                </a>
+              ),
+            )}
+          </div>
+        </section>
       </main>
       <SiteFooter config={config} />
     </>

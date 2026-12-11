@@ -1,0 +1,39 @@
+{
+  "title": "Cookie Policy",
+  "description": "What Auto Captions Caption Generator stores in your browser: local tool data, billing cookies from the payment provider, and nothing sold to advertisers.",
+  "h1": "Cookie Policy",
+  "heroText": "This site keeps browser storage to a minimum: what the caption tool needs to work on your device, and the cookies the payment provider sets during checkout. Nothing here is sold or shared with advertisers.",
+  "ctas": [
+    {
+      "label": "Read the privacy policy",
+      "href": "/privacy/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "local-storage",
+      "title": "What the tool stores on your device",
+      "body": "The free caption generator runs in your browser and may keep small amounts of local data, such as your editor settings, so the tool behaves the same when you come back. That data stays on your device and clearing your browser data removes it."
+    },
+    {
+      "id": "billing-cookies",
+      "title": "Cookies during checkout",
+      "body": "When you buy a plan, the payment provider sets its own cookies to run the checkout securely and prevent fraud. Those cookies belong to the provider and are described in its own notice at checkout."
+    },
+    {
+      "id": "no-tracking",
+      "title": "What is not set",
+      "body": "The site sets no advertising cookies and takes part in no ad networks. If that ever changes, this page is updated first."
+    },
+    {
+      "id": "questions",
+      "title": "Questions",
+      "body": "Questions about cookies, storage or deletion go through the contact form; how files and text are handled is in the privacy policy."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage"
+  }
+}

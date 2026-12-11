@@ -1,0 +1,39 @@
+{
+  "title": "Refund & Cancellation Policy",
+  "description": "How to cancel a subscription to Auto Captions Caption Generator and when a charge is refunded.",
+  "h1": "Refund & Cancellation Policy",
+  "heroText": "Plans renew monthly or yearly and you can cancel at any time. Cancelling stops the next charge; this page explains how, and when an already-made charge is refunded.",
+  "ctas": [
+    {
+      "label": "See current plans",
+      "href": "/pricing/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "cancelling",
+      "title": "Cancelling a subscription",
+      "body": "You can cancel at any time. Cancellation stops the next renewal: you keep everything your plan includes, including any unused cloud minutes, until the end of the period you already paid for, and you are not charged again after that. Monthly Pro is $7 a month and Max is $15 a month; the yearly plans are $70 and $150 a year. If a cloud-minute allowance runs out before the period ends, the free on-device tool still works as always."
+    },
+    {
+      "id": "refunds",
+      "title": "When a charge is refunded",
+      "body": "If you were charged in error, charged after you cancelled, or a paid cloud transcription failed to deliver a usable result, write through the contact form with the name on the order, the date of the charge and what went wrong, and the charge is refunded."
+    },
+    {
+      "id": "intro-offer",
+      "title": "The $1 first month",
+      "body": "New customers can start Pro for $1 for the first month. After that first month the plan continues at the regular $7 monthly price unless you cancel before it ends. The offer is for new customers only and cannot be stacked with itself."
+    },
+    {
+      "id": "how-to-reach-us",
+      "title": "How to reach us",
+      "body": "Every cancellation question and refund request goes through the contact form on the contact page. Include the date of the charge so it can be found quickly."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage"
+  }
+}
