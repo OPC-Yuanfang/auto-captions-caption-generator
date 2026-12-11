@@ -114,8 +114,8 @@ html[data-state="working"] .ss-primary{cursor:progress;filter:none;}
 .ss-footer-row a{color:var(--text-dim);}
 
 /* --- Chrome: brand, header links, footer (tone steps, no thin rules) --- */
-.ss-skip{position:fixed;left:12px;top:12px;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;z-index:60;background:var(--accent);color:var(--on-accent);padding:10px 16px;border-radius:8px;font:600 15px var(--font-text,inherit);text-decoration:none;}
-.ss-skip:focus-visible{width:auto;height:auto;overflow:visible;clip-path:none;}
+.ss-skip{position:fixed;left:12px;top:12px;transform:translateY(-220%);z-index:60;background:var(--accent);color:var(--on-accent);padding:10px 16px;border-radius:8px;font:600 15px var(--font-text,inherit);text-decoration:none;}
+.ss-skip:focus-visible{transform:none;}
 .ss-brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:var(--text);}
 .ss-brand img,.ss-brand svg{width:30px;height:30px;border-radius:8px;display:block;}
 .ss-brand-word{font-weight:600;font-size:16.5px;letter-spacing:-.01em;white-space:nowrap;}
