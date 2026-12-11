@@ -1041,5 +1041,6 @@
       "own_domain",
       "google_sign_in"
     ]
-  }
+  },
+  "attribution": false
 }
