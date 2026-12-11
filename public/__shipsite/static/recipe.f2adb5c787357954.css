@@ -18,6 +18,7 @@ html{background:var(--background);color:var(--text);font-family:var(--sans);font
 .ss-hero{max-width:1200px;margin:0 auto;padding:36px 24px 56px;}
 .ss-hero h1{font-size:clamp(34px,4.6vw,54px);line-height:1.1;font-weight:600;letter-spacing:-0.015em;margin:0 0 10px;max-width:22ch;text-wrap:balance;}
 .ss-hero-lead{color:var(--text-dim);font-size:18px;margin:0 0 24px;max-width:52ch;}
+.ss-hero-lead.ss-tool-intro{margin:18px 0 0;max-width:1036px;}
 @media (max-width:430px){.ss-hero{padding-top:22px;}.ss-hero-lead{max-width:34ch;}}
  
 .ss-tool{background:var(--surface);border:1px solid var(--edge);border-radius:var(--radius);padding:22px;max-width:1080px;}

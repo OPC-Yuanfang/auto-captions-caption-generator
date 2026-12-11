@@ -5,7 +5,7 @@
   "heroText": "Upload a video, let your device transcribe the speech, and download a ready SRT file — free, with no watermark and no sign-up. This auto caption generator runs entirely in your browser, so your footage is never uploaded, and the finished captions are yours to take anywhere: SRT, VTT or plain text.",
   "ctas": [
     {
-      "label": "Generate captions now",
+      "label": "Choose a video to start",
       "href": "/",
       "primary": true
     },
@@ -72,6 +72,26 @@
           "body": "Deaf and hard-of-hearing viewers, and anyone watching muted, get the same words at the same time."
         }
       ]
+    },
+    {
+      "id": "free-no-watermark",
+      "title": "Free auto caption generator, no watermark",
+      "body": "This is a free auto caption generator with no watermark. Generating a subtitle file (SRT or VTT) costs nothing, and nothing is stamped on your exported captions or video, so you can take the captions straight to YouTube, TikTok or your editor."
+    },
+    {
+      "id": "why-no-watermark",
+      "title": "Why a subtitle file has no watermark",
+      "body": "A subtitle file is plain text — SRT and VTT are just timestamps and words — so there is nothing for a watermark to live on. Many similar tools stamp their watermark on the video export and charge per export; this site runs the caption generator in your browser and exports the subtitle file free, and paid plans only add speed and accuracy, never a cleaner file."
+    },
+    {
+      "id": "export-formats",
+      "title": "Export formats and where they work",
+      "body": "Export SRT and VTT subtitle files, ready to upload straight to YouTube or Vimeo, or to import into editors like CapCut and Premiere."
+    },
+    {
+      "id": "faq-extra",
+      "title": "Two quick answers",
+      "body": "Does the free version carry a watermark? No — subtitle files are plain text: no watermark, no paywall. Do you need to log in? No — open the page and start."
     }
   ],
   "faq": [

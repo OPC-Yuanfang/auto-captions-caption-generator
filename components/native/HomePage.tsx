@@ -57,10 +57,10 @@ export default function HomePage({ content, config }: NativeRouteProps) {
       <main id="main">
         <header className="ss-hero">
           <h1>{c.h1}</h1>
-          <p className="ss-hero-lead">{c.heroText}</p>
         </header>
 
         <CaptionTool ui={ui} note={toolBody} />
+        {c.heroText ? <p className="ss-hero-lead ss-tool-intro">{c.heroText}</p> : null}
 
         {contentSections.map((s) => {
           const steps = s.steps ?? [];
