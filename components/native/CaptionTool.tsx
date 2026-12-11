@@ -333,8 +333,16 @@ export default function CaptionTool({ ui, note }: { ui: UiStrings; note?: string
             setProgress(60 + (m.done ?? 0) / Math.max(1, m.total ?? 1) * 36);
           } else if (m.type === "done") {
             // Whisper fills silence with hallucinated tokens past the clip's
-            // own end; those are not speech.
-            const words = (m.words ?? []).filter((w) => w.e < realDur - 0.05);
+            // own end, and its timestamps on very short clips run slightly
+            // over that end too. Clamp every word into the clip's real span
+            // instead of dropping them, so a short spoken clip still captions.
+            const words = (m.words ?? [])
+              .map((w) => ({
+                w: w.w,
+                s: Math.max(0, Math.min(w.s, realDur - 0.08)),
+                e: Math.min(Math.max(w.s + 0.08, w.e), realDur),
+              }))
+              .filter((x) => x.s < realDur - 0.08);
             setPills(groupWords(words));
             setNoSpeechReason(words.length === 0 ? "silent" : null);
             setProgress(100);
