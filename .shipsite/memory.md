@@ -14,6 +14,7 @@ _(none yet)_
 _(none yet)_
 
 ## Product decisions
+- 2026-12-11 · The .ss-primary not-ready state (aria-disabled) must keep full-opacity accent ink (muted accent surface via color-mix, cursor:not-allowed, no brightness/opacity dimming) — dimming made button#run measure 1.02:1 on / and  — why: Live-site contrast measurement on the home run button; never hide or dim the words to pass. (from run_bac28da2-c3d)
 - 2026-12-04 · Caption tool ships exactly 15 free style presets (karaoke ×2, emoji ×2 included) in lib/captions.ts CAPTION_STYLES — the parity T3 "match ~15 preset groups" line; keep the count at 15+ and all free. — why: QA blocked T3 at 7 styles (under half the decided set); adding 8 data-driven presets fixed it and verified on the live deploy. (from run_12c3fdfe-c8b)
 - 2026-12-04 · Maker chose build: The home route's full loop completes logged out: click the run button (it carries the data-jtbd-action hook), the sample clip transcribes as before, the result — why: QA run run_a64b2a94-8a1-infra-qa blocked on 12 findings, all defects in the built export/download path and controls: the MP4 encoder is called without config.quality (inline "config.quality must be provided"), SRT/VTT/TXT controls never pro (from run_a64b2a94-8a1-infra-qa)
 
