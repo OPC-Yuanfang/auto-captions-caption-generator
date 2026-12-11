@@ -119,8 +119,8 @@ html[data-state="working"] .ss-primary{cursor:progress;filter:none;}
 .ss-footer-row a{color:var(--text-dim);}
 
 /* --- Chrome: brand, header links, footer (tone steps, no thin rules) --- */
-.ss-skip{position:absolute;left:-9999px;top:0;z-index:60;background:var(--accent);color:var(--on-accent);padding:10px 16px;border-radius:8px;font:600 15px var(--font-text,inherit);text-decoration:none;}
-.ss-skip:focus-visible{left:12px;top:12px;}
+.ss-skip{position:fixed;left:12px;top:12px;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;z-index:60;background:var(--accent);color:var(--on-accent);padding:10px 16px;border-radius:8px;font:600 15px var(--font-text,inherit);text-decoration:none;}
+.ss-skip:focus-visible{width:auto;height:auto;overflow:visible;clip-path:none;}
 .ss-brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:var(--text);}
 .ss-brand img,.ss-brand svg{width:30px;height:30px;border-radius:8px;display:block;}
 .ss-brand-word{font-weight:600;font-size:16.5px;letter-spacing:-.01em;white-space:nowrap;}
@@ -315,6 +315,7 @@ a.ss-plan-btn.is-primary{background:var(--accent);border-color:var(--accent);col
 a.ss-plan-btn.is-primary:hover{filter:brightness(1.08);}
 a.ss-plan-btn.is-primary:active{filter:brightness(.86);}
 .ss-plan-note{color:var(--text-dim);font-size:13px;line-height:1.5;}
+.ss-scroll{contain:inline-size;}
 .ss-plan-table{width:100%;border-collapse:collapse;font-size:14.5px;min-width:640px;}
 .ss-plan-table th,.ss-plan-table td{text-align:left;padding:10px 14px;vertical-align:top;}
 .ss-plan-table thead th{color:var(--text);font-weight:600;font-size:14px;}
