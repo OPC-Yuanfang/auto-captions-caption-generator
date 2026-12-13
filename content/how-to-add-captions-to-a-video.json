@@ -46,7 +46,7 @@
       "title": "Before and after: a real run"
     },
     {
-      "body": "Choose burned in captions or srt by where the video posts, not by taste: adding captions to video as burned-in text suits mute-autoplay feeds, while an SRT sidecar suits caption-toggle platforms. Follow this once with your own video in front of you — it is the third step above, taken slowly:\n\n1. Finish your word fixes in the editor first, so both exports come from the same corrected cues.\n2. Ask where the video is going. A mute-autoplay feed (TikTok, Reels, Shorts) shows burned-in captions reliably, so pick the burned-in MP4 there.\n3. A platform with a caption toggle (YouTube, LinkedIn) reads a sidecar file instead — pick SRT, VTT or TXT and upload it alongside the video.\n4. Publishing the same video to both kinds of platform? Export twice from the same result: the tool gives you the burned-in MP4 and the SRT from one pass.",
+      "body": "Choose burned in captions or srt by where the video posts, not by taste: you add captions to video as burned-in text for mute-autoplay feeds, and as an SRT sidecar for caption-toggle platforms. Follow this once with your own video in front of you — it is the third step above, taken slowly:\n\n1. Finish your word fixes in the editor first, so both exports come from the same corrected cues.\n2. Ask where the video is going. A mute-autoplay feed (TikTok, Reels, Shorts) shows burned-in captions reliably, so pick the burned-in MP4 there.\n3. A platform with a caption toggle (YouTube, LinkedIn) reads a sidecar file instead — pick SRT, VTT or TXT and upload it alongside the video.\n4. Publishing the same video to both kinds of platform? Export twice from the same result: the tool gives you the burned-in MP4 and the SRT from one pass.",
       "id": "export",
       "title": "Burned-in captions or SRT: pick by publishing platform"
     },
@@ -56,7 +56,7 @@
       "title": "Where caption style gets decided: in the tool, or in your editing software"
     },
     {
-      "body": "Noisy audio is where transcripts fail, so work in that order: let the transcription finish the whole video first, then proofread — never cue-by-cue while it runs. Read the transcript top to bottom against the audio, and give the words noise hits hardest an extra look: names (the model spells unfamiliar ones phonetically), homophones (their/there, affect/effect — the example above caught \"effect\" for \"affect\"), numbers and times (\"fifteen\" against \"fifty\"), and speaker handoffs, where a cue split between two voices can leave one speaker's words under the other's. Research on subtitle reading found viewers lean on captions most when the soundtrack degrades (see [W3C WAI, Captions](https://www.w3.org/WAI/media/av/captions/)) — exactly the condition that also makes machine transcripts shakiest, which is why this pass matters. Fix the words in the editor; the timestamps come from the audio and are already right.",
+      "body": "When you add captions to video with background noise, the transcript is what fails, so work in that order: let the transcription finish the whole video first, then proofread — never cue-by-cue while it runs. Read the transcript top to bottom against the audio, and give the words noise hits hardest an extra look: names (the model spells unfamiliar ones phonetically), homophones (their/there, affect/effect — the example above caught \"effect\" for \"affect\"), numbers and times (\"fifteen\" against \"fifty\"), and speaker handoffs, where a cue split between two voices can leave one speaker's words under the other's. Research on subtitle reading found viewers lean on captions most when the soundtrack degrades (see [W3C WAI, Captions](https://www.w3.org/WAI/media/av/captions/)) — exactly the condition that also makes machine transcripts shakiest, which is why this pass matters. Fix the words in the editor; the timestamps come from the audio and are already right.",
       "id": "noise-proofread",
       "title": "Captions with background noise: transcribe first, then proofread these words"
     },
@@ -81,7 +81,7 @@
       "title": "What if the video has no speech?"
     },
     {
-      "body": "Everything you just walked through costs nothing: the transcription in step 2, the styling in step 3, and both exports — burned-in MP4 and the SRT, VTT or TXT file. No sign-up opens, no account is created, and no watermark is added at any step. Videos up to 20 minutes (500 MB) run on your own device, so processing finishes when your device finishes, with a progress readout the whole way.",
+      "body": "Everything it takes to add captions to video this way costs nothing: the transcription in step 2, the styling in step 3, and both exports — burned-in MP4 and the SRT, VTT or TXT file. No sign-up opens, no account is created, and no watermark is added at any step. Videos up to 20 minutes (500 MB) run on your own device, so processing finishes when your device finishes, with a progress readout the whole way.",
       "id": "free",
       "title": "What the three steps cost"
     },
