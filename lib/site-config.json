@@ -249,6 +249,17 @@
       "navLabel": "Add Captions",
       "lastModified": "2026-12-11",
       "canonical": "/how-to-add-captions-to-a-video/"
+    },
+    {
+      "path": "/srt-file-generator/",
+      "contentKey": "srt-file-generator",
+      "role": "tool_variant",
+      "title": "SRT File Generator – Free, No Watermark, In Your Browser",
+      "description": "Turn a video's speech into a timed SRT subtitle file right in your browser: no sign-up, no upload, no watermark. Edit each cue, then download SRT free.",
+      "index": true,
+      "navLabel": "SRT file generator",
+      "lastModified": "2026-12-13",
+      "canonical": "/srt-file-generator/"
     }
   ],
   "nav": [
@@ -263,6 +274,10 @@
     {
       "label": "Add Captions",
       "href": "/how-to-add-captions-to-a-video/"
+    },
+    {
+      "label": "SRT file generator",
+      "href": "/srt-file-generator/"
     }
   ],
   "navGroups": [],

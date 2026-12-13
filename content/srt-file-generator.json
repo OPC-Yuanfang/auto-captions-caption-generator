@@ -1,0 +1,73 @@
+{
+  "title": "SRT File Generator – Free, No Watermark, In Your Browser",
+  "description": "Turn a video's speech into a timed SRT subtitle file right in your browser: no sign-up, no upload, no watermark. Edit each cue, then download SRT free.",
+  "h1": "Turn a video into an SRT file — free, no sign-up",
+  "heroText": "The auto caption generator you're looking at is preset on this page to do one job: take the speech in your video and hand you back a numbered, timecoded SRT file. It runs entirely in your browser — no sign-up, nothing uploaded to a server, and no watermark on the file you download.",
+  "ctas": [
+    {
+      "label": "SRT or burned-in captions? See the guide",
+      "href": "/how-to-add-captions-to-a-video/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "inside-srt",
+      "title": "What's inside the file you're about to export",
+      "body": "An SRT file is plain text, so you can open it in any text editor and read it. Each subtitle is a cue with three parts — a number, a start and end timecode joined by an arrow, and the line itself. Milliseconds come after a comma, not a dot. Here's a real cue pair from the tool's output, annotated:",
+      "items": [
+        {
+          "title": "The whole file, annotated",
+          "body": "`1` ← cue number\n`00:00:00,000 --> 00:00:02,400` ← start `-->` end, HH:MM:SS,mmm\n`So the first thing you wanna do` ← cue text\n\n`2`\n`00:00:02,400 --> 00:00:05,100`\n`is pick the right export format`\n\nThe cue number tells the player the order. The timecodes tell it exactly when each line appears and disappears. The text is what viewers read. That's all an SRT is — and that's exactly what the tool below builds for you from the speech in your video."
+        }
+      ]
+    },
+    {
+      "id": "steps",
+      "title": "From upload to download in four steps",
+      "body": "Nothing here needs an account, a cloud step, or a payment at the end. The whole flow runs on your device:",
+      "items": [
+        {
+          "title": "1. Drop in the video",
+          "body": "Drop your file onto the tool — any aspect ratio, no resizing or prepping needed. The video never leaves your device."
+        },
+        {
+          "title": "2. The tool transcribes the speech",
+          "body": "Transcription runs in your browser, on your machine. No upload, no queue on someone else's server."
+        },
+        {
+          "title": "3. Cues are generated with timestamps",
+          "body": "The transcript is split into cues, each one carrying its own start and end timecode in the comma format above."
+        },
+        {
+          "title": "4. Download the .srt",
+          "body": "Download the finished file. No account to make, no round-trip through a cloud, no export fee."
+        }
+      ]
+    },
+    {
+      "id": "fix-words",
+      "title": "Fix misheard words without breaking the timings",
+      "body": "Transcription occasionally hears a name phonetically or picks the wrong homophone. The tool's editor shows your cues line by line — click into a cue, retype the word, done. Correcting text never shifts the timecodes, because the timings come from the audio, not the words. So a typo fixed at cue 14 leaves cues 1 through 13 exactly where they were, and the file stays valid for whatever reads it next. If you want a fuller proofreading pass — which words to check first, how to handle noisy audio — the guide to [adding captions to a video](/how-to-add-captions-to-a-video/) walks through it step by step."
+    },
+    {
+      "id": "where-it-goes",
+      "title": "Where the SRT file goes",
+      "body": "SRT is the sidecar format nearly every tool speaks, so one download covers all of these: import into Premiere, Final Cut, CapCut or DaVinci Resolve and the cues land on your timeline already timed; upload the file to YouTube as a caption track and viewers can toggle it on; pair it with a .vtt for HTML5 web players. You don't have to choose between formats up front — the same transcription also exports VTT and TXT, also free, whenever you need them."
+    },
+    {
+      "id": "sample-clip",
+      "title": "Try the sample clip before your own video",
+      "body": "Not ready to drop in your own file? Run the built-in sample through the full flow first: you'll see a real SRT output generated from it and the processing wait as it happens, then you can generate the finished file and download it exactly as it comes — nothing added to it. One thing to expect: the free tier promises the job completes, not that it completes fast. If you want the faster, more accurate lane, that's what the paid plan is for. When you've seen the sample through, scroll back up and generate the SRT for your own video."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I generate an SRT from an audio-only file?",
+      "answer": "Yes — drop in an audio file and the same transcription runs; only the SRT comes out the other end, since there's no picture to caption."
+    },
+    {
+      "question": "What if my video has no speech?",
+      "answer": "Captions are a transcript of speech, so a music-only or silent video gives the tool nothing to transcribe. If the video does need on-screen text for a mute-autoplay feed, burned-in captions on a spoken video are the better fit — the how-to guide covers that case."
+    }
+  ]
+}

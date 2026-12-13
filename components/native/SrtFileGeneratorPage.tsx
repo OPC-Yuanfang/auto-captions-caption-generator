@@ -1,0 +1,165 @@
+import type { ReactNode } from "react";
+
+import { SiteFooter, SiteHeader } from "../site/SiteChrome";
+import CaptionTool from "./CaptionTool";
+import { renderInline } from "@/lib/inline";
+import { uiStringsFor } from "@/lib/ui-strings";
+import type { NativeRouteProps } from "./registry";
+
+const ui = uiStringsFor("en");
+
+type Sec = { id?: string; title?: string; body?: string; items?: { title: string; body: string }[] };
+type Faq = { question: string; answer: string };
+type Cta = { label: string; href: string; primary?: boolean };
+
+/**
+ * A body block whose lines open with a backticked code span (`code` ← note)
+ * renders as the guide's cue rows; prose blocks render as body copy.
+ */
+function annotatedBlock(block: string, keyPrefix: string): ReactNode {
+  if (!block.includes("`")) {
+    return (
+      <p className="ss-body" key={keyPrefix}>
+        {renderInline(block, keyPrefix)}
+      </p>
+    );
+  }
+  return (
+    <div className="ss-guide-transcript" key={keyPrefix}>
+      {block.split("\n").map((line, i) => {
+        const m = /^`([^`]*)`\s*(.*)$/.exec(line.trim());
+        if (!m) {
+          return (
+            <p className="ss-body" key={`${keyPrefix}-${i}`}>
+              {renderInline(line, `${keyPrefix}-${i}`)}
+            </p>
+          );
+        }
+        return (
+          <div className="ss-guide-cue" key={`${keyPrefix}-${i}`}>
+            <code className="ss-guide-ts">{m[1]}</code>
+            <span className="ss-guide-text">{annotatedInline(m[2], `${keyPrefix}-t${i}`)}</span>
+          </div>
+        );
+      })}
+    </div>
+  );
+}
+
+/** Inline annotation text: backticked spans render as code; the rest stays as written. */
+function annotatedInline(text: string, keyPrefix: string): ReactNode[] {
+  return text.split(/(`[^`]*`)/g).map((seg, i) =>
+    seg.length > 1 && seg.startsWith("`") && seg.endsWith("`") ? (
+      <code key={`${keyPrefix}-${i}`}>{seg.slice(1, -1)}</code>
+    ) : (
+      <span key={`${keyPrefix}-${i}`}>{seg}</span>
+    ),
+  );
+}
+
+/** Section bodies may carry several paragraphs; item bodies may carry annotated cue blocks. */
+function paragraphs(body: string, keyPrefix: string): ReactNode[] {
+  return body.split("\n\n").map((block, i) => (
+    <p className={i === 0 ? "ss-lead lead" : "ss-body"} key={`${keyPrefix}-${i}`}>
+      {renderInline(block, `${keyPrefix}-${i}`)}
+    </p>
+  ));
+}
+
+function itemBody(body: string, keyPrefix: string): ReactNode[] {
+  return body.split("\n\n").map((block, i) => annotatedBlock(block, `${keyPrefix}-${i}`));
+}
+
+/**
+ * /srt-file-generator/ — the frozen content page for the timed-file search
+ * intent. Same chrome, type, palette and section components as the guide and
+ * the home page; the site's own browser caption tool sits below the hero and
+ * exports the SRT file the page talks about. No new tool, no sign-in, no
+ * upload to a server, no price.
+ */
+export default function SrtFileGeneratorPage({ content, config }: NativeRouteProps) {
+  const c = content as unknown as {
+    h1?: string;
+    heroText?: string;
+    sections?: Sec[];
+    faq?: Faq[];
+    ctas?: Cta[];
+  };
+  const sections = c.sections ?? [];
+  const faq = c.faq ?? [];
+  const ctas = c.ctas ?? [];
+
+  return (
+    <>
+      <SiteHeader config={config} />
+      <main id="main">
+        <section className="ss-hero" aria-label={c.h1}>
+          <h1>{c.h1}</h1>
+          {c.heroText ? <p className="ss-hero-lead">{c.heroText}</p> : null}
+          <div className="ss-actions ss-hero-actions">
+            {ctas.map((cta, i) =>
+              cta.primary ? (
+                <a key={i} className="ss-primary ss-primary-link" href={cta.href}>
+                  {cta.label}
+                </a>
+              ) : (
+                <a key={i} className="ss-quiet" href={cta.href}>
+                  {cta.label}
+                </a>
+              ),
+            )}
+          </div>
+        </section>
+
+        <CaptionTool ui={ui} />
+
+        {sections.map((s) => {
+          const items = s.items ?? [];
+          const band = items.length > 0;
+          return (
+            <section
+              key={s.id ?? s.title}
+              className={`ss-section${band ? " ss-band" : ""}`}
+              id={s.id ?? undefined}
+              aria-labelledby={s.id ? `${s.id}-title` : undefined}
+            >
+              <div className="ss-container">
+                <div className="ss-head">
+                  <h2 id={s.id ? `${s.id}-title` : undefined}>{s.title}</h2>
+                  {s.body ? paragraphs(s.body, `${s.id ?? "sec"}-body`) : null}
+                </div>
+                {items.length ? (
+                  <div className="ss-cards" data-columns="2">
+                    {items.map((item) => (
+                      <div className="ss-card" key={item.title}>
+                        <strong>{item.title}</strong>
+                        <div>{itemBody(item.body, `item-${item.title.slice(0, 16)}`)}</div>
+                      </div>
+                    ))}
+                  </div>
+                ) : null}
+              </div>
+            </section>
+          );
+        })}
+
+        {faq.length ? (
+          <section className="ss-section" id="faq">
+            <div className="ss-container">
+              <h2>{ui.faqTitle}</h2>
+              <div className="ss-faq">
+                {faq.map((f) => (
+                  <details className="ss-faq-item" key={f.question} open={f === faq[0]}>
+                    <summary>{f.question}</summary>
+                    <p className="ss-body">{renderInline(f.answer, `srt-faq-${f.question.slice(0, 12)}`)}</p>
+                  </details>
+                ))}
+              </div>
+            </div>
+          </section>
+        ) : null}
+      </main>
+      <SiteFooter config={config} />
+    </>
+  );
+}
