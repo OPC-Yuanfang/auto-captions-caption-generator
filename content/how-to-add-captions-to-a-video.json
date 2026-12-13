@@ -39,7 +39,7 @@
           "title": "Before — the raw transcript"
         },
         {
-          "body": "Two edits — \"wanna\" → \"want to\", \"effect\" → \"affect\" — plus a bold white-on-dark style positioned centre-frame, and the same cues are publish-ready:\n\n`00:00:00,000 --> 00:00:02,400`\n**So the first thing you want to**\n\n`00:00:02,400 --> 00:00:05,100`\n**is pick the right export format**\n\n`00:00:05,100 --> 00:00:08,300`\n**'cause it's gonna affect where your**\n\n`00:00:08,300 --> 00:00:11,900`\n**viewers can actually see the captions**\n\nThat whole pass — upload to this finished state — is the three steps above. The transcript got every timestamp right on the first try; only word choice needed a read-through.",
+          "body": "Two edits — \"wanna\" → \"want to\", \"effect\" → \"affect\" — plus a bold white-on-dark style positioned centre-frame, and the same cues are publish-ready:\n\n`00:00:00,000 --> 00:00:02,400`\n**So the first thing you want to**\n\n`00:00:02,400 --> 00:00:05,100`\n**is pick the right export format**\n\n`00:00:05,100 --> 00:00:08,300`\n**'cause it's gonna affect where your**\n\n`00:00:08,300 --> 00:00:11,900`\n**viewers can actually see the captions**\n\nThat whole pass — upload to this finished state — is one run of the tool. The transcript got every timestamp right on the first try; only word choice needed a read-through.",
           "title": "After — the styled, corrected captions"
         }
       ],
@@ -114,7 +114,7 @@
       "question": "What if my video has background noise?"
     },
     {
-      "answer": "Export the SRT, not only the burned-in version: an SRT lets platforms and screen readers treat your captions as real text rather than baked-in pixels. The three steps above produce both from one pass, so add the file export to the same run before you close the page.",
+      "answer": "Export the SRT, not only the burned-in version: an SRT lets platforms and screen readers treat your captions as real text rather than baked-in pixels. Both come out of one pass, so add the file export to the same run before you close the page.",
       "question": "Do captions actually make a video more accessible?"
     }
   ]

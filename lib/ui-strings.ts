@@ -113,7 +113,7 @@ export const uiStringsEn: UiStrings = {
 
   toolAria: "Caption generator",
   dropTitle: "Add a video to caption",
-  dropHint: "MP4, WebM, MOV or an audio file — it stays on your device.",
+  dropHint: "MP4, WebM, MOV or an audio file.",
   fileButton: "Choose file",
   fileInputAria: "Choose the video or audio file to caption",
   runNotReady: "Choose a video to start",
