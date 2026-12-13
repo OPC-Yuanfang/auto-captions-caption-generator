@@ -76,7 +76,7 @@
     {
       "id": "free-why",
       "title": "Where the free and no-watermark part comes from: transcription happens on your device",
-      "body": "This free auto caption generator with no watermark costs nothing for a structural reason: the open-source speech model runs inside your browser tab. The video is read locally on your device and never uploaded, so there is no server time to pay for — and nothing to pass on to you. Because nothing touches a server, nothing is stamped on your export either; the caption file is plain text and stays exactly as the tool wrote it. An auto caption generator free online usually means uploading hours of footage and waiting in a queue; this one works right in the tab, on the file already on your machine."
+      "body": "If you searched for a free auto caption generator no watermark, here is the structural reason one can be both: the open-source speech model runs inside your browser tab. The video is read locally on your device and never uploaded, so there is no server time to pay for — and nothing to pass on to you. Because nothing touches a server, nothing is stamped on your export either; the caption file is plain text and stays exactly as the tool wrote it. An auto caption generator free online usually means uploading hours of footage and waiting in a queue; this one works right in the tab, on the file already on your machine."
     },
     {
       "id": "free-limits",
@@ -90,7 +90,7 @@
       "items": [
         {
           "title": "SRT — editors and YouTube",
-          "body": "The most widely accepted subtitle file and the auto subtitle generator default download. Premiere, DaVinci Resolve and CapCut import it directly, and YouTube reads it as real timed text viewers can toggle and search can index."
+          "body": "The most widely accepted subtitle file and the auto subtitle generator free default: Premiere, DaVinci Resolve and CapCut import it directly, and YouTube reads it as real timed text viewers can toggle and search can index."
         },
         {
           "title": "VTT — web players and HTML5 video",
