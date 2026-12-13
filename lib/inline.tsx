@@ -30,3 +30,11 @@ export function renderInline(text: string, keyPrefix = "i"): ReactNode[] {
   if (last < text.length) out.push(text.slice(last));
   return out;
 }
+
+/**
+ * The same markdown links as plain text: structured data (JSON-LD answers)
+ * carries text only, so a link becomes its label.
+ */
+export function stripMarkdownLinks(text: string): string {
+  return text.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, "$1");
+}

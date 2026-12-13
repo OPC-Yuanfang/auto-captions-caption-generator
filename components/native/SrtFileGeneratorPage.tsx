@@ -95,7 +95,6 @@ export default function SrtFileGeneratorPage({ content, config }: NativeRoutePro
       <main id="main">
         <section className="ss-hero" aria-label={c.h1}>
           <h1>{c.h1}</h1>
-          {c.heroText ? <p className="ss-hero-lead">{c.heroText}</p> : null}
           <div className="ss-actions ss-hero-actions">
             {ctas.map((cta, i) =>
               cta.primary ? (
@@ -112,6 +111,7 @@ export default function SrtFileGeneratorPage({ content, config }: NativeRoutePro
         </section>
 
         <CaptionTool ui={ui} />
+        {c.heroText ? <p className="ss-hero-lead ss-tool-intro">{c.heroText}</p> : null}
 
         {sections.map((s) => {
           const items = s.items ?? [];
