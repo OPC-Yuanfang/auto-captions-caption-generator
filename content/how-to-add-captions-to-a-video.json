@@ -39,7 +39,7 @@
           "title": "Before — the raw transcript"
         },
         {
-          "body": "Two edits — \"wanna\" → \"want to\", \"effect\" → \"affect\" — plus a bold white-on-dark style positioned centre-frame, and the same cues are publish-ready:\n\n`00:00:00,000 --> 00:00:02,400`\n**So the first thing you want to**\n\n`00:00:02,400 --> 00:00:05,100`\n**is pick the right export format**\n\n`00:00:05,100 --> 00:00:08,300`\n**'cause it's gonna affect where your**\n\n`00:00:08,300 --> 00:00:11,900`\n**viewers can actually see the captions**\n\nThat whole pass — upload to this finished state — is one run of the tool. The transcript got every timestamp right on the first try; only word choice needed a read-through.",
+          "body": "Two edits — \"wanna\" → \"want to\", \"effect\" → \"affect\" — plus a bold white-on-dark style positioned centre-frame, and the same cues are publish-ready:\n\n`00:00:00,000 --> 00:00:02,400`\n**So the first thing you want to**\n\n`00:00:05,100 --> 00:00:08,300`\n**'cause it's gonna affect where your**\n\nThe two cues in between (00:00:02,400 --> 00:00:05,100 and 00:00:08,300 --> 00:00:11,900) already read clean, so they keep their exact wording and gain the same bold style.\n\nThat whole pass — upload to this finished state — is one run of the tool. The transcript got every timestamp right on the first try; only word choice needed a read-through.",
           "title": "After — the styled, corrected captions"
         }
       ],
@@ -98,7 +98,7 @@
   ],
   "faq": [
     {
-      "answer": "Do it in the order the sections above walk through: first finish your word fixes in the editor, then look at where the video will be published. Mute-autoplay feeds (TikTok, Reels, Shorts) take the burned-in MP4; caption-toggle platforms (YouTube, LinkedIn) take the SRT. If you publish to both, run the export twice from the same finished result — the tool keeps your corrected cues either way.",
+      "answer": "Do it in the order the sections above walk through: first finish your word fixes in the editor, then follow the [Burned-in captions or SRT](#export) walkthrough to pick by publishing platform. If you publish to both kinds of platform, run the export twice from the same finished result — the tool keeps your corrected cues either way.",
       "question": "Should I pick burned-in captions or an SRT file?"
     },
     {

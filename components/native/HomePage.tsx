@@ -21,6 +21,7 @@ type Cta = { label: string; href: string; primary?: boolean };
 export default function HomePage({ content, config }: NativeRouteProps) {
   const c = content as unknown as {
     h1?: string;
+    dateModified?: string;
     heroText?: string;
     sections?: Sec[];
     faq?: Faq[];
@@ -57,6 +58,7 @@ export default function HomePage({ content, config }: NativeRouteProps) {
       <main id="main">
         <header className="ss-hero">
           <h1>{c.h1}</h1>
+          {c.dateModified ? <p className="ss-small">Last updated {c.dateModified}</p> : null}
         </header>
 
         <CaptionTool ui={ui} note={toolBody} />
@@ -67,7 +69,7 @@ export default function HomePage({ content, config }: NativeRouteProps) {
           const items = s.items ?? [];
           const band = items.length > 0;
           return (
-            <section key={s.id ?? s.title} className={`ss-section${band ? " ss-band" : ""}`} id={s.id ?? undefined}>
+            <section key={s.id ?? s.title} className={`ss-section${band ? " ss-band" : " ss-full"}`} id={s.id ?? undefined}>
               <div className="ss-container">
                 {steps.length ? (
                   <div className="ss-split">

@@ -45,10 +45,16 @@ export async function handleEvents(request, env) {
   const path = String(body?.path ?? "/").slice(0, 200);
   const ts = Number(body?.ts) > 0 ? Math.floor(Number(body.ts)) : Date.now();
   // Keep only short scalar props; drop anything an upload could smuggle in.
+  // Two payload shapes arrive: the current kit (lib/shipsite-events.ts) posts
+  // { name, path, ts?, props: { ... }, sid? } with the props nested, while the
+  // legacy helper posted { name, path, ts, ...props } flat. Read the nested
+  // props object when it is there, so every prop (entrance, probe, format...)
+  // survives; fall back to the flat shape otherwise.
+  const source = body && typeof body.props === "object" && body.props !== null ? body.props : body;
   const props = {};
-  if (body && typeof body === "object") {
-    for (const [k, v] of Object.entries(body)) {
-      if (k === "name" || k === "path" || k === "ts") continue;
+  if (source && typeof source === "object") {
+    for (const [k, v] of Object.entries(source)) {
+      if (k === "name" || k === "path" || k === "ts" || k === "sid") continue;
       if (typeof v === "string" || typeof v === "number" || typeof v === "boolean") {
         props[k.slice(0, 40)] = String(v).slice(0, 120);
       }
