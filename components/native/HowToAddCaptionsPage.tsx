@@ -42,6 +42,19 @@ function transcript(body: string, keyPrefix: string): ReactNode[] {
   });
 }
 
+/**
+ * Section bodies may carry several paragraphs (a lead, then prose or a
+ * numbered list); render each block as its own paragraph instead of letting
+ * the newlines collapse into one run-on block.
+ */
+function paragraphs(body: string, keyPrefix: string): ReactNode[] {
+  return body.split("\n\n").map((block, i) => (
+    <p className={i === 0 ? "ss-lead lead" : "ss-body"} key={`${keyPrefix}-${i}`}>
+      {renderInline(block, `${keyPrefix}-${i}`)}
+    </p>
+  ));
+}
+
 export default function HowToAddCaptionsPage({ content, config }: NativeRouteProps) {
   const c = content as unknown as {
     h1?: string;
@@ -55,10 +68,9 @@ export default function HowToAddCaptionsPage({ content, config }: NativeRoutePro
   const steps = sec("steps");
   const example = sec("example");
   const exportSec = sec("export");
-  /** Prose-only sections in content order: the guide's later sections, then the cost notes. */
-  const prose = ["vertical-video", "platform-upload", "export-checklist", "no-speech", "free", "upgrade"]
-    .map(sec)
-    .filter((s): s is Sec => Boolean(s));
+  /** Prose-only sections, in content order: every section not rendered explicitly above. */
+  const explicitIds = new Set(["steps", "example", "export", "faq-lead"]);
+  const prose = sections.filter((s): s is Sec & { id: string } => Boolean(s.id && !explicitIds.has(s.id)));
   const faqSec = sec("faq-lead");
   const faq = c.faq ?? [];
   const ctas = c.ctas ?? [];
@@ -128,7 +140,7 @@ export default function HowToAddCaptionsPage({ content, config }: NativeRoutePro
             <div className="ss-container">
               <div className="ss-head">
                 <h2 id="export-title">{exportSec.title}</h2>
-                <p className="ss-lead lead">{renderInline(exportSec.body ?? "", "export-body")}</p>
+                {paragraphs(exportSec.body ?? "", "export-body")}
               </div>
               <div className="ss-cards" data-columns="2">
                 {(exportSec.items ?? []).map((item) => (
@@ -147,7 +159,7 @@ export default function HowToAddCaptionsPage({ content, config }: NativeRoutePro
             <div className="ss-container">
               <div className="ss-head">
                 <h2 id={`${s.id}-title`}>{s.title}</h2>
-                <p className="ss-lead lead">{renderInline(s.body ?? "", `${s.id}-body`)}</p>
+                {paragraphs(s.body ?? "", `${s.id}-body`)}
               </div>
             </div>
           </section>
@@ -158,7 +170,7 @@ export default function HowToAddCaptionsPage({ content, config }: NativeRoutePro
             <div className="ss-container">
               <div className="ss-head">
                 <h2 id="faq-lead-title">{faqSec.title}</h2>
-                <p className="ss-lead lead">{renderInline(faqSec.body ?? "", "faq-lead-body")}</p>
+                {paragraphs(faqSec.body ?? "", "faq-lead-body")}
               </div>
               <div className="ss-faq">
                 {faq.map((f, i) => (

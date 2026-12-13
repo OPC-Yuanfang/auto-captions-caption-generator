@@ -74,6 +74,63 @@
       ]
     },
     {
+      "id": "free-why",
+      "title": "Where the free and no-watermark part comes from: transcription happens on your device",
+      "body": "If you searched for a free auto caption generator no watermark, here is the structural reason one can be both: the open-source speech model runs inside your browser tab. The video is read locally on your device and never uploaded, so there is no server time to pay for — and nothing to pass on to you. Because nothing touches a server, nothing is stamped on your export either; the caption file is plain text and stays exactly as the tool wrote it. An auto caption generator free online usually means uploading hours of footage and waiting in a queue; this one works right in the tab, on the file already on your machine."
+    },
+    {
+      "id": "free-limits",
+      "title": "The free tier's real limits: 20 minutes, 500 MB, and all three formats downloadable",
+      "body": "The honest boundary of the free tier: videos up to 20 minutes and 500 MB, transcription and cue editing included with every run, no sign-up and no trial timer. All three downloads are free too — SRT, VTT and TXT come off the same run as no watermark captions, with nothing stamped on any of them. What the paid plans add is speed and accuracy through a stronger cloud pass, never a cleaner file or an extra format."
+    },
+    {
+      "id": "three-formats",
+      "title": "Who each of the three subtitle file formats is for",
+      "body": "One run produces all three, and every one downloads free. Pick by where the captions are going:",
+      "items": [
+        {
+          "title": "SRT — editors and YouTube",
+          "body": "The most widely accepted subtitle file and the auto subtitle generator free default: Premiere, DaVinci Resolve and CapCut import it directly, and YouTube reads it as real timed text viewers can toggle and search can index."
+        },
+        {
+          "title": "VTT — web players and HTML5 video",
+          "body": "The web standard for HTML5 video. Use it in your own player or site when you want styling hooks: VTT carries the cues plus CSS hooks for fonts, colours and positioning."
+        },
+        {
+          "title": "TXT — the plain transcript",
+          "body": "Just the words, no timestamps: a transcript for blog posts, notes, show notes or repurposing the script into anything written."
+        }
+      ]
+    },
+    {
+      "id": "style-preview",
+      "title": "Try caption styles before you commit: run a sample first",
+      "body": "Styling happens in the editor at step 3, and the sidecar file keeps your player in charge of the final look — so a style you pick is a starting point, not a commitment. To choose well, run a short clip once, check the style at phone size (where most views happen), try the presets that suit your feed, then load the real video and export with confidence. Nothing is burned into your footage during that test run, so experimenting costs nothing."
+    },
+    {
+      "id": "vs-cloud",
+      "title": "Three ways this differs from cloud caption tools",
+      "items": [
+        {
+          "title": "Nothing to upload",
+          "body": "Your footage stays on the device from the first click to the final download. No upload bar, no waiting room, no copy of your video on someone else's disk."
+        },
+        {
+          "title": "No account or sign-up to start",
+          "body": "There is no sign-up form, no email gate and no trial timer between you and a finished SRT. Open the page and start."
+        },
+        {
+          "title": "No watermark on the free files",
+          "body": "SRT, VTT and TXT download free with no watermark captions and no logo. Cloud tools trade upload, wait and free-tier limits for a stronger model — that trade is exactly what the paid cloud pass here offers, and it stays optional."
+        }
+      ]
+    },
+    {
+      "id": "noisy-audio",
+      "title": "When there is background noise or several people talking",
+      "body": "Noise and overlapping speakers are where transcript errors cluster, so spend your proofreading time there. Fix names and homophones first — they are the words a later skim will miss. Merge cues where two people talked over each other, so lines do not flicker on screen. Slow the playback speed while you proofread, so your ear can keep up with the text. If the audio is very noisy — wind, room echo, loud music over speech — the paid cloud pass copes better, and that is the honest recommendation."
+    },
+    {
       "id": "free-no-watermark",
       "title": "Free auto caption generator, no watermark",
       "body": "This is a free auto caption generator with no watermark. Generating a subtitle file (SRT or VTT) costs nothing, and nothing is stamped on your exported captions or video — a subtitle file is plain text, so there is nothing for a watermark to live on. The [caption guide](/how-to-add-captions-to-a-video/) walks through each export format, which editors import it and why paid plans only add speed and accuracy, never a cleaner file."
