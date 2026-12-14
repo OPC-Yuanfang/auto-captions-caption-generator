@@ -191,6 +191,7 @@ export default function HomePage({ content, config }: NativeRouteProps) {
                   <>
                     <h2>{s.title}</h2>
                     {s.body ? <p className="ss-body">{renderInline(s.body, `${s.id ?? "sec"}-body`)}</p> : null}
+                    {visualFigure(s.visual, `${s.id ?? "sec"}-vis`)}
                     {s.points?.length ? (
                       <ol className="ss-points">
                         {s.points.map((p, i) => (
@@ -198,7 +199,6 @@ export default function HomePage({ content, config }: NativeRouteProps) {
                         ))}
                       </ol>
                     ) : null}
-                    {visualFigure(s.visual, `${s.id ?? "sec"}-vis`)}
                     {items.length ? (
                       <div className="ss-cards" data-columns="2">
                         {items.map((item) => (

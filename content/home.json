@@ -72,7 +72,18 @@
           "title": "Video accessibility",
           "body": "Deaf and hard-of-hearing viewers, and anyone watching muted, get the same words at the same time."
         }
-      ]
+      ],
+      "visual": {
+        "type": "table",
+        "caption": "Where the file lands, and what it does there.",
+        "head": ["Destination", "What the caption file does there"],
+        "rows": [
+          ["TikTok", "Keeps every line on screen at the right moment while viewers watch muted — no one types cues by hand"],
+          ["YouTube and podcasts", "Upload the SRT alongside the video so the platform renders subtitles and indexes your spoken words for search"],
+          ["Your editor or player", "A sidecar, not burned-in subtitles: your tools stay in charge of caption fonts, colors and animation"],
+          ["Deaf and hard-of-hearing viewers", "The same words at the same time as the audio"]
+        ]
+      }
     },
     {
       "id": "free-why",
