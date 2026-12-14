@@ -77,12 +77,38 @@
     {
       "id": "free-why",
       "title": "Where the free and no-watermark part comes from: transcription happens on your device",
-      "body": "If you searched for a free auto caption generator no watermark, here is the structural reason one can be both: the open-source speech model runs inside your browser tab. The video is read locally on your device and never uploaded, so there is no server time to pay for — and nothing to pass on to you. Because nothing touches a server, nothing is stamped on your export either; the caption file is plain text and stays exactly as the tool wrote it. An auto caption generator free online usually means uploading hours of footage and waiting in a queue; this one works right in the tab, on the file already on your machine."
+      "body": "If you searched for a free auto caption generator no watermark, here is the structural reason one can be both: the open-source speech model runs inside your browser tab.",
+      "points": [
+        "The video is read locally on your device and never uploaded, so there is no server time to pay for — and nothing to pass on to you.",
+        "Because nothing touches a server, nothing is stamped on your export either; the caption file is plain text and stays exactly as the tool wrote it.",
+        "An auto caption generator free online usually means uploading hours of footage and waiting in a queue; this one works right in the tab, on the file already on your machine."
+      ],
+      "visual": {
+        "type": "compare",
+        "caption": "The same caption job, two paths.",
+        "left": {
+          "label": "Here — on your device",
+          "steps": ["Video stays on your machine", "Speech model runs in the browser tab", "Plain-text caption file written", "Free download, nothing stamped"]
+        },
+        "right": {
+          "label": "A cloud caption tool",
+          "steps": ["Upload hours of footage", "Wait in the server queue", "Server time to pay for", "Free-tier caps and watermarks"]
+        }
+      }
     },
     {
       "id": "free-limits",
       "title": "The free tier's real limits: 20 minutes, 500 MB, and all three formats downloadable",
-      "body": "The honest boundary of the free tier: videos up to 20 minutes and 500 MB, editing right in the page at no cost, no sign-up and no trial timer. All three downloads are free too — SRT, VTT and TXT come off the same run as no watermark captions, with nothing stamped on any of them. What the paid plans add is speed and accuracy through a stronger cloud pass, never a cleaner file or an extra format."
+      "body": "The honest boundary of the free tier, in one table — videos up to 20 minutes and 500 MB, editing right in the page at no cost, no sign-up and no trial timer:",
+      "visual": {
+        "type": "table",
+        "head": ["", "The free tier"],
+        "rows": [
+          ["Downloads", "SRT, VTT and TXT come off the same run, all free, with nothing stamped on any of them"],
+          ["Watermark", "No watermark captions and no logo"],
+          ["What paid adds", "Speed and accuracy through a stronger cloud pass — never a cleaner file or an extra format"]
+        ]
+      }
     },
     {
       "id": "three-formats",
@@ -101,12 +127,26 @@
           "title": "TXT — the plain transcript",
           "body": "Just the words, no timestamps: a transcript for blog posts, notes, show notes or repurposing the script into anything written."
         }
-      ]
+      ],
+      "visual": {
+        "type": "code",
+        "caption": "One cue, the same words, as each format carries it.",
+        "panels": [
+          { "label": "SRT", "text": "1\n00:00:04,120 --> 00:00:07,480\nMost short-video viewing happens with the sound off." },
+          { "label": "VTT", "text": "WEBVTT\n\n00:00:04.120 --> 00:00:07.480\nMost short-video viewing happens with the sound off." },
+          { "label": "TXT", "text": "Most short-video viewing happens with the sound off." }
+        ]
+      }
     },
     {
       "id": "style-preview",
       "title": "Try caption styles before you commit: run a sample first",
-      "body": "Styling happens in the editor at step 3, and the sidecar file keeps your player in charge of the final look — so a style you pick is a starting point, not a commitment. To choose well, run a short clip once, check the style at phone size (where most views happen), try the presets that suit your feed, then load the real video and export with confidence. Nothing is burned into your footage during that test run, so experimenting costs nothing."
+      "body": "Styling happens in the editor at step 3, and the sidecar file keeps your player in charge of the final look — so a style you pick is a starting point, not a commitment. To choose well, run a short clip once, check the style at phone size (where most views happen), try the presets that suit your feed, then load the real video and export with confidence. Nothing is burned into your footage during that test run, so experimenting costs nothing.",
+      "visual": {
+        "type": "chips",
+        "caption": "The 15 style presets waiting in the editor — all free.",
+        "items": ["Clean", "Karaoke word pop", "Classic yellow", "Bold outline", "Emoji hype", "Neon", "Minimal box", "Karaoke neon", "Karaoke bar", "Podcast quote", "Social bold", "Retro VHS", "Clean box", "Emoji bar pop", "Warm cream"]
+      }
     },
     {
       "id": "vs-cloud",
@@ -129,12 +169,27 @@
     {
       "id": "noisy-audio",
       "title": "When there is background noise or several people talking",
-      "body": "Noise and overlapping speakers are where transcript errors cluster, so spend your proofreading time there. Fix names and homophones first — they are the words a later skim will miss. Merge cues where two people talked over each other, so lines do not flicker on screen. Slow the playback speed while you proofread, so your ear can keep up with the text. If the audio is very noisy — wind, room echo, loud music over speech — the paid cloud pass copes better, and that is the honest recommendation."
+      "body": "Noise and overlapping speakers are where transcript errors cluster, so spend your proofreading time there. Where to spend it, at a glance:",
+      "visual": {
+        "type": "table",
+        "head": ["What you hit", "What to do"],
+        "rows": [
+          ["Names and homophones wrong", "Fix these first — they are the words a later skim will miss"],
+          ["Two people talking over each other", "Merge the cues, so lines do not flicker on screen"],
+          ["Hard to keep up while proofreading", "Slow the playback speed, so your ear can keep up with the text"],
+          ["Wind, room echo, loud music over speech", "The paid cloud pass copes better — and that is the honest recommendation"]
+        ]
+      }
     },
     {
       "id": "free-no-watermark",
       "title": "Free auto caption generator, no watermark",
-      "body": "This is a free auto caption generator with no watermark. Generating a subtitle file (SRT or VTT) costs nothing, and nothing is stamped on your exported captions or video — a subtitle file is plain text, so there is nothing for a watermark to live on. The [caption guide](/how-to-add-captions-to-a-video/) walks through each export format, which editors import it and why paid plans only add speed and accuracy, never a cleaner file."
+      "body": "This is a free auto caption generator with no watermark. Generating a subtitle file (SRT or VTT) costs nothing, and nothing is stamped on your exported captions or video — a subtitle file is plain text, so there is nothing for a watermark to live on. The [caption guide](/how-to-add-captions-to-a-video/) walks through each export format, which editors import it and why paid plans only add speed and accuracy, never a cleaner file.",
+      "visual": {
+        "type": "flow",
+        "caption": "Nothing for a watermark to live on, at every step.",
+        "steps": ["Your video — read locally, never uploaded", "Speech model runs in the browser tab", "SRT · VTT · TXT written as plain text", "Nothing stamped on the export — download free"]
+      }
     }
   ],
   "faq": [
