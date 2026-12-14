@@ -23,7 +23,7 @@
     },
     {
       "id": "steps",
-      "title": "From upload to download in four steps",
+      "title": "Build your SRT file in four steps",
       "body": "Nothing here needs an account, a cloud step, or a payment at the end. The whole flow runs on your device:",
       "items": [
         {
@@ -51,15 +51,126 @@
     },
     {
       "id": "where-it-goes",
-      "title": "Where the SRT file goes",
+      "title": "Editors and platforms that take your SRT file",
       "body": "SRT is the sidecar format nearly every tool speaks, so one download covers all of these: import into Premiere, Final Cut, CapCut or DaVinci Resolve and the cues land on your timeline already timed; upload the file to YouTube as a caption track and viewers can toggle it on; pair it with a .vtt for HTML5 web players. You don't have to choose between formats up front — the same transcription also exports VTT and TXT, also free, whenever you need them."
     },
     {
       "id": "sample-clip",
-      "title": "Try the sample clip before your own video",
-      "body": "Not ready to drop in your own file? Run the built-in sample through the full flow first: you'll see a real SRT output generated from it and the processing wait as it happens, then you can generate the finished file and download it exactly as it comes — nothing added to it. One thing to expect: the free tier promises the job completes, not that it completes fast. If you want the faster, more accurate lane, that's what the paid plan is for. When you've seen the sample through, scroll back up and generate the SRT for your own video."
+      "title": "Run the built-in sample first: a test SRT before your own video",
+      "body": "Not ready to drop in your own file? Run the built-in sample through the full flow first: you'll see a real SRT output generated from it and the processing wait as it happens, then you can generate the finished file and download it exactly as it comes — nothing added to it. One thing to expect: the free tier promises the job completes, not that it completes fast. When you've seen the sample through, scroll back up and generate the SRT for your own video."
+    },
+    {
+      "id": "timecode-format",
+      "title": "Writing a timecode that players accept",
+      "body": "Everything on this page comes back to one line of syntax: the cue's timecode. SRT expects hours, minutes and seconds as two digits each, then a comma, then exactly three digits of milliseconds, with spaces around the arrow — `00:00:04,000 --> 00:00:06,500`. A dot instead of the comma is the mistake players reject most often: some editors quietly accept it, YouTube and most hardware players don't. Missing leading zeros, overlapping cues (one cue ending after the next begins) and a negative time are the other three failures. The tool writes every timecode in this shape for you; if you retype one by hand in the editor, these are the four things to check.",
+      "items": [
+        {
+          "title": "The comma, not the dot",
+          "body": "`00:00:04,000` is valid SRT. `00:00:04.000` is the WebVTT shape — fine for a .vtt export, rejected by strict SRT readers."
+        },
+        {
+          "title": "Exactly three digits after the comma",
+          "body": "Milliseconds always fill three places: `,040` means 40 milliseconds, `,400` means 400. Fewer digits shifts the moment a cue appears."
+        },
+        {
+          "title": "Spaces around the arrow",
+          "body": "The separator is space, two hyphens, a greater-than sign, space. An arrow glued to the numbers parses on some players and fails on others."
+        },
+        {
+          "title": "Cues never overlap",
+          "body": "Each cue must end at or before the next one starts. An overlap makes players flicker between two lines or drop both."
+        }
+      ]
+    },
+    {
+      "id": "import-steps",
+      "title": "Importing the SRT into editors and platforms, step by step",
+      "body": "The file needs no conversion — every destination below reads the .srt you downloaded straight from the tool. Keep the file next to the video it belongs to and name it after that video; a month later, you'll still know which file pairs with which cut.",
+      "items": [
+        {
+          "title": "Premiere Pro",
+          "body": "File > Import (or drag the file onto the Project panel), then drag the caption item onto the timeline. The cues arrive on their own caption track, already timed."
+        },
+        {
+          "title": "Final Cut Pro",
+          "body": "Add the file through the Titles and Captions sidebar or drop it into the timeline; each cue becomes an editable caption clip."
+        },
+        {
+          "title": "DaVinci Resolve",
+          "body": "Import Media on the Edit page, then drag the .srt onto a subtitle track — Resolve generates one text clip per cue."
+        },
+        {
+          "title": "CapCut",
+          "body": "Use the local-captions import in the Text menu (or drag the file into the project) and the cues land on the text track in order."
+        },
+        {
+          "title": "YouTube",
+          "body": "YouTube Studio > Subtitles > Add language > Upload file > With timing. Viewers can toggle the track on; it is not burned into the picture."
+        },
+        {
+          "title": "HTML5 web players",
+          "body": "Pair the sibling .vtt export with a track element — same cues, same timing, the format browsers speak natively."
+        }
+      ]
+    },
+    {
+      "id": "offset-calibration",
+      "title": "Calibrating the timeline when captions are offset",
+      "body": "Two failure shapes, two different fixes. A constant offset — every cue early or late by the same amount, usually because the video was trimmed or re-encoded with a different start point — moves all timecodes by one value. Drift — cue 1 lands on time and the file slides later as it plays — means the player's timing assumption doesn't match your file, and it needs a re-run on the exact file you'll publish, not a shift.\n\nIn this tool's editor, click into a cue's timecode and retype its start or end to nudge it; editing a timecode never re-transcribes the audio, and the cue text stays exactly as you wrote it. Work from the first visibly wrong cue: set its start to the first word you hear, then check the next cue — if it lines up too, the offset was local; if every following cue is out by the same amount, apply the same shift down the file.",
+      "items": [
+        {
+          "title": "Spot a constant offset",
+          "body": "Every cue is late by, say, 800 ms. One value explains the whole file — a trim at the head of the video is the usual cause."
+        },
+        {
+          "title": "Recognise drift",
+          "body": "Cue 1 lands on time, cue 40 is seconds late. Drift grows as the file plays, so a single shift can't fix it — re-run the transcription on the published cut."
+        },
+        {
+          "title": "Fix inside the editor",
+          "body": "Click a cue's timecode, type the corrected start or end, and the file stays valid — the tool keeps the comma format and the cue order for you."
+        },
+        {
+          "title": "Check the boundary",
+          "body": "After a fix, play the two cues around the edit point. If both land, the rest of the file moves with them; if not, the offset isn't constant."
+        }
+      ]
+    },
+    {
+      "id": "line-length",
+      "title": "Line length and line breaks: the conventions worth keeping",
+      "body": "Subtitles are read at a glance, so the conventions that survive across broadcasters and streaming platforms all aim at the same thing: a line a viewer can finish before it disappears. Keep each cue to at most two lines, and keep each line to roughly 35–42 characters. Break lines at the phrase boundary, not mid-clause — `so the first thing you wanna do` is one breath, and one line. When a cue does need two lines, keep the top line the shorter one; the eye reads downward, so the shape should narrow toward the top. And let the cue's duration carry its length: about 15–20 characters per second is the pace most guides converge on. The tool times cues from the audio, so a line that feels rushed is a cue that's too long, not a timing that's wrong.",
+      "items": [
+        {
+          "title": "Two lines, ~40 characters",
+          "body": "The 35–42 characters-per-line range is the broadcast convention; past it, the eye starts losing the start of the next line."
+        },
+        {
+          "title": "Break at the phrase",
+          "body": "Cut where a reader would pause in speech. A line ending on `you wanna do / is pick` splits one thought across two lines."
+        },
+        {
+          "title": "Top line shorter than the bottom",
+          "body": "The pyramid shape: the second line ends lower on the screen, where attention settles. Reversed, the top line pulls the eye up away from the picture."
+        },
+        {
+          "title": "Reading speed: 15–20 chars/second",
+          "body": "A 40-character line needs about two seconds on screen. If a cue can't be read in its own duration, split it rather than shorten the words."
+        }
+      ]
+    },
+    {
+      "id": "local-transcribe",
+      "title": "Upload and transcribe: subtitles generated locally",
+      "body": "On this page, adding your file is the whole pipeline: the moment it lands in the tool above, the speech recognition model starts running in your browser — on your machine's hardware, not on a server. Nothing is uploaded anywhere, which is why the flow works with no account and no queue. The first run fetches the model once; after that, each transcription is a purely local job. Your audio never crosses the network, the finished SRT is built in the same tab you're reading, and when you close the tab the work stays on your machine — nothing stored to delete, nothing leaked."
+    },
+    {
+      "id": "file-structure",
+      "title": "The three lines of every cue: number, timecode, text",
+      "body": "Open the exported .srt in any text editor and the same skeleton repeats: a sequential number, a timecode line, one or two lines of text, then a blank line before the next number. Each of the three has a role the player relies on. The number is the cue's index — a duplicated or skipped number is the first thing to check when a player shows cues out of order. The timecode line is the only syntax line: one wrong character there and the cue is skipped entirely. The text lines are the only free-form part — anything you type there appears on screen, which is why the tool's editor keeps your corrections to this part and leaves the other two alone. And the blank line between cues is the delimiter itself: delete it and two cues weld into one malformed block."
     }
   ],
+  "faqTitle": "Questions about the SRT generator on this page",
   "faq": [
     {
       "question": "Can I generate an SRT from an audio-only file?",
@@ -68,6 +179,20 @@
     {
       "question": "What if my video has no speech?",
       "answer": "Captions are a transcript of speech, so a music-only or silent video gives the tool nothing to transcribe. If the video does need on-screen text for a mute-autoplay feed, burned-in captions on a spoken video are the better fit — the how-to guide covers that case."
+    },
+    {
+      "question": "Why does my player ignore some cues?",
+      "answer": "Almost always a syntax break in the timecode line — a dot instead of the comma, a missing arrow, or two cues that overlap. The tool never writes these; if a cue was retyped by hand, re-check the four points in the timecode format section above."
+    },
+    {
+      "question": "Can I edit the timecodes by hand afterwards?",
+      "answer": "Yes. Click into a cue's timecode in the editor and retype its start or end; the download is regenerated in valid form. The calibration section above shows how to fix a file that runs early or late."
     }
-  ]
+  ],
+  "closing": {
+    "title": "Back to the tool: export your subtitle file",
+    "body": "The generator is where this page started: drop in a video, let your device transcribe the speech, fix any wording in the editor, and download the finished SRT — free, no sign-up.",
+    "actionLabel": "Choose a video to start",
+    "actionHref": "#tool"
+  }
 }
