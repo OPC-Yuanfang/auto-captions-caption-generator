@@ -911,6 +911,8 @@ export default function CaptionTool({ ui, note }: { ui: UiStrings; note?: string
                 </p>
               ) : null}
 
+              <div className="ss-result-cols">
+              <div className="ss-result-media">
               {showPlayer && objectUrlRef.current ? (
                 <div className="ss-player">
                   <div className="ss-frame">
@@ -975,6 +977,23 @@ export default function CaptionTool({ ui, note }: { ui: UiStrings; note?: string
                 </div>
               ) : null}
 
+                <div className="ss-downloads" role="group" aria-label={ui.downloadAria}>
+                  <button type="button" className="ss-dl" onClick={() => download("srt", srt)}>
+                    <span className="ss-dl-label">{ui.downloadSrt}</span>
+                    <span className="ss-fmt">.srt</span>
+                  </button>
+                  <button type="button" className="ss-dl" onClick={() => download("vtt", toVTT(pills))}>
+                    <span className="ss-dl-label">{ui.downloadVtt}</span>
+                    <span className="ss-fmt">.vtt</span>
+                  </button>
+                  <button type="button" className="ss-dl" onClick={() => download("txt", toTXT(pills))}>
+                    <span className="ss-dl-label">{ui.downloadTxt}</span>
+                    <span className="ss-fmt">.txt</span>
+                  </button>
+                </div>
+              </div>
+
+              <div className="ss-result-edit">
               <div className="ss-result-toolbar">
                 <button type="button" className="ss-addcue" onClick={addCue}>
                   {ui.addCue}
@@ -994,19 +1013,7 @@ export default function CaptionTool({ ui, note }: { ui: UiStrings; note?: string
                 </pre>
               </div>
 
-              <div className="ss-downloads" role="group" aria-label={ui.downloadAria}>
-                <button type="button" className="ss-dl" onClick={() => download("srt", srt)}>
-                  <span className="ss-dl-label">{ui.downloadSrt}</span>
-                  <span className="ss-fmt">.srt</span>
-                </button>
-                <button type="button" className="ss-dl" onClick={() => download("vtt", toVTT(pills))}>
-                  <span className="ss-dl-label">{ui.downloadVtt}</span>
-                  <span className="ss-fmt">.vtt</span>
-                </button>
-                <button type="button" className="ss-dl" onClick={() => download("txt", toTXT(pills))}>
-                  <span className="ss-dl-label">{ui.downloadTxt}</span>
-                  <span className="ss-fmt">.txt</span>
-                </button>
+              </div>
               </div>
             </div>
           ) : null}
