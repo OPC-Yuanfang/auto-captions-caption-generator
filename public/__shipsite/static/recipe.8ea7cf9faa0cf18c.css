@@ -330,5 +330,6 @@ a.ss-plan-btn.is-primary:active{filter:brightness(.86);}
 .ss-guide-transcript{display:grid;gap:10px;min-width:0;}
 .ss-guide-cue{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:start;background:var(--surface-alt);border-radius:var(--radius-inner);padding:10px 12px;}
 .ss-guide-ts{font-family:var(--mono);font-size:14px;color:var(--accent);font-variant-numeric:tabular-nums;white-space:nowrap;padding-top:2px;}
+@media (max-width:640px){.ss-guide-cue{grid-template-columns:minmax(0,1fr);}.ss-guide-ts{white-space:normal;overflow-wrap:anywhere;}}
 .ss-guide-text{font-size:16px;line-height:1.5;color:var(--text);min-width:0;overflow-wrap:anywhere;}
 .ss-guide-text strong{color:var(--text);}
