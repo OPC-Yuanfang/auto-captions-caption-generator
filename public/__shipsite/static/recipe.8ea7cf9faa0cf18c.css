@@ -45,6 +45,7 @@ html[data-state="done"] .ss-resultpart{display:block;animation:cueIn .28s ease b
 .ss-primary[aria-disabled="true"]:hover{filter:none;}
 .ss-primary[aria-disabled="true"]:active{filter:none;transform:none;}
 html[data-state="working"] .ss-primary{cursor:progress;filter:none;}
+.ss-primary-link{width:auto;min-width:220px;padding:0 22px;margin-top:20px;align-self:flex-start;}
  
 .ss-downloads{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap;}
 .ss-dl{flex:1;min-height:48px;display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--surface-alt);border:2px solid var(--edge);color:var(--text);border-radius:var(--radius-inner);font:inherit;font-size:16px;font-weight:500;text-decoration:none;cursor:pointer;padding:10px 16px;}
@@ -327,7 +328,8 @@ a.ss-plan-btn.is-primary:active{filter:brightness(.86);}
 
 /* --- Guide: transcript cues (how-to-add-captions page) --- */
 .ss-guide-transcript{display:grid;gap:10px;min-width:0;}
-.ss-guide-cue{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:start;background:var(--surface-alt);border-radius:var(--radius-inner);padding:10px 12px;}
+.ss-guide-cue{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:start;background:var(--surface-alt);border-radius:var(--radius-inner);padding:10px 12px;}
 .ss-guide-ts{font-family:var(--mono);font-size:14px;color:var(--accent);font-variant-numeric:tabular-nums;white-space:nowrap;padding-top:2px;}
-.ss-guide-text{font-size:16px;line-height:1.5;color:var(--text);min-width:0;}
+@media (max-width:640px){.ss-guide-cue{grid-template-columns:minmax(0,1fr);}.ss-guide-ts{white-space:normal;overflow-wrap:anywhere;}}
+.ss-guide-text{font-size:16px;line-height:1.5;color:var(--text);min-width:0;overflow-wrap:anywhere;}
 .ss-guide-text strong{color:var(--text);}

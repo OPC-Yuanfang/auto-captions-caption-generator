@@ -83,6 +83,8 @@ export default function SrtFileGeneratorPage({ content, config }: NativeRoutePro
     heroText?: string;
     sections?: Sec[];
     faq?: Faq[];
+    faqTitle?: string;
+    closing?: { title?: string; body?: string; actionLabel?: string; actionHref?: string };
     ctas?: Cta[];
   };
   const sections = c.sections ?? [];
@@ -146,7 +148,7 @@ export default function SrtFileGeneratorPage({ content, config }: NativeRoutePro
         {faq.length ? (
           <section className="ss-section" id="faq">
             <div className="ss-container">
-              <h2>{ui.faqTitle}</h2>
+              <h2>{c.faqTitle ?? ui.faqTitle}</h2>
               <div className="ss-faq">
                 {faq.map((f) => (
                   <details className="ss-faq-item" key={f.question} open={f === faq[0]}>
@@ -154,6 +156,22 @@ export default function SrtFileGeneratorPage({ content, config }: NativeRoutePro
                     <p className="ss-body">{renderInline(f.answer, `srt-faq-${f.question.slice(0, 12)}`)}</p>
                   </details>
                 ))}
+              </div>
+            </div>
+          </section>
+        ) : null}
+
+        {c.closing?.title ? (
+          <section className="ss-section" id="back-to-tool" aria-labelledby="back-to-tool-title">
+            <div className="ss-container">
+              <div className="ss-head">
+                <h2 id="back-to-tool-title">{c.closing.title}</h2>
+                {c.closing.body ? <p className="ss-body">{renderInline(c.closing.body, "srt-closing-body")}</p> : null}
+                {c.closing.actionLabel ? (
+                  <a className="ss-primary ss-primary-link" href={c.closing.actionHref ?? "#tool"}>
+                    {c.closing.actionLabel}
+                  </a>
+                ) : null}
               </div>
             </div>
           </section>
