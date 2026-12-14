@@ -186,7 +186,7 @@
     },
     {
       "question": "Can I edit the timecodes by hand afterwards?",
-      "answer": "Yes. Click into a cue's timecode in the editor and retype its start or end; the download is regenerated in valid form. The calibration section above shows how to fix a file that runs early or late."
+      "answer": "Yes — and the download carries your numbers verbatim: the tool keeps the comma format, the cue order and renumbers the cues automatically, so a hand-adjusted file stays valid and you never fix the 1, 2, 3 sequence by hand. How to work out the right values when a file runs early or late is the calibration section above."
     }
   ],
   "closing": {
