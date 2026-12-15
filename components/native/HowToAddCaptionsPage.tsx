@@ -117,7 +117,7 @@ export default function HowToAddCaptionsPage({ content, config }: NativeRoutePro
         ) : null}
 
         {example ? (
-          <section className="ss-section ss-band" id={example.id} aria-labelledby="example-title">
+          <section className="ss-section ss-band" id={example.id} aria-labelledby="example-title" data-reading="">
             <div className="ss-container">
               <div className="ss-head">
                 <h2 id="example-title">{example.title}</h2>

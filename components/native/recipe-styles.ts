@@ -7,6 +7,10 @@ export const recipeStyles: string = `:root{--background:#14120d;--surface:#1e1b1
 html{background:var(--background);color:var(--text);font-family:var(--sans);font-size:16px;line-height:1.6;}
 /* Reading measure: 80ch at the kit default fits 99-132 characters on the 18px body text; 52ch keeps every line inside the 45-90 character measure on every page. */
 main{--ss-measure:52ch;}
+/* One reading measure and one heading measure per page: heads and tool notes
+   share the reading column instead of running to their own widths. */
+.ss-head{max-inline-size:var(--ss-measure);}
+.ss-tool-note{max-inline-size:var(--ss-measure);}
  
  
 .ss-header{background:var(--surface);}
@@ -22,12 +26,13 @@ main{--ss-measure:52ch;}
 .ss-menu:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
 @media (max-width:900px){.ss-header-links{display:none;}.ss-menu{display:inline-flex;align-items:center;justify-content:center;}}
  
-.ss-hero{box-sizing:border-box;inline-size:min(var(--ss-feature),100%);margin-inline:auto;padding:36px 24px 56px;}
+.ss-hero{box-sizing:border-box;inline-size:min(var(--ss-feature),100%);margin-inline:auto;padding:36px 0 56px;}
+@media (max-width:900px){.ss-hero{padding-inline:var(--ss-gutter);}}
 .ss-hero:has(+ .ss-tool){padding-bottom:28px;}
 .ss-hero-actions{padding:0;}
 .ss-hero h1{font-size:clamp(34px,4.6vw,54px);line-height:1.1;font-weight:600;letter-spacing:-0.015em;margin:0 0 10px;max-width:max-content;text-wrap:balance;}
 .ss-hero-lead{color:var(--text-dim);font-size:18px;margin:0 0 24px;max-width:52ch;}
-.ss-hero-lead.ss-tool-intro{margin:18px 0 0;max-width:70ch;}
+.ss-hero-lead.ss-tool-intro{margin:18px 0 0;}
 @media (max-width:430px){.ss-hero{padding-top:22px;}.ss-hero-lead{max-width:34ch;}}
  
 .ss-tool{background:var(--surface);border:1px solid var(--edge);border-radius:var(--radius);padding:22px;max-width:1080px;}
@@ -121,11 +126,11 @@ html[data-state="working"] .ss-primary{cursor:progress;filter:none;}
 .ss-section h2{font-size:24px;font-weight:600;margin:0 0 18px;max-inline-size:var(--ss-measure);}
 p.ss-body{display:block;max-inline-size:var(--ss-measure);line-height:1.7;}
 .ss-steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:18px;list-style:none;margin:0;padding:0;counter-reset:ss-step;}
-.ss-steps li{background:var(--surface);border-radius:var(--radius);padding:18px;font-size:16px;color:var(--text-dim);counter-increment:ss-step;}
-.ss-steps li strong{display:block;color:var(--text);font-size:16px;margin-bottom:6px;}
+.ss-steps li{background:var(--surface);border-radius:var(--radius);padding:18px;font-size:15px;line-height:1.55;color:var(--text-dim);counter-increment:ss-step;}
+.ss-steps li strong{color:var(--text);font-size:15.5px;margin-right:.4em;}
 .ss-steps li strong::before{content:counter(ss-step);display:inline-flex;align-items:center;justify-content:center;min-width:1.7em;height:1.7em;margin-right:.55em;border:1px solid var(--line-strong);border-radius:999px;font-size:.8em;font-weight:700;color:var(--accent);}
-.ss-steps li .ss-step-lead{display:block;color:var(--text-dim);font-size:15px;line-height:1.5;}
-.ss-steps li .ss-step-rest{display:block;margin-top:6px;color:var(--text-dim);font-size:14px;line-height:1.55;}
+.ss-steps li .ss-step-lead{color:var(--text-dim);font-size:15px;line-height:1.5;}
+.ss-steps li .ss-step-rest{color:var(--text-dim);font-size:15px;line-height:1.55;}
 .ss-actions{max-width:1200px;margin:0 auto;padding:0 24px 64px;}
 .ss-footer{background:var(--surface);}
 .ss-footer-row{max-width:1200px;margin:0 auto;padding:28px 24px;display:flex;gap:24px;flex-wrap:wrap;color:var(--text-dim);font-size:14px;}
@@ -283,7 +288,7 @@ p.ss-body{display:block;max-inline-size:var(--ss-measure);line-height:1.7;}
 .ss-vis-code{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:14px;}
 .ss-vis-codepanel{min-width:0;display:grid;gap:6px;align-content:start;}
 .ss-vis-codelabel{color:var(--accent);font-size:12.5px;font-weight:700;letter-spacing:.06em;}
-.ss-vis-codepanel pre{margin:0;background:var(--surface);border-radius:10px;padding:12px 14px;font-family:var(--mono,monospace);font-size:12.5px;line-height:1.6;color:var(--text-dim);overflow-x:auto;}
+.ss-vis-codepanel pre{margin:0;background:var(--surface);border-radius:10px;padding:12px 14px;font-family:var(--mono,monospace);font-size:12.5px;line-height:1.6;color:var(--text-dim);white-space:pre-wrap;overflow-wrap:anywhere;}
 .ss-vis-chips{display:flex;flex-wrap:wrap;gap:8px;}
 .ss-vis-chip{background:var(--surface-alt);border:1px solid var(--line);color:var(--text-dim);border-radius:999px;padding:7px 13px;font-size:14px;line-height:1.4;}
 .ss-vis-flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:8px;}
