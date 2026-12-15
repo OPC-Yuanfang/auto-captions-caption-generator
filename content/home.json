@@ -99,7 +99,7 @@
         "caption": "The same caption job, two paths.",
         "left": {
           "label": "Here — on your device",
-          "steps": ["Video stays on your machine", "Speech model runs in the browser tab", "Plain-text caption file written", "Free download, nothing stamped"]
+          "steps": ["Video stays on your machine", "Transcription starts right away, on this page", "Plain-text caption file written", "Free download, nothing stamped"]
         },
         "right": {
           "label": "A cloud caption tool",
@@ -205,7 +205,7 @@
       "visual": {
         "type": "flow",
         "caption": "Nothing for a watermark to live on, at every step.",
-        "steps": ["Your video — read locally, never uploaded", "Caption text written as plain data as the model listens", "SRT · VTT · TXT written as plain text", "Nothing stamped on the export — download free"]
+        "steps": ["Your video — read locally, never uploaded", "Cues written with start and end times", "SRT · VTT · TXT written as plain text", "Nothing stamped on the export — download free"]
       }
     }
   ],
