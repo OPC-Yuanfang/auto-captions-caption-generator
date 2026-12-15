@@ -24,7 +24,7 @@
           "title": "2. Auto-transcribe the speech"
         },
         {
-          "body": "Pick a font, colour, size and position so the captions read well at feed size, fix any word the transcript got wrong, then export. You can burn the captions into the video or download them as a separate file — the next section walks through that choice.",
+          "body": "Pick a font, colour, size and position so the captions read well at feed size, fix any word the transcript got wrong, then export. You can burn the captions into the video or download them as a separate file — the walkthrough below takes that choice slowly.",
           "title": "3. Style and export the captions"
         }
       ],
@@ -46,9 +46,9 @@
       "title": "Before and after: a real run"
     },
     {
-      "body": "Choose burned in captions or srt by where the video posts, not by taste: you add captions to video as burned-in text for mute-autoplay feeds, and as an SRT sidecar for caption-toggle platforms. Follow this once with your own video in front of you — it is the third step above, taken slowly:\n\n1. Finish your word fixes in the editor first, so both exports come from the same corrected cues.\n2. Ask where the video is going. A mute-autoplay feed (TikTok, Reels, Shorts) shows burned-in captions reliably, so pick the burned-in MP4 there.\n3. A platform with a caption toggle (YouTube, LinkedIn) reads a sidecar file instead — pick SRT, VTT or TXT and upload it alongside the video.\n4. Publishing the same video to both kinds of platform? Export twice from the same result: the tool gives you the burned-in MP4 and the SRT from one pass.\n\nOnly need the timed text file itself? The [SRT file generator](/srt-file-generator/) exports one from the same transcription, free and in your browser.",
+      "body": "Choose burned in captions or srt by where the video posts, not by taste: you add captions to video as burned-in text for mute-autoplay feeds (TikTok, Reels, Shorts), and as an SRT sidecar for caption-toggle platforms (YouTube, LinkedIn, plus Facebook and Instagram post types that accept SRT uploads). Follow this once with your own video in front of you — it is the third step above, taken slowly:\n\n1. Finish your word fixes in the editor first, so both exports come from the same corrected cues.\n2. Ask where the video is going. A mute-autoplay feed shows burned-in captions reliably — export the burned-in MP4 there and the upload is the video itself, captions already in frame.\n3. A platform with a caption toggle reads a sidecar file instead: export SRT, VTT or TXT and upload it alongside the video. On YouTube, publish the video as usual and upload the SRT under Subtitles — choose 'With timing' so the cues land exactly where the tool put them, then hit Publish; viewers can turn them on or off, and search can read the text. On LinkedIn, add the SRT on the video step of the post. Facebook and Instagram accept SRT on some post types and apply their own styling elsewhere — where a platform styles captions itself, burn nothing in.\n4. Publishing the same video to both kinds of platform? Export twice from the same result: the tool gives you the burned-in MP4 and the SRT from one pass, so the two never get out of step.\n\nOnly need the timed text file itself? The [SRT file generator](/srt-file-generator/) exports one from the same transcription, free and in your browser.",
       "id": "export",
-      "title": "Burned-in captions or SRT: pick by publishing platform"
+      "title": "Burned-in captions or SRT: pick by publishing platform, then upload"
     },
     {
       "body": "Caption style gets decided in one of two places, and you should pick the place deliberately. In the tool: choose the font, colour, size and on-screen position in the editor at step 3, watch the preview update, and the burned-in export carries exactly that look — that is how to change caption style when the platform will not style captions for you (most feed uploads). In your editing software or player: leave the sidecar file alone and style it there instead. Premiere and DaVinci Resolve import the SRT with full control over fonts and animation, an HTML5 player reads a VTT's ::cue rules ([W3C WebVTT spec](https://www.w3.org/TR/webvtt1/)), and YouTube applies its own look that viewers can toggle. Either way the cues stay identical: restyle by re-exporting from the tool, or by changing the style where the file is read.",
@@ -56,7 +56,7 @@
       "title": "Where caption style gets decided: in the tool, or in your editing software"
     },
     {
-      "body": "When you add captions to video with background noise, the transcript is what fails, so work in that order: let the transcription finish the whole video first, then proofread — never cue-by-cue while it runs. Read the transcript top to bottom against the audio, and give the words noise hits hardest an extra look: names (the model spells unfamiliar ones phonetically), homophones (their/there, affect/effect — the example above caught \"effect\" for \"affect\"), numbers and times (\"fifteen\" against \"fifty\"), and speaker handoffs, where a cue split between two voices can leave one speaker's words under the other's. Research on subtitle reading found viewers lean on captions most when the soundtrack degrades (see [W3C WAI, Captions](https://www.w3.org/WAI/media/av/captions/)) — exactly the condition that also makes machine transcripts shakiest, which is why this pass matters. Fix the words in the editor; the timestamps come from the audio and are already right.",
+      "body": "When you add captions to video with background noise, the transcript is what fails, so work in that order: let the transcription finish the whole video first, then proofread — never cue-by-cue while it runs. Read the transcript top to bottom against the audio, and give the words noise hits hardest an extra look: names (the model spells unfamiliar ones phonetically), homophones (their/there, affect/effect — the example above caught \"effect\" for \"affect\"), numbers and times (\"fifteen\" against \"fifty\"), and speaker handoffs, where a cue split between two voices can leave one speaker's words under the other's. Skim every line once for a misheard word on that same read-through — it is the one proofreading pass, done before you style or export, not a re-check per cue. Research on subtitle reading found viewers lean on captions most when the soundtrack degrades (see [W3C WAI, Captions](https://www.w3.org/WAI/media/av/captions/)) — exactly the condition that also makes machine transcripts shakiest, which is why this pass matters. Fix the words in the editor; the timestamps come from the audio and are already right.",
       "id": "noise-proofread",
       "title": "Captions with background noise: transcribe first, then proofread these words"
     },
@@ -66,12 +66,7 @@
       "title": "Vertical video (TikTok, Reels, Shorts)"
     },
     {
-      "body": "Once the captions are exported, getting them onto the platform is one upload. For YouTube, publish the video as usual and upload the SRT under Subtitles — choose 'With timing' so the cues land exactly where the tool put them, then hit Publish; viewers can turn them on or off, and search can read the text. LinkedIn works the same way: add the SRT on the video step of the post. Facebook and Instagram accept SRT uploads on some post types and apply their own styling elsewhere — when a platform styles captions itself, burn nothing in; when there is no sidecar option (most feed uploads), use the burned-in MP4 from the same run.",
-      "id": "platform-upload",
-      "title": "Uploading captions to each platform"
-    },
-    {
-      "body": "Before you publish, run this 60-second check: play the whole video once with captions on and watch for a cue that opens late or lingers after the sentence ends; skim every line for a misheard name or homophone; confirm the style is readable at the size your audience actually watches (shrink the window to phone size); and if you exported a sidecar file, open the SRT in a text editor and confirm the timestamps read HH:MM:SS,mmm with the comma. Fix anything in the editor and re-export — both formats come from the same pass, so nothing gets out of step.",
+      "body": "Before you publish, run this 60-second check: play the whole video once with captions on and watch for a cue that opens late or lingers after the sentence ends; if you exported a sidecar file, open the SRT in a text editor and confirm the timestamps read HH:MM:SS,mmm with the comma, not the dot; and confirm the style is readable at the size your audience actually watches — shrink the window to phone size and look again. Fix anything in the editor and re-export — both formats come from the same pass, so nothing gets out of step.",
       "id": "export-checklist",
       "title": "A 60-second check before you publish"
     },
@@ -98,7 +93,7 @@
   ],
   "faq": [
     {
-      "answer": "Do it in the order the sections above walk through: first finish your word fixes in the editor, then follow the [Burned-in captions or SRT](#export) walkthrough to pick by publishing platform. If you publish to both kinds of platform, run the export twice from the same finished result — the tool keeps your corrected cues either way.",
+      "answer": "It depends only on where the video posts — the [Burned-in captions or SRT](#export) section gives you the decision rule and the upload steps for each platform.",
       "question": "Should I pick burned-in captions or an SRT file?"
     },
     {
@@ -106,11 +101,11 @@
       "question": "How accurate is the caption timing?"
     },
     {
-      "answer": "Style them in step 3, before you export: pick the font, colour, size and on-screen position, and watch the preview update as you go. Match the look you already use on your feed, or try a bolder white-on-dark style for small screens. Burned-in exports keep exactly what you set; SRT and VTT carry the timing and let each platform apply its own look.",
+      "answer": "Yes — see [Where caption style gets decided](#style-where): set it in the tool before a burned-in export, or leave it to your editor, player or platform when you ship a sidecar file.",
       "question": "Can I change how the captions look?"
     },
     {
-      "answer": "Handle it the way the before-and-after section shows: run the transcription, then read the transcript top to bottom before you style anything. Noise mishears words, not timestamps — so the fixes are word edits in the editor (the example caught \"wanna\" and \"effect\"), and the timing will still be right. Two minutes of reading saves a re-export.",
+      "answer": "Transcribe first, then proofread once against the audio — [Captions with background noise](#noise-proofread) lists the words to give an extra look.",
       "question": "What if my video has background noise?"
     },
     {
