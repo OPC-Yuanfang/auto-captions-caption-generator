@@ -371,10 +371,16 @@ a.ss-plan-btn.is-primary:active{filter:brightness(.86);}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none !important;transition:none !important;}}
 
 /* --- Guide: transcript cues (how-to-add-captions page) --- */
-.ss-guide-transcript{display:grid;gap:10px;min-width:0;}
+.ss-guide-transcript{display:grid;gap:10px;min-width:0;container-type:inline-size;}
 .ss-guide-cue{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:start;background:var(--surface-alt);border-radius:var(--radius-inner);padding:10px 12px;}
 .ss-guide-ts{font-family:var(--mono);font-size:14px;color:var(--accent);font-variant-numeric:tabular-nums;white-space:nowrap;padding-top:2px;}
-@media (max-width:640px){.ss-guide-cue{grid-template-columns:minmax(0,1fr);}.ss-guide-ts{white-space:normal;overflow-wrap:anywhere;}}
 .ss-guide-text{font-size:16px;line-height:1.5;color:var(--text);min-width:0;overflow-wrap:anywhere;}
+/* A narrow card cannot hold the nowrap timestamp beside its text: stack the
+   cue (same treatment as the small-screen media query below) so the caption
+   line keeps a readable column and the timestamp wraps instead of clipping. */
+@container (max-width:380px){
+  .ss-guide-cue{grid-template-columns:minmax(0,1fr);}
+  .ss-guide-ts{white-space:normal;overflow-wrap:anywhere;}
+}
 .ss-guide-text strong{color:var(--text);}
 `;
