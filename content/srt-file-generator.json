@@ -23,8 +23,8 @@
     },
     {
       "id": "steps",
-      "title": "Build your SRT file in four steps",
-      "body": "Nothing here needs an account, a cloud step, or a payment at the end. The whole flow runs on your device:",
+      "title": "From your video to a timed SRT file in four steps",
+      "body": "Nothing here needs an account, a cloud step, or a payment at the end: this SRT file generator runs the whole flow on your device, from the speech in your video to a timed, downloadable file.",
       "items": [
         {
           "title": "1. Drop in the video",
@@ -51,18 +51,18 @@
     },
     {
       "id": "where-it-goes",
-      "title": "Editors and platforms that take your SRT file",
-      "body": "SRT is the sidecar format nearly every tool speaks, so one download covers all of these: import into Premiere, Final Cut, CapCut or DaVinci Resolve and the cues land on your timeline already timed; upload the file to YouTube as a caption track and viewers can toggle it on; pair it with a .vtt for HTML5 web players. You don't have to choose between formats up front — the same transcription also exports VTT and TXT, also free, whenever you need them."
+      "title": "Where your SRT file goes next: Premiere, CapCut and platforms",
+      "body": "The SRT subtitle format is the sidecar format nearly every tool speaks, so one download covers all of these: import the SRT into Premiere, Final Cut, CapCut or DaVinci Resolve and the cues land on your timeline already timed; upload the file to YouTube as a caption track and viewers can toggle it on; pair it with a .vtt for HTML5 web players. You don't have to choose between formats up front — the same run that generates your SRT file also exports VTT and TXT, also free, whenever you need them."
     },
     {
       "id": "sample-clip",
       "title": "Run the built-in sample first: a test SRT before your own video",
-      "body": "Not ready to drop in your own file? Run the built-in sample through the full flow first: you'll see a real SRT output generated from it and the processing wait as it happens, then you can generate the finished file and download it exactly as it comes — nothing added to it. One thing to expect: the free tier promises the job completes, not that it completes fast. When you've seen the sample through, scroll back up and generate the SRT for your own video."
+      "body": "Not ready to drop in your own file? The SRT file generator ships a built-in sample so you can run the full flow first: you'll see a real SRT output generated from it and the processing wait as it happens, then you can generate the finished file and download it exactly as it comes — nothing added to it. One thing to expect: the free tier promises the job completes, not that it completes fast. When you've seen the sample through, scroll back up and generate the SRT for your own video."
     },
     {
       "id": "timecode-format",
       "title": "Writing a timecode that players accept",
-      "body": "Everything on this page comes back to one line of syntax: the cue's timecode. SRT expects hours, minutes and seconds as two digits each, then a comma, then exactly three digits of milliseconds, with spaces around the arrow — `00:00:04,000 --> 00:00:06,500`. A dot instead of the comma is the mistake players reject most often: some editors quietly accept it, YouTube and most hardware players don't. Missing leading zeros, overlapping cues (one cue ending after the next begins) and a negative time are the other three failures. The tool writes every timecode in this shape for you; if you retype one by hand in the editor, these are the four things to check.",
+      "body": "Everything on this page comes back to one line of syntax: the cue's timecode. The SRT timecode format expects hours, minutes and seconds as two digits each, then a comma, then exactly three digits of milliseconds, with spaces around the arrow — `00:00:04,000 --> 00:00:06,500`. A dot instead of the comma is the mistake players reject most often: some editors quietly accept it, YouTube and most hardware players don't. Missing leading zeros, overlapping cues (one cue ending after the next begins) and a negative time are the other three failures. The SRT file generator writes every timecode in this shape for you; if you retype one by hand in the editor, these are the four things to check.",
       "items": [
         {
           "title": "The comma, not the dot",
@@ -89,7 +89,7 @@
       "items": [
         {
           "title": "Premiere Pro",
-          "body": "File > Import (or drag the file onto the Project panel), then drag the caption item onto the timeline. The cues arrive on their own caption track, already timed."
+          "body": "To import SRT into Premiere Pro: File > Import (or drag the file onto the Project panel), then drag the caption item onto the timeline. The cues arrive on their own caption track, already timed."
         },
         {
           "title": "Final Cut Pro",
@@ -101,7 +101,7 @@
         },
         {
           "title": "CapCut",
-          "body": "Use the local-captions import in the Text menu (or drag the file into the project) and the cues land on the text track in order."
+          "body": "To import SRT into CapCut, use the local-captions import in the Text menu (or drag the file into the project); the cues land on the text track in order."
         },
         {
           "title": "YouTube",
@@ -162,7 +162,7 @@
     {
       "id": "local-transcribe",
       "title": "Upload and transcribe: subtitles generated locally",
-      "body": "On this page, adding your file is the whole pipeline: the moment it lands in the tool above, the speech recognition model starts running in your browser — on your machine's hardware, not on a server. Nothing is uploaded anywhere, which is why the flow works with no account and no queue. The first run fetches the model once; after that, each transcription is a purely local job. Your audio never crosses the network, the finished SRT is built in the same tab you're reading, and when you close the tab the work stays on your machine — nothing stored to delete, nothing leaked."
+      "body": "On this page, adding your file is the whole pipeline: the moment it lands in the tool above, the speech recognition model starts running in your browser — on your machine's hardware, not on a server. Nothing is uploaded anywhere, which is why this SRT file generator works with no account and no queue. The first run fetches the model once; after that, each transcription is a purely local job. Your audio never crosses the network, the finished SRT is built in the same tab you're reading, and when you close the tab the work stays on your machine — nothing stored to delete, nothing leaked."
     },
     {
       "id": "file-structure",
@@ -191,7 +191,7 @@
   ],
   "closing": {
     "title": "Back to the tool: export your subtitle file",
-    "body": "The generator is where this page started: drop in a video, let your device transcribe the speech, fix any wording in the editor, and download the finished SRT — free, no sign-up.",
+    "body": "The SRT file generator is where this page started: drop in a video, let your device transcribe the speech, fix any wording in the editor, and download the finished SRT — free, no sign-up.",
     "actionLabel": "Choose a video to start",
     "actionHref": "#tool"
   }

@@ -56,9 +56,9 @@
       "title": "Where caption style gets decided: in the tool, or in your editing software"
     },
     {
-      "body": "When you add captions to video with background noise, the transcript is what fails, so work in that order: let the transcription finish the whole video first, then proofread — never cue-by-cue while it runs. Read the transcript top to bottom against the audio, and give the words noise hits hardest an extra look: names (the model spells unfamiliar ones phonetically), homophones (their/there, affect/effect — the example above caught \"effect\" for \"affect\"), numbers and times (\"fifteen\" against \"fifty\"), and speaker handoffs, where a cue split between two voices can leave one speaker's words under the other's. Skim every line once for a misheard word on that same read-through — it is the one proofreading pass, done before you style or export, not a re-check per cue. Research on subtitle reading found viewers lean on captions most when the soundtrack degrades (see [W3C WAI, Captions](https://www.w3.org/WAI/media/av/captions/)) — exactly the condition that also makes machine transcripts shakiest, which is why this pass matters. Fix the words in the editor; the timestamps come from the audio and are already right.",
+      "body": "Captions with background noise fail in predictable places, so noisy audio belongs in the pre-publish check, not as an afterthought. Run it in this order: play the whole finished video once with the captions on, against the audio, and stop wherever a word looks wrong. The first places to look are the words noise hits hardest — names (the model spells unfamiliar ones phonetically), homophones (their/there, affect/effect — the example above caught \"effect\" for \"affect\"), numbers and times (\"fifteen\" against \"fifty\"), and speaker handoffs, where a cue split between two voices can leave one speaker's words under the other's. On the same pass, skim every remaining line once for a misheard word. Fix each one in the editor — the timestamps come from the audio and are already right — then re-export, and the re-export carries every fix. Research on subtitle reading found viewers lean on captions most when the soundtrack degrades (see [W3C WAI, Captions](https://www.w3.org/WAI/media/av/captions/)) — exactly the condition that also makes machine transcripts shakiest, which is why this check earns its place before you publish.",
       "id": "noise-proofread",
-      "title": "Captions with background noise: transcribe first, then proofread these words"
+      "title": "Noisy audio: what to proofread before you publish"
     },
     {
       "body": "Vertical video (9:16) is the case most people bring to this tool, and nothing about the flow changes: drop in the portrait file and the transcription runs the same way. What does change is styling. Portrait frames are narrow, so keep caption lines short — roughly 32–42 characters — and place them in the middle of the frame, not the bottom: on TikTok and Reels the bottom third sits under the interface, the caption button and the description, and burned-in captions there get covered. White bold text on a dark band reads best at feed size; pick the style in step 3 and check it against a portrait preview before you export.",
@@ -105,7 +105,7 @@
       "question": "Can I change how the captions look?"
     },
     {
-      "answer": "Transcribe first, then proofread once against the audio — [Captions with background noise](#noise-proofread) lists the words to give an extra look.",
+      "answer": "Give captions with background noise one pre-publish pass — [Noisy audio: what to proofread before you publish](#noise-proofread) lists the words noise hits hardest and the order to check them in.",
       "question": "What if my video has background noise?"
     },
     {
