@@ -264,7 +264,7 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
         ) : null}
 
         {comparison ? (
-          <section className="ss-section ss-band" id={comparison.id} aria-labelledby={`${comparison.id}-title`}>
+          <section className="ss-section ss-band" id={comparison.id} aria-labelledby={`${comparison.id}-title`} data-reading="">
             <div className="ss-container">
               <div className="ss-head">
                 <h2 id={`${comparison.id}-title`}>{comparison.title}</h2>

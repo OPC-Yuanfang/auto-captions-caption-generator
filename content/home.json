@@ -78,7 +78,7 @@
         "caption": "Where the file lands, and what it does there.",
         "head": ["Destination", "What the caption file does there"],
         "rows": [
-          ["TikTok", "Keeps every line on screen at the right moment while viewers watch muted — no one types cues by hand"],
+          ["TikTok", "A native caption track the platform reads from your SRT and renders on cue"],
           ["YouTube and podcasts", "Upload the SRT alongside the video so the platform renders subtitles and indexes your spoken words for search"],
           ["Your editor or player", "A sidecar, not burned-in subtitles: your tools stay in charge of caption fonts, colors and animation"],
           ["Deaf and hard-of-hearing viewers", "The same words at the same time as the audio"]
@@ -88,7 +88,7 @@
     {
       "id": "free-why",
       "title": "Where the free and no-watermark part comes from: transcription happens on your device",
-      "body": "If you searched for a free auto caption generator no watermark, here is the structural reason one can be both: the open-source speech model runs inside your browser tab.",
+      "body": "If you searched for a free auto caption generator no watermark, here is the structural reason one can be both: the open-source speech model never leaves your machine.",
       "points": [
         "The video is read locally on your device and never uploaded, so there is no server time to pay for — and nothing to pass on to you.",
         "Because nothing touches a server, nothing is stamped on your export either; the caption file is plain text and stays exactly as the tool wrote it.",
@@ -141,18 +141,24 @@
       ],
       "visual": {
         "type": "code",
-        "caption": "One cue, the same words, as each format carries it.",
+        "caption": "How each format writes a timed cue.",
         "panels": [
-          { "label": "SRT", "text": "1\n00:00:04,120 --> 00:00:07,480\nMost short-video viewing happens with the sound off." },
-          { "label": "VTT", "text": "WEBVTT\n\n00:00:04.120 --> 00:00:07.480\nMost short-video viewing happens with the sound off." },
-          { "label": "TXT", "text": "Most short-video viewing happens with the sound off." }
+          { "label": "SRT", "text": "1\n00:00:04,120 --> 00:00:07,480\nThis line shows for three seconds." },
+        { "label": "VTT", "text": "WEBVTT\n\n00:00:12.040 --> 00:00:15.360\nVTT adds styling and positioning hooks." },
+        { "label": "TXT", "text": "The words only, in reading order — no timestamps." }
         ]
       }
     },
     {
       "id": "style-preview",
       "title": "Try caption styles before you commit: run a sample first",
-      "body": "Styling happens in the editor at step 3, and the sidecar file keeps your player in charge of the final look — so a style you pick is a starting point, not a commitment. To choose well, run a short clip once, check the style at phone size (where most views happen), try the presets that suit your feed, then load the real video and export with confidence. Nothing is burned into your footage during that test run, so experimenting costs nothing.",
+      "body": "Styling happens in the editor at step 3, and the sidecar file keeps your player in charge of the final look — so a style you pick is a starting point, not a commitment. To choose well:",
+      "points": [
+        "Run a short clip once and watch a style apply live.",
+        "Check the style at phone size, where most views happen.",
+        "Try the presets that suit your feed.",
+        "Load the real video and export with confidence — nothing is burned into your footage during the test run, so experimenting costs nothing."
+      ],
       "visual": {
         "type": "chips",
         "caption": "The 15 style presets waiting in the editor — all free.",
@@ -199,7 +205,7 @@
       "visual": {
         "type": "flow",
         "caption": "Nothing for a watermark to live on, at every step.",
-        "steps": ["Your video — read locally, never uploaded", "Speech model runs in the browser tab", "SRT · VTT · TXT written as plain text", "Nothing stamped on the export — download free"]
+        "steps": ["Your video — read locally, never uploaded", "Caption text written as plain data as the model listens", "SRT · VTT · TXT written as plain text", "Nothing stamped on the export — download free"]
       }
     }
   ],
