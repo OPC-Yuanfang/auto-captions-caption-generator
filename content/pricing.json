@@ -39,6 +39,21 @@
       ]
     },
     {
+      "id": "free-vs-paid",
+      "title": "Free vs paid caption generator: which do you need",
+      "body": "Both tiers produce the same file — timed captions with no watermark, yours to download and edit. The difference is where the transcription runs and how long your videos are. Not sure yet? Start with the [free caption generator](/), and the guide to [adding captions to a video](/how-to-add-captions-to-a-video/) shows what the finished file looks like once it's in your editor.",
+      "items": [
+        {
+          "title": "The free tier fits you if…",
+          "body": "You caption now and then, or you're trying captions for the first time. Everything runs in your own browser: videos up to 20 minutes (500 MB), SRT/VTT/TXT download with no watermark, no account and no card."
+        },
+        {
+          "title": "The paid cloud pass fits you if…",
+          "body": "Captions are part of a weekly or daily publishing routine. A plan moves the transcription to a faster, more accurate cloud model, lifts the file limit to 60 minutes (Pro) or 3 hours (Max), and adds monthly audio minutes — plus translation on Max."
+        }
+      ]
+    },
+    {
       "id": "comparison",
       "title": "What changes between plans",
       "body": "Only these rows differ. The [terms](/terms/), [privacy policy](/privacy/) and [refund policy](/refund-policy/) apply to every plan the same way.",
@@ -115,6 +130,18 @@
     {
       "question": "How do refunds work?",
       "answer": "Refunds and cancellations follow the [refund and cancellation policy](/refund-policy/), which checkout links to as well. If a charge looks wrong, message us on the [contact page](/contact/) with the date and amount and we will sort it out."
+    },
+    {
+      "question": "How much does an auto caption generator cost?",
+      "answer": "The browser tool on this site costs nothing: $0, no account, videos up to 20 minutes (500 MB). The paid plans add a faster, more accurate cloud transcription pass — Pro is $1 for your first month, then $7/month or $70 billed yearly, and Max is $15/month or $150 billed yearly."
+    },
+    {
+      "question": "Is there a free caption generator with no watermark?",
+      "answer": "Yes. The browser tier is free and puts no watermark anywhere: your captions download as plain SRT, VTT or TXT text files with nothing stamped on the video or the text, and no account or card is needed."
+    },
+    {
+      "question": "What's the difference between free and paid caption tools?",
+      "answer": "Free browser tools like this one run the whole job on your own device and handle everyday videos fine. Paid tools pay for a cloud model: transcription is faster and more accurate on long or noisy files, and on this site a plan raises the limit to 60 minutes (Pro) or 3 hours (Max) and adds monthly audio minutes and translation."
     }
   ],
   "schema": {

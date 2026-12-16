@@ -217,7 +217,7 @@ export default function HomePage({ content, config }: NativeRouteProps) {
         })}
 
         {faq.length ? (
-          <section className="ss-section" id="faq">
+          <section className="ss-section ss-full" id="faq">
             <div className="ss-container">
               <h2>{ui.faqTitle}</h2>
               <div className="ss-faq">
