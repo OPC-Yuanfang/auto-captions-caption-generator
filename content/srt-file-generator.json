@@ -155,7 +155,7 @@
         },
         {
           "title": "Reading speed: 15–20 chars/second",
-          "body": "A 40-character line needs about two seconds on screen. If a cue can't be read in its own duration, split it rather than shorten the words."
+          "body": "The duration a cue needs follows from its text, not a fixed minimum. If a cue can't be read in its own duration, split it rather than shorten the words."
         }
       ]
     },
