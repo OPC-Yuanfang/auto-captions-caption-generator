@@ -191,7 +191,7 @@
   ],
   "closing": {
     "title": "Back to the tool: export your subtitle file",
-    "body": "The SRT file generator is where this page started: drop in a video, let your device transcribe the speech, fix any wording in the editor, and download the finished SRT — free, no sign-up.",
+    "body": "The SRT file generator is where this page started: drop in a video, let your device transcribe the speech, fix any wording in the editor, and download the finished SRT — free, no sign-up. If you ever want the faster cloud pass, what it costs is on the [auto caption generator pricing](/pricing/) page.",
     "actionLabel": "Choose a video to start",
     "actionHref": "#tool"
   }

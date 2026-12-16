@@ -128,6 +128,7 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
   const plans = sections.find((s) => s.id === "plans");
   const comparison = sections.find((s) => s.id === "comparison");
   const faqSec = sections.find((s) => s.id === "faq");
+  const freeVsPaid = sections.find((s) => s.id === "free-vs-paid");
   const faq = c.faq ?? [];
   const [yearly, setYearly] = useState(false);
   // The site's own trust proof beside the offer: the real count of results
@@ -263,8 +264,27 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
           </section>
         ) : null}
 
+        {freeVsPaid ? (
+          <section className="ss-section" id={freeVsPaid.id} aria-labelledby={`${freeVsPaid.id}-title`}>
+            <div className="ss-container">
+              <div className="ss-head">
+                <h2 id={`${freeVsPaid.id}-title`}>{freeVsPaid.title}</h2>
+                <p className="ss-lead lead">{renderInline(freeVsPaid.body ?? "", "fvp-body")}</p>
+              </div>
+              <div className="ss-cards" data-columns="2">
+                {(freeVsPaid.items ?? []).map((item) => (
+                  <div className="ss-card" key={item.title}>
+                    <strong>{item.title}</strong>
+                    <span>{renderInline(item.body, `fvp-${item.title.slice(0, 16)}`)}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </section>
+        ) : null}
+
         {comparison ? (
-          <section className="ss-section ss-band" id={comparison.id} aria-labelledby={`${comparison.id}-title`} data-reading="">
+          <section className="ss-section" id={comparison.id} aria-labelledby={`${comparison.id}-title`}>
             <div className="ss-container">
               <div className="ss-head">
                 <h2 id={`${comparison.id}-title`}>{comparison.title}</h2>
