@@ -141,7 +141,7 @@
     },
     {
       "question": "What's the difference between free and paid caption tools?",
-      "answer": "Free browser tools like this one run the whole job on your own device and handle everyday videos fine. Paid tools pay for a cloud model: transcription is faster and more accurate on long or noisy files, and on this site a plan raises the limit to 60 minutes (Pro) or 3 hours (Max) and adds monthly audio minutes and translation."
+      "answer": "Both tiers produce the same caption file, so the choice is about the workflow, not the output. The free tier keeps everything on your device — your audio never leaves the browser. A plan sends each transcription to this site's server, which is what buys the longer files and the monthly minutes."
     }
   ],
   "schema": {
