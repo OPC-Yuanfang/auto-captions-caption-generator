@@ -139,7 +139,7 @@
     {
       "id": "line-length",
       "title": "Line length and line breaks: the conventions worth keeping",
-      "body": "Subtitles are read at a glance, so the conventions that survive across broadcasters and streaming platforms all aim at the same thing: a line a viewer can finish before it disappears.\n\n- Keep each cue to at most two lines, and keep each line to roughly 35–42 characters.\n- Break lines at the phrase boundary, not mid-clause — \"so the first thing you wanna do\" is one breath, and one line.\n- When a cue does need two lines, keep the top line the shorter one; the eye reads downward, so the shape should narrow toward the top.\n- Let the cue's duration carry its length: about 15–20 characters per second is the pace most guides converge on.\n\nThe tool times cues from the audio, so a line that feels rushed is a cue that's too long, not a timing that's wrong.",
+      "body": "Subtitles are read at a glance, so the conventions that survive across broadcasters and streaming platforms all aim at the same thing: a line a viewer can finish before it disappears.\n\n- Keep each cue to at most two lines, however long the sentence.\n- Break lines at the phrase boundary, not mid-clause — \"so the first thing you wanna do\" is one breath, and one line.\n- When a cue does need two lines, keep the top line the shorter one; the eye reads downward, so the shape should narrow toward the top.\n- Let the cue's duration carry its length: about 15–20 characters per second is the pace most guides converge on.\n\nThe tool times cues from the audio, so a line that feels rushed is a cue that's too long, not a timing that's wrong.",
       "items": [
         {
           "title": "Two lines, ~40 characters",
