@@ -41,7 +41,7 @@
         },
         {
           "title": "Take the file",
-          "body": "Download SRT for editors and YouTube, VTT for web players, or TXT when you only want the transcript. All three are free and carry no watermark."
+          "body": "Download SRT for editors and YouTube, VTT for web players, or TXT when you only want the transcript. All three are free and carry no watermark. Only need the timed text file itself? The [srt file generator](/srt-file-generator/) gives you just that, from the same transcription."
         }
       ],
       "image": {
