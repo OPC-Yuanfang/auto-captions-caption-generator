@@ -211,7 +211,9 @@ async function chromiumFlow(launched) {
     mark("real 52s file transcribes", okReal, `${r.meta} cues=${r.cues} in ${r.seconds}s`);
     mark("progress moves during the job", r.moved, `progressbar advanced`);
 
-    // Result state: 15 style chips, restyle redraws the preview in place.
+    // Result state: 15 style chips folded into "More options", restyle redraws the preview in place.
+    const more = page.locator(".ss-resultpart details.ss-tool-more > summary");
+    if (await more.count()) await more.first().click();
     const chips = await page.locator(".ss-style-chip").count();
     mark("15 style presets in result", chips === 15, `count ${chips}`);
     await seekTo(page, 3);
