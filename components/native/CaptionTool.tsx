@@ -890,19 +890,24 @@ export default function CaptionTool({ ui, note }: { ui: UiStrings; note?: string
                 {restoredDraft ? <p className="ss-draft-note">{ui.draftRestored}</p> : null}
               </div>
 
-              <div className="ss-style-chips" role="group" aria-label={ui.styleChipsLabel} data-tool-input="style">
-                {CAPTION_STYLES.map((s) => (
-                  <button
-                    key={s.id}
-                    type="button"
-                    className={`ss-style-chip${s.id === styleId ? " is-on" : ""}`}
-                    aria-pressed={s.id === styleId}
-                    onClick={() => setStyleId(s.id)}
-                  >
-                    {s.label}
-                  </button>
-                ))}
-              </div>
+              <details className="ss-tool-more">
+                <summary>{ui.moreOptions}</summary>
+                <div className="ss-tool-more-body">
+                  <div className="ss-style-chips" role="group" aria-label={ui.styleChipsLabel} data-tool-input="style">
+                    {CAPTION_STYLES.map((s) => (
+                      <button
+                        key={s.id}
+                        type="button"
+                        className={`ss-style-chip${s.id === styleId ? " is-on" : ""}`}
+                        aria-pressed={s.id === styleId}
+                        onClick={() => setStyleId(s.id)}
+                      >
+                        {s.label}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              </details>
 
               {phase === "done" && noSpeechReason ? (
                 <p className="ss-nospeech" role="status">
