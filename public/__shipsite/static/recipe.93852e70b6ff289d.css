@@ -146,6 +146,9 @@ p.ss-body{display:block;max-inline-size:var(--ss-measure);line-height:1.7;}
 .ss-header summary:hover{color:var(--text);}
 .ss-header summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:6px;}
 .ss-header-drawer a,.ss-header-drawer .ss-header-link{display:block;}
+/* Header chrome separates from the page by tone step, border and the 8px gap
+   the kit already gives it — no at-rest shadow (design-tell taste-shadow). */
+.ss-header-drop,.ss-header-drawer{box-shadow:none;}
 .ss-footer{background:var(--surface);}
 .ss-footer-col{min-width:0;}
 .ss-footer-head{color:var(--text);font-size:13.5px;font-weight:600;margin:0 0 10px;}

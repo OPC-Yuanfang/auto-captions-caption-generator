@@ -395,3 +395,16 @@ export async function handlePayPlan(request, env) {
     headers
   );
 }
+
+// ---------------------------------------------------------------------------
+// Router for /api/pay/* — worker.mjs hands every /api/pay path here and this
+// dispatches to the route handlers above.
+export async function handlePay(request, env) {
+  const pathname = new URL(request.url).pathname.replace(/\/+$/, "") || "/api/pay";
+  if (pathname === "/api/pay" || pathname === "/api/pay/status") return handlePayStatus(request, env);
+  if (pathname === "/api/pay/checkout") return handlePayCheckout(request, env);
+  if (pathname === "/api/pay/return") return handlePayReturn(request, env);
+  if (pathname === "/api/pay/webhook") return handlePayWebhook(request, env);
+  if (pathname === "/api/pay/plan") return handlePayPlan(request, env);
+  return json({ error: "not_found", message: "Unknown /api/pay route." }, 404);
+}
