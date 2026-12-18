@@ -21,6 +21,8 @@ binding = "CF_VERSION_METADATA"
 [vars]
 NEXT_PUBLIC_SITE_URL = "https://prj-30af1426-170-auto-captions-c.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "production"
+SHIPSITE_PROJECT_ID = "prj_30af1426-170"
+WAFFO_STORE_ID = "STO_0JkV7LGEkToIT0AzZpcEb3"
 
 [env.preview]
 name = "shipsite-site-prj-30af1426-170-auto-captions-c-preview"
@@ -46,6 +48,8 @@ database_id = "0e869880-fb51-4658-b21f-dd960a54b9d9"
 [env.preview.vars]
 NEXT_PUBLIC_SITE_URL = "https://prj-30af1426-170-auto-captions-c.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "preview"
+SHIPSITE_PROJECT_ID = "prj_30af1426-170"
+WAFFO_STORE_ID = "STO_0JkV7LGEkToIT0AzZpcEb3"
 
 [env.production]
 name = "shipsite-site-prj-30af1426-170-auto-captions-c"
@@ -71,3 +75,5 @@ database_id = "77f8f194-f94c-4f8a-a42b-f533c9186ce5"
 [env.production.vars]
 NEXT_PUBLIC_SITE_URL = "https://prj-30af1426-170-auto-captions-c.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "production"
+SHIPSITE_PROJECT_ID = "prj_30af1426-170"
+WAFFO_STORE_ID = "STO_0JkV7LGEkToIT0AzZpcEb3"
