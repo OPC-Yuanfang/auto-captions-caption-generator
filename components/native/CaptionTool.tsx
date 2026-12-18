@@ -14,6 +14,7 @@ import {
   replacePillText,
   styleById,
   toSRT,
+  noSpeechPill,
   toTXT,
   toVTT,
 } from "@/lib/captions";
@@ -152,7 +153,13 @@ export default function CaptionTool({ ui, note }: { ui: UiStrings; note?: string
 
   const style = useMemo(() => styleById(styleId), [styleId]);
   const wordCount = useMemo(() => pills.reduce((n, p) => n + p.words.length, 0), [pills]);
-  const srt = useMemo(() => toSRT(pills), [pills]);
+  // Exports (and the SRT preview) fall back to one honest placeholder cue
+  // when the clip had no detectable speech, so a download is never 0 bytes.
+  const exportPills = useMemo(
+    () => (pills.length ? pills : noSpeechPill(duration)),
+    [pills, duration],
+  );
+  const srt = useMemo(() => toSRT(exportPills), [exportPills]);
   const working = phase === "working";
 
   // ── document-level state, for the stylesheet's moment rules ────────────
@@ -987,11 +994,11 @@ export default function CaptionTool({ ui, note }: { ui: UiStrings; note?: string
                     <span className="ss-dl-label">{ui.downloadSrt}</span>
                     <span className="ss-fmt">.srt</span>
                   </button>
-                  <button type="button" className="ss-dl" data-shipsite-export="vtt" onClick={() => download("vtt", toVTT(pills))}>
+                  <button type="button" className="ss-dl" data-shipsite-export="vtt" onClick={() => download("vtt", toVTT(exportPills))}>
                     <span className="ss-dl-label">{ui.downloadVtt}</span>
                     <span className="ss-fmt">.vtt</span>
                   </button>
-                  <button type="button" className="ss-dl" data-shipsite-export="txt" onClick={() => download("txt", toTXT(pills))}>
+                  <button type="button" className="ss-dl" data-shipsite-export="txt" onClick={() => download("txt", toTXT(exportPills))}>
                     <span className="ss-dl-label">{ui.downloadTxt}</span>
                     <span className="ss-fmt">.txt</span>
                   </button>

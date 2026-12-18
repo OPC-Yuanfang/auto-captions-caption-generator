@@ -7,9 +7,10 @@ export const recipeStyles: string = `:root{--background:#14120d;--surface:#1e1b1
 html{background:var(--background);color:var(--text);font-family:var(--sans);font-size:16px;line-height:1.6;}
 /* Reading measure: 80ch at the kit default fits 99-132 characters on the 18px body text; 52ch keeps every line inside the 45-90 character measure on every page. */
 main{--ss-measure:52ch;}
-/* One reading measure and one heading measure per page: heads and tool notes
-   share the reading column instead of running to their own widths. */
-.ss-head{max-inline-size:var(--ss-measure);}
+/* One reading measure and one heading measure per page: heads take the
+   heading measure, tool notes share the reading column. (80ch scales with
+   the heading font, so heads need the px-based --ss-lead.) */
+.ss-head{max-inline-size:var(--ss-lead);}
 .ss-tool-note{max-inline-size:var(--ss-measure);}
  
  
@@ -33,6 +34,7 @@ main{--ss-measure:52ch;}
 .ss-hero h1{font-size:clamp(34px,4.6vw,54px);line-height:1.1;font-weight:600;letter-spacing:-0.015em;margin:0 0 10px;max-width:max-content;text-wrap:balance;}
 .ss-hero-lead{color:var(--text-dim);font-size:18px;margin:0 0 24px;max-width:52ch;}
 .ss-hero-lead.ss-tool-intro{margin:18px 0 0;}
+.ss-hero .ss-small{max-inline-size:var(--ss-measure);}
 @media (max-width:430px){.ss-hero{padding-top:22px;}.ss-hero-lead{max-width:34ch;}}
  
 .ss-tool{background:var(--surface);border:1px solid var(--edge);border-radius:var(--radius);padding:22px;max-width:1080px;}
@@ -123,7 +125,7 @@ html[data-state="working"] .ss-primary{cursor:progress;filter:none;}
 .ss-tool-more summary:hover{color:var(--text);}
 .ss-tool-more summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px;}
  
-.ss-section h2{font-size:var(--text-title, 1.75rem);font-weight:600;margin:0 0 18px;max-inline-size:var(--ss-measure);}
+.ss-section h2{font-size:var(--text-title, 1.75rem);font-weight:600;margin:0 0 18px;max-inline-size:var(--ss-lead);}
 p.ss-body{display:block;max-inline-size:var(--ss-measure);line-height:1.7;}
 .ss-steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:18px;list-style:none;margin:0;padding:0;counter-reset:ss-step;}
 .ss-steps li{background:var(--surface);border-radius:var(--radius);padding:18px;font-size:15px;line-height:1.55;color:var(--text-dim);counter-increment:ss-step;}

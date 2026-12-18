@@ -149,8 +149,10 @@ export default function HomePage({ content, config }: NativeRouteProps) {
       <SiteHeader config={config} />
       <main id="main">
         <header className="ss-hero">
-          <h1>{c.h1}</h1>
-          {c.dateModified ? <p className="ss-small">Last updated {c.dateModified}</p> : null}
+          <div className="ss-hero-head">
+            <h1>{c.h1}</h1>
+            {c.dateModified ? <p className="ss-small">Last updated {c.dateModified}</p> : null}
+          </div>
         </header>
 
         <CaptionTool ui={ui} note={toolBody} />
@@ -166,7 +168,7 @@ export default function HomePage({ content, config }: NativeRouteProps) {
                 {steps.length ? (
                   <div className="ss-split">
                     <div className="ss-split-main">
-                      <h2>{s.title}</h2>
+                      <h2 className="ss-head">{s.title}</h2>
                       {s.body ? <p className="ss-body">{renderInline(s.body, `${s.id ?? "sec"}-body`)}</p> : null}
                       <ol className="ss-steps">
                         {steps.map((st) => {
@@ -189,26 +191,28 @@ export default function HomePage({ content, config }: NativeRouteProps) {
                   </div>
                 ) : (
                   <>
-                    <h2>{s.title}</h2>
-                    {s.body ? <p className="ss-body">{renderInline(s.body, `${s.id ?? "sec"}-body`)}</p> : null}
-                    {visualFigure(s.visual, `${s.id ?? "sec"}-vis`)}
-                    {s.points?.length ? (
-                      <ol className="ss-points">
-                        {s.points.map((p, i) => (
-                          <li key={i}>{renderInline(p, `${s.id ?? "sec"}-pt-${i}`)}</li>
-                        ))}
-                      </ol>
-                    ) : null}
-                    {items.length ? (
-                      <div className="ss-cards" data-columns="2">
-                        {items.map((item) => (
-                          <div className="ss-card" key={item.title}>
-                            <strong>{item.title}</strong>
-                            <span>{renderInline(item.body, `item-${item.title.slice(0, 16)}`)}</span>
-                          </div>
-                        ))}
-                      </div>
-                    ) : null}
+                    <h2 className="ss-head">{s.title}</h2>
+                    <div className="ss-flow">
+                      {s.body ? <p className="ss-body">{renderInline(s.body, `${s.id ?? "sec"}-body`)}</p> : null}
+                      {visualFigure(s.visual, `${s.id ?? "sec"}-vis`)}
+                      {s.points?.length ? (
+                        <ol className="ss-points">
+                          {s.points.map((p, i) => (
+                            <li key={i}>{renderInline(p, `${s.id ?? "sec"}-pt-${i}`)}</li>
+                          ))}
+                        </ol>
+                      ) : null}
+                      {items.length ? (
+                        <div className="ss-cards" data-columns="2">
+                          {items.map((item) => (
+                            <div className="ss-card" key={item.title}>
+                              <strong>{item.title}</strong>
+                              <span>{renderInline(item.body, `item-${item.title.slice(0, 16)}`)}</span>
+                            </div>
+                          ))}
+                        </div>
+                      ) : null}
+                    </div>
                   </>
                 )}
               </div>
@@ -219,7 +223,7 @@ export default function HomePage({ content, config }: NativeRouteProps) {
         {faq.length ? (
           <section className="ss-section ss-full" id="faq">
             <div className="ss-container">
-              <h2>{ui.faqTitle}</h2>
+              <h2 className="ss-head">{ui.faqTitle}</h2>
               <div className="ss-faq">
                 {faq.map((f) => (
                   <details className="ss-faq-item" key={f.question}>

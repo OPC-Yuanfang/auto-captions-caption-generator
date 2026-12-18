@@ -67,6 +67,16 @@ const fmtStamp = (sec: number, comma: boolean) => {
   return `${pad(h)}:${pad(m)}:${pad(s)}${comma ? "," : "."}${pad(ms, 3)}`;
 };
 
+/** An input with no detectable speech still has to export a valid,
+ * non-empty subtitle file: one honest placeholder cue spanning the clip.
+ * The editable cue list above stays empty — the visitor adds real cues by
+ * hand — while the exports and the SRT preview never hand back a 0-byte file. */
+export const NO_SPEECH_TEXT = "[no speech detected]";
+export function noSpeechPill(duration: number): CaptionPill[] {
+  const end = duration > 0.2 ? duration : 2;
+  return [{ id: "no-speech", start: 0, end, words: [{ w: NO_SPEECH_TEXT, s: 0, e: end }] }];
+}
+
 export function toSRT(pills: CaptionPill[]): string {
   return pills
     .map((p, i) => `${i + 1}\n${fmtStamp(p.start, true)} --> ${fmtStamp(p.end, true)}\n${pillText(p)}\n`)
