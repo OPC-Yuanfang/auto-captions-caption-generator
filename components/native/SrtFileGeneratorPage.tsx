@@ -8,7 +8,20 @@ import type { NativeRouteProps } from "./registry";
 
 const ui = uiStringsFor("en");
 
-type Sec = { id?: string; title?: string; body?: string; items?: { title: string; body: string }[] };
+type Sec = {
+  id?: string;
+  title?: string;
+  body?: string;
+  items?: { title: string; body: string }[];
+  aside?: AsideSpec;
+};
+
+/** The figure beside a section's prose: a mini flow, destination chips, a code panel or cue rows. */
+type AsideSpec =
+  | { kind: "flow"; steps: string[]; caption?: string }
+  | { kind: "chips"; chips: string[]; caption?: string }
+  | { kind: "code"; label?: string; code: string; caption?: string }
+  | { kind: "transcript"; block: string; caption?: string };
 type Faq = { question: string; answer: string };
 type Cta = { label: string; href: string; primary?: boolean };
 
@@ -52,7 +65,7 @@ function annotatedInline(text: string, keyPrefix: string): ReactNode[] {
     seg.length > 1 && seg.startsWith("`") && seg.endsWith("`") ? (
       <code key={`${keyPrefix}-${i}`}>{seg.slice(1, -1)}</code>
     ) : (
-      <span key={`${keyPrefix}-${i}`}>{seg}</span>
+      <span key={`${keyPrefix}-${i}`}>{renderInline(seg, `${keyPrefix}-l${i}`)}</span>
     ),
   );
 }
@@ -68,6 +81,35 @@ function paragraphs(body: string, keyPrefix: string): ReactNode[] {
 
 function itemBody(body: string, keyPrefix: string): ReactNode[] {
   return body.split("\n\n").map((block, i) => annotatedBlock(block, `${keyPrefix}-${i}`));
+}
+
+/** A section's aside figure, so its prose never sits in a lone half-width column. */
+function AsideFigure({ aside, keyPrefix }: { aside: AsideSpec; keyPrefix: string }) {
+  return (
+    <figure className="ss-vis">
+      {aside.kind === "flow" ? (
+        <div className="ss-vis-flow">
+          {aside.steps.map((step, i) => (
+            <div className="ss-vis-step" key={i}>{step}</div>
+          ))}
+        </div>
+      ) : aside.kind === "chips" ? (
+        <div className="ss-vis-chips">
+          {aside.chips.map((chip, i) => (
+            <span className="ss-vis-chip" key={i}>{chip}</span>
+          ))}
+        </div>
+      ) : aside.kind === "code" ? (
+        <div className="ss-vis-codepanel">
+          {aside.label ? <div className="ss-vis-codelabel">{aside.label}</div> : null}
+          <pre>{aside.code}</pre>
+        </div>
+      ) : (
+        annotatedBlock(aside.block, keyPrefix)
+      )}
+      {aside.caption ? <figcaption>{aside.caption}</figcaption> : null}
+    </figure>
+  );
 }
 
 /**
@@ -118,6 +160,17 @@ export default function SrtFileGeneratorPage({ content, config }: NativeRoutePro
         {sections.map((s) => {
           const items = s.items ?? [];
           const band = items.length > 0;
+          // Layout's Section shape: prose in .ss-flow, a figure beside it so no
+          // lone half-width column is left; multiple items render as the
+          // full-width card row below, a single annotated item as the figure.
+          const asideFigure = s.aside ? (
+            <AsideFigure aside={s.aside} keyPrefix={`aside-${s.id ?? "sec"}`} />
+          ) : items.length === 1 ? (
+            <figure className="ss-vis">
+              {itemBody(items[0].body, `item-${items[0].title.slice(0, 16)}`)}
+              <figcaption>{items[0].title}</figcaption>
+            </figure>
+          ) : null;
           return (
             <section
               key={s.id ?? s.title}
@@ -128,9 +181,16 @@ export default function SrtFileGeneratorPage({ content, config }: NativeRoutePro
               <div className="ss-container">
                 <div className="ss-head">
                   <h2 id={s.id ? `${s.id}-title` : undefined}>{s.title}</h2>
-                  {s.body ? paragraphs(s.body, `${s.id ?? "sec"}-body`) : null}
                 </div>
-                {items.length ? (
+                {s.body || asideFigure ? (
+                  <div className="ss-body" data-aside={asideFigure ? "" : undefined}>
+                    <div className="ss-flow">
+                      {s.body ? paragraphs(s.body, `${s.id ?? "sec"}-body`) : null}
+                    </div>
+                    {asideFigure ? <aside className="ss-flow">{asideFigure}</aside> : null}
+                  </div>
+                ) : null}
+                {items.length > 1 ? (
                   <div className="ss-cards" data-columns="2">
                     {items.map((item) => (
                       <div className="ss-card" key={item.title}>

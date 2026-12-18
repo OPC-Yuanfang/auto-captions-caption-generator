@@ -25,6 +25,11 @@
       "id": "steps",
       "title": "From your video to a timed SRT file in four steps",
       "body": "Nothing here needs an account, a cloud step, or a payment at the end: this SRT file generator runs the whole flow on your device, from the speech in your video to a timed, downloadable file.",
+      "aside": {
+        "kind": "flow",
+        "steps": ["1. Drop in the video", "2. The tool transcribes the speech", "3. Cues are generated with timestamps", "4. Download the .srt"],
+        "caption": "No account, no cloud step — the whole flow runs on your device."
+      },
       "items": [
         {
           "title": "1. Drop in the video",
@@ -47,22 +52,43 @@
     {
       "id": "fix-words",
       "title": "Fix misheard words without breaking the timings",
-      "body": "Transcription occasionally hears a name phonetically or picks the wrong homophone. The tool's editor shows your cues line by line — click into a cue, retype the word, done. Correcting text never shifts the timecodes, because the timings come from the audio, not the words. So a typo fixed at cue 14 leaves cues 1 through 13 exactly where they were, and the file stays valid for whatever reads it next. If you want a fuller proofreading pass — which words to check first, how to handle noisy audio — the guide to [adding captions to a video](/how-to-add-captions-to-a-video/) walks through it step by step."
+      "body": "Transcription occasionally hears a name phonetically or picks the wrong homophone. The tool's editor shows your cues line by line — click into a cue, retype the word, done. Correcting text never shifts the timecodes, because the timings come from the audio, not the words. So a typo fixed at cue 14 leaves cues 1 through 13 exactly where they were, and the file stays valid for whatever reads it next. If you want a fuller proofreading pass — which words to check first, how to handle noisy audio — the guide to [adding captions to a video](/how-to-add-captions-to-a-video/) walks through it step by step.",
+      "aside": {
+        "kind": "transcript",
+        "block": "`14`\n`00:00:58,200 --> 00:01:01,000`\n`So the first thing you wanna do` ← the wording was retyped, the timing stays",
+        "caption": "Cue 14's text changed — its timecode is exactly where it was."
+      }
     },
     {
       "id": "where-it-goes",
       "title": "Where your SRT file goes next: Premiere, CapCut and platforms",
-      "body": "The SRT subtitle format is the sidecar format nearly every tool speaks, so one download covers all of these: import the SRT into Premiere, Final Cut, CapCut or DaVinci Resolve and the cues land on your timeline already timed; upload the file to YouTube as a caption track and viewers can toggle it on; pair it with a .vtt for HTML5 web players. You don't have to choose between formats up front — the same run that generates your SRT file also exports VTT and TXT, also free, whenever you need them."
+      "body": "The SRT subtitle format is the sidecar format nearly every tool speaks, so one download covers all of these: import the SRT into Premiere, Final Cut, CapCut or DaVinci Resolve and the cues land on your timeline already timed; upload the file to YouTube as a caption track and viewers can toggle it on; pair it with a .vtt for HTML5 web players. You don't have to choose between formats up front — the same run that generates your SRT file also exports VTT and TXT, also free, whenever you need them.",
+      "aside": {
+        "kind": "chips",
+        "chips": ["Premiere Pro", "Final Cut Pro", "DaVinci Resolve", "CapCut", "YouTube", "HTML5 web players"],
+        "caption": "One .srt download covers every destination above."
+      }
     },
     {
       "id": "sample-clip",
       "title": "Run the built-in sample first: a test SRT before your own video",
-      "body": "Not ready to drop in your own file? The SRT file generator ships a built-in sample so you can run the full flow first: you'll see a real SRT output generated from it and the processing wait as it happens, then you can generate the finished file and download it exactly as it comes — nothing added to it. One thing to expect: the free tier promises the job completes, not that it completes fast. When you've seen the sample through, scroll back up and generate the SRT for your own video."
+      "body": "Not ready to drop in your own file? The SRT file generator ships a built-in sample so you can run the full flow first: you'll see a real SRT output generated from it and the processing wait as it happens, then you can generate the finished file and download it exactly as it comes — nothing added to it. One thing to expect: the free tier promises the job completes, not that it completes fast. When you've seen the sample through, scroll back up and generate the SRT for your own video.",
+      "aside": {
+        "kind": "flow",
+        "steps": ["Built-in sample clip", "Transcription, in your browser", "Real SRT output, live", "Download the finished file"],
+        "caption": "The same flow your own video takes — see it before you commit."
+      }
     },
     {
       "id": "timecode-format",
       "title": "Writing a timecode that players accept",
       "body": "Everything on this page comes back to one line of syntax: the cue's timecode. The SRT timecode format expects hours, minutes and seconds as two digits each, then a comma, then exactly three digits of milliseconds, with spaces around the arrow — `00:00:04,000 --> 00:00:06,500`. A dot instead of the comma is the mistake players reject most often: some editors quietly accept it, YouTube and most hardware players don't. Missing leading zeros, overlapping cues (one cue ending after the next begins) and a negative time are the other three failures. The SRT file generator writes every timecode in this shape for you; if you retype one by hand in the editor, these are the four things to check.",
+      "aside": {
+        "kind": "code",
+        "label": "The shape players accept",
+        "code": "00:00:04,000 --> 00:00:06,500",
+        "caption": "Comma before the milliseconds, exactly three digits, spaces around the arrow."
+      },
       "items": [
         {
           "title": "The comma, not the dot",
@@ -86,6 +112,12 @@
       "id": "import-steps",
       "title": "Importing the SRT into editors and platforms, step by step",
       "body": "The file needs no conversion — every destination below reads the .srt you downloaded straight from the tool. Keep the file next to the video it belongs to and name it after that video; a month later, you'll still know which file pairs with which cut.",
+      "aside": {
+        "kind": "code",
+        "label": "Keep the pair together",
+        "code": "sunset-lake-4k.mp4\nsunset-lake-4k.srt",
+        "caption": "Name the .srt after the video it belongs to."
+      },
       "items": [
         {
           "title": "Premiere Pro",
@@ -109,7 +141,7 @@
         },
         {
           "title": "HTML5 web players",
-          "body": "Pair the sibling .vtt export with a track element — same cues, same timing, the format browsers speak natively."
+          "body": "Pair the sibling .vtt export with a track element — same cues, same timing, the format browsers speak natively; [MDN's WebVTT reference](https://developer.mozilla.org/en-US/docs/Web/API/WebVTT_API) documents the track syntax."
         }
       ]
     },
@@ -117,6 +149,14 @@
       "id": "offset-calibration",
       "title": "Calibrating the timeline when captions are offset",
       "body": "Two failure shapes, two different fixes:\n\n- A constant offset — every cue early or late by the same amount, usually because the video was trimmed or re-encoded with a different start point — moves all timecodes by one value.\n- Drift — cue 1 lands on time and the file slides later as it plays — means the player's timing assumption doesn't match your file, and it needs a re-run on the exact file you'll publish, not a shift.\n\nIn this tool's editor, click into a cue's timecode and retype its start or end to nudge it; editing a timecode never re-transcribes the audio, and the cue text stays exactly as you wrote it. Work from the first visibly wrong cue: set its start to the first word you hear, then check the next cue — if it lines up too, the offset was local; if every following cue is out by the same amount, apply the same shift down the file.",
+      "aside": {
+        "kind": "chips",
+        "chips": [
+          "Constant offset → shift every timecode by one value",
+          "Drift → re-run on the exact file you'll publish"
+        ],
+        "caption": "Two failure shapes, two different fixes."
+      },
       "items": [
         {
           "title": "Spot a constant offset",
@@ -140,6 +180,12 @@
       "id": "line-length",
       "title": "Line length and line breaks: the conventions worth keeping",
       "body": "Subtitles are read at a glance, so the conventions that survive across broadcasters and streaming platforms all aim at the same thing: a line a viewer can finish before it disappears.\n\n- Keep each cue to at most two lines, however long the sentence.\n- Break lines at the phrase boundary, not mid-clause — \"so the first thing you wanna do\" is one breath, and one line.\n- When a cue does need two lines, keep the top line the shorter one; the eye reads downward, so the shape should narrow toward the top.\n- Let the cue's duration carry its length: about 15–20 characters per second is the pace most guides converge on.\n\nThe tool times cues from the audio, so a line that feels rushed is a cue that's too long, not a timing that's wrong.",
+      "aside": {
+        "kind": "code",
+        "label": "Two lines, broken at the phrase",
+        "code": "so the first thing you wanna do\nis pick the right export format",
+        "caption": "Two lines at most — a line the viewer finishes before it disappears."
+      },
       "items": [
         {
           "title": "Two lines, ~40 characters",
@@ -162,12 +208,27 @@
     {
       "id": "local-transcribe",
       "title": "Upload and transcribe: subtitles generated locally",
-      "body": "On this page, adding your file is the whole pipeline: the moment it lands in the tool above, the speech recognition model starts running in your browser — on your machine's hardware, not on a server. Nothing is uploaded anywhere, which is why this SRT file generator works with no account and no queue. The first run fetches the model once; after that, each transcription is a purely local job. Your audio never crosses the network, the finished SRT is built in the same tab you're reading, and when you close the tab the work stays on your machine — nothing stored to delete, nothing leaked."
+      "body": "On this page, adding your file is the whole pipeline: the moment it lands in the tool above, the speech recognition model starts running in your browser — on your machine's hardware, not on a server. Nothing is uploaded anywhere, which is why this SRT file generator works with no account and no queue. The first run fetches the model once; after that, each transcription is a purely local job. Your audio never crosses the network, the finished SRT is built in the same tab you're reading, and when you close the tab the work stays on your machine — nothing stored to delete, nothing leaked.",
+      "aside": {
+        "kind": "chips",
+        "chips": ["Runs in your browser", "Nothing uploaded", "No account", "No queue"],
+        "caption": "Your audio never crosses the network."
+      }
     },
     {
       "id": "file-structure",
       "title": "The three lines of every cue: number, timecode, text",
-      "body": "Open the exported .srt in any text editor and the same skeleton repeats: a sequential number, a timecode line, one or two lines of text, then a blank line before the next number. Each of the three has a role the player relies on. The number is the cue's index — a duplicated or skipped number is the first thing to check when a player shows cues out of order. The timecode line is the only syntax line: one wrong character there and the cue is skipped entirely. The text lines are the only free-form part — anything you type there appears on screen, which is why the tool's editor keeps your corrections to this part and leaves the other two alone. And the blank line between cues is the delimiter itself: delete it and two cues weld into one malformed block."
+      "body": "Open the exported .srt in any text editor and the same skeleton repeats: a sequential number, a timecode line, one or two lines of text, then a blank line before the next number. Each of the three has a role the player relies on. The number is the cue's index — a duplicated or skipped number is the first thing to check when a player shows cues out of order. The timecode line is the only syntax line: one wrong character there and the cue is skipped entirely. The text lines are the only free-form part — anything you type there appears on screen, which is why the tool's editor keeps your corrections to this part and leaves the other two alone. And the blank line between cues is the delimiter itself: delete it and two cues weld into one malformed block.",
+      "aside": {
+        "kind": "chips",
+        "chips": [
+          "number = the cue's order",
+          "timecode = the only syntax line",
+          "text = the free-form part",
+          "blank line = the delimiter"
+        ],
+        "caption": "Each of the three lines has a role the player relies on."
+      }
     }
   ],
   "faqTitle": "Questions about the SRT generator on this page",
