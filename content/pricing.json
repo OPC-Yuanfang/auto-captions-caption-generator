@@ -45,7 +45,7 @@
       "items": [
         {
           "title": "The free tier fits you if…",
-          "body": "You caption now and then, or you're trying captions for the first time. Everything runs in your own browser: videos up to 20 minutes (500 MB), SRT/VTT/TXT download with no watermark, no account and no card."
+          "body": "You caption now and then, or you're trying captions for the first time. Everything runs in your own browser, within the free tier's file limit, and your captions download as SRT, VTT or TXT with no watermark — no account and no card."
         },
         {
           "title": "The paid cloud pass fits you if…",
@@ -133,7 +133,7 @@
     },
     {
       "question": "How much does an auto caption generator cost?",
-      "answer": "The browser tool on this site costs nothing: $0, no account, videos up to 20 minutes (500 MB). The paid plans add a faster, more accurate cloud transcription pass — Pro is $1 for your first month, then $7/month or $70 billed yearly, and Max is $15/month or $150 billed yearly."
+      "answer": "The browser tool on this site costs nothing: $0 and no account, with the free tier's file limit. The paid plans add a faster, more accurate cloud transcription pass — Pro is $1 for your first month, then $7/month or $70 billed yearly, and Max is $15/month or $150 billed yearly."
     },
     {
       "question": "Is there a free caption generator with no watermark?",
