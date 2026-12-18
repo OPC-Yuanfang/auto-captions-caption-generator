@@ -80,20 +80,22 @@ export default function HowToAddCaptionsPage({ content, config }: NativeRoutePro
       <SiteHeader config={config} />
       <main id="main">
         <section className="ss-hero" aria-label={c.h1}>
-          <h1>{c.h1}</h1>
-          <p className="ss-hero-lead">{c.heroText}</p>
-          <div className="ss-actions ss-hero-actions">
-            {ctas.map((cta, i) =>
-              cta.primary ? (
-                <a key={i} className="ss-primary ss-primary-link" href={cta.href}>
-                  {cta.label}
-                </a>
-              ) : (
-                <a key={i} className="ss-quiet" href={cta.href}>
-                  {cta.label}
-                </a>
-              ),
-            )}
+          <div className="ss-container">
+            <h1>{c.h1}</h1>
+            <p className="ss-hero-lead">{c.heroText}</p>
+            <div className="ss-actions ss-hero-actions">
+              {ctas.map((cta, i) =>
+                cta.primary ? (
+                  <a key={i} className="ss-primary ss-primary-link" href={cta.href}>
+                    {cta.label}
+                  </a>
+                ) : (
+                  <a key={i} className="ss-quiet" href={cta.href}>
+                    {cta.label}
+                  </a>
+                ),
+              )}
+            </div>
           </div>
         </section>
 

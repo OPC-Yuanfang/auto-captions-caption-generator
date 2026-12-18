@@ -66,7 +66,7 @@
       "items": [
         {
           "title": "The comma, not the dot",
-          "body": "`00:00:04,000` is valid SRT. `00:00:04.000` is the WebVTT shape — fine for a .vtt export, rejected by strict SRT readers."
+          "body": "`00:00:04,000` is valid SRT. `00:00:04.000` is the [WebVTT shape](https://www.w3.org/TR/webvtt1/), the dot syntax the W3C's WebVTT specification defines — fine for a .vtt export, rejected by strict SRT readers."
         },
         {
           "title": "Exactly three digits after the comma",
