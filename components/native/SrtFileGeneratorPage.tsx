@@ -65,7 +65,7 @@ function annotatedInline(text: string, keyPrefix: string): ReactNode[] {
     seg.length > 1 && seg.startsWith("`") && seg.endsWith("`") ? (
       <code key={`${keyPrefix}-${i}`}>{seg.slice(1, -1)}</code>
     ) : (
-      <span key={`${keyPrefix}-${i}`}>{seg}</span>
+      <span key={`${keyPrefix}-${i}`}>{renderInline(seg, `${keyPrefix}-l${i}`)}</span>
     ),
   );
 }
