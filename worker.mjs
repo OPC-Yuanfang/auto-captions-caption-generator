@@ -21,6 +21,7 @@
 // observable.
 import { handleContact } from "./backend/contact.mjs";
 import { handleEvents, handleStats } from "./backend/events.mjs";
+import { handlePay } from "./backend/payments.mjs";
 
 const cspManifestCache = new WeakMap();
 
@@ -151,6 +152,11 @@ export default {
     const secureUrl = httpsRedirectFor(request.url);
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
     const { pathname } = new URL(request.url);
+    if (pathname.startsWith("/api/pay/") || pathname === "/api/pay") {
+      const payResponse = await handlePay(request, env);
+      payResponse.headers.set("X-Content-Type-Options", "nosniff");
+      return payResponse;
+    }
     if (pathname === "/api/_site/contact") {
       const contactResponse = await handleContact(request, env);
       contactResponse.headers.set("X-Content-Type-Options", "nosniff");
