@@ -165,7 +165,12 @@ export default function SrtFileGeneratorPage({ content, config }: NativeRoutePro
           // full-width card row below, a single annotated item as the figure.
           const asideFigure = s.aside ? (
             <AsideFigure aside={s.aside} keyPrefix={`aside-${s.id ?? "sec"}`} />
-          ) : items.length === 1 ? (
+          ) : null;
+          // A section's single annotated item is its worked example: it reads
+          // below the prose at the full measure instead of squeezing into the
+          // 20rem aside column, where a tall figure beside short prose leaves
+          // the column empty.
+          const workedExample = !s.aside && items.length === 1 ? (
             <figure className="ss-vis">
               {itemBody(items[0].body, `item-${items[0].title.slice(0, 16)}`)}
               <figcaption>{items[0].title}</figcaption>
@@ -174,7 +179,7 @@ export default function SrtFileGeneratorPage({ content, config }: NativeRoutePro
           return (
             <section
               key={s.id ?? s.title}
-              className={`ss-section${band ? " ss-band" : ""}`}
+              className={`ss-section ss-lines${band ? " ss-band" : ""}`}
               id={s.id ?? undefined}
               aria-labelledby={s.id ? `${s.id}-title` : undefined}
             >
@@ -190,6 +195,7 @@ export default function SrtFileGeneratorPage({ content, config }: NativeRoutePro
                     {asideFigure ? <aside className="ss-flow">{asideFigure}</aside> : null}
                   </div>
                 ) : null}
+                {workedExample}
                 {items.length > 1 ? (
                   <div className="ss-cards" data-columns="2">
                     {items.map((item) => (
@@ -206,7 +212,7 @@ export default function SrtFileGeneratorPage({ content, config }: NativeRoutePro
         })}
 
         {faq.length ? (
-          <section className="ss-section" id="faq">
+          <section className="ss-section ss-lines" id="faq">
             <div className="ss-container">
               <h2>{c.faqTitle ?? ui.faqTitle}</h2>
               <div className="ss-faq">
@@ -222,7 +228,7 @@ export default function SrtFileGeneratorPage({ content, config }: NativeRoutePro
         ) : null}
 
         {c.closing?.title ? (
-          <section className="ss-section" id="back-to-tool" aria-labelledby="back-to-tool-title">
+          <section className="ss-section ss-lines" id="back-to-tool" aria-labelledby="back-to-tool-title">
             <div className="ss-container">
               <div className="ss-head">
                 <h2 id="back-to-tool-title">{c.closing.title}</h2>

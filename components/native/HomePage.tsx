@@ -192,27 +192,46 @@ export default function HomePage({ content, config }: NativeRouteProps) {
                 ) : (
                   <>
                     <h2 className="ss-head">{s.title}</h2>
-                    <div className="ss-flow">
-                      {s.body ? <p className="ss-body">{renderInline(s.body, `${s.id ?? "sec"}-body`)}</p> : null}
-                      {visualFigure(s.visual, `${s.id ?? "sec"}-vis`)}
-                      {s.points?.length ? (
-                        <ol className="ss-points">
-                          {s.points.map((p, i) => (
-                            <li key={i}>{renderInline(p, `${s.id ?? "sec"}-pt-${i}`)}</li>
-                          ))}
-                        </ol>
-                      ) : null}
-                      {items.length ? (
-                        <div className="ss-cards" data-columns="2">
-                          {items.map((item) => (
-                            <div className="ss-card" key={item.title}>
-                              <strong>{item.title}</strong>
-                              <span>{renderInline(item.body, `item-${item.title.slice(0, 16)}`)}</span>
-                            </div>
-                          ))}
+                    {s.visual && !items.length ? (
+                      /* Layout's Section shape: the figure shares the row with
+                         the prose, so a prose section never leaves an empty
+                         half beside it. */
+                      <div className="ss-body" data-aside="">
+                        <div className="ss-flow">
+                          {s.body ? <p className="ss-body">{renderInline(s.body, `${s.id ?? "sec"}-body`)}</p> : null}
+                          {s.points?.length ? (
+                            <ol className="ss-points">
+                              {s.points.map((p, i) => (
+                                <li key={i}>{renderInline(p, `${s.id ?? "sec"}-pt-${i}`)}</li>
+                              ))}
+                            </ol>
+                          ) : null}
                         </div>
-                      ) : null}
-                    </div>
+                        <aside className="ss-flow">{visualFigure(s.visual, `${s.id ?? "sec"}-vis`)}</aside>
+                      </div>
+                    ) : (
+                      <div className="ss-flow">
+                        {s.body ? <p className="ss-body">{renderInline(s.body, `${s.id ?? "sec"}-body`)}</p> : null}
+                        {visualFigure(s.visual, `${s.id ?? "sec"}-vis`)}
+                        {s.points?.length ? (
+                          <ol className="ss-points">
+                            {s.points.map((p, i) => (
+                              <li key={i}>{renderInline(p, `${s.id ?? "sec"}-pt-${i}`)}</li>
+                            ))}
+                          </ol>
+                        ) : null}
+                        {items.length ? (
+                          <div className="ss-cards" data-columns="2">
+                            {items.map((item) => (
+                              <div className="ss-card" key={item.title}>
+                                <strong>{item.title}</strong>
+                                <span>{renderInline(item.body, `item-${item.title.slice(0, 16)}`)}</span>
+                              </div>
+                            ))}
+                          </div>
+                        ) : null}
+                      </div>
+                    )}
                   </>
                 )}
               </div>

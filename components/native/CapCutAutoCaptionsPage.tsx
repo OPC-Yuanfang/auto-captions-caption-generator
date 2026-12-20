@@ -77,7 +77,7 @@ export default function CapCutAutoCaptionsPage({ content, config }: NativeRouteP
     <>
       <SiteHeader config={config} />
       <main id="main">
-        <section className="ss-hero" aria-label={c.h1}>
+        <section className="ss-hero ss-lines" aria-label={c.h1}>
           <div className="ss-container">
             <h1>{c.h1}</h1>
             <p className="ss-hero-lead">{c.heroText}</p>
@@ -99,7 +99,7 @@ export default function CapCutAutoCaptionsPage({ content, config }: NativeRouteP
 
         {sections.map((s) =>
           s.id === "capcut-strengths" ? (
-          <section className="ss-section" id={s.id} aria-labelledby="capcut-strengths-title" key={s.id}>
+          <section className="ss-section ss-lines" id={s.id} aria-labelledby="capcut-strengths-title" key={s.id}>
             <div className="ss-container">
               <div className="ss-head">
                 <h2 id="capcut-strengths-title">{s.title}</h2>
@@ -133,7 +133,7 @@ export default function CapCutAutoCaptionsPage({ content, config }: NativeRouteP
             </div>
           </section>
           ) : (
-          <section className="ss-section" id={s.id} aria-labelledby={`${s.id}-title`} key={s.id}>
+          <section className="ss-section ss-lines" id={s.id} aria-labelledby={`${s.id}-title`} key={s.id}>
             <div className="ss-container">
               <div className="ss-head">
                 <h2 id={`${s.id}-title`}>{s.title}</h2>
@@ -144,7 +144,7 @@ export default function CapCutAutoCaptionsPage({ content, config }: NativeRouteP
         ))}
 
         {faq.length ? (
-          <section className="ss-section" id="faq" aria-labelledby="faq-title">
+          <section className="ss-section ss-lines" id="faq" aria-labelledby="faq-title">
             <div className="ss-container">
               <div className="ss-head">
                 <h2 id="faq-title">Frequently asked questions</h2>

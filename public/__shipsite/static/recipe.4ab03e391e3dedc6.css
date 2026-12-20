@@ -23,6 +23,9 @@ main{--ss-measure:52ch;}
 @media (max-width:900px){.ss-header-links{display:none;}.ss-menu{display:inline-flex;align-items:center;justify-content:center;}}
  
 .ss-hero{box-sizing:border-box;inline-size:min(var(--ss-feature),100%);margin-inline:auto;padding:36px 0 56px;}
+/* A hero that asks for the lines grid takes the full track, so its container sits on the feature line (x=120 @1440)
+   like the page's other blocks; without this the cap above re-centres it at x=156 off every section on the page. */
+.ss-hero.ss-lines{inline-size:auto;margin-inline:0;}
 @media (max-width:900px){.ss-hero:not(:has(> .ss-container)){padding-inline:var(--ss-gutter);}}
 .ss-hero:has(+ .ss-tool){padding-bottom:28px;}
 .ss-hero-actions{padding:0;}
@@ -122,6 +125,10 @@ html[data-state="working"] .ss-primary{cursor:progress;filter:none;}
  
 .ss-section h2{font-size:var(--text-title, 1.75rem);font-weight:600;margin:0 0 18px;max-inline-size:var(--ss-lead);}
 p.ss-body{display:block;max-inline-size:var(--ss-measure);line-height:1.7;}
+/* A prose section with no figure beside it centres its measure in the
+   container (a lone left-hand column reads as an accident of the grid, not a
+   composition). */
+.ss-body:not([data-aside]) > .ss-flow > p{margin-inline:auto;}
 .ss-steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:18px;list-style:none;margin:0;padding:0;counter-reset:ss-step;}
 .ss-steps li{background:var(--surface);border-radius:var(--radius);padding:18px;font-size:15px;line-height:1.55;color:var(--text-dim);counter-increment:ss-step;}
 .ss-steps li strong{color:var(--text);font-size:15.5px;margin-right:.4em;}
