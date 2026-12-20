@@ -148,7 +148,8 @@
     {
       "id": "offset-calibration",
       "title": "Calibrating the timeline when captions are offset",
-      "body": "Two failure shapes, two different fixes:\n\n- A constant offset — every cue early or late by the same amount, usually because the video was trimmed or re-encoded with a different start point — moves all timecodes by one value.\n- Drift — cue 1 lands on time and the file slides later as it plays — means the player's timing assumption doesn't match your file, and it needs a re-run on the exact file you'll publish, not a shift.\n\nIn this tool's editor, click into a cue's timecode and retype its start or end to nudge it; editing a timecode never re-transcribes the audio, and the cue text stays exactly as you wrote it. Work from the first visibly wrong cue: set its start to the first word you hear, then check the next cue — if it lines up too, the offset was local; if every following cue is out by the same amount, apply the same shift down the file.",
+      "body": "Two failure shapes, two different fixes:\n\n- A constant offset — every cue early or late by the same amount, usually because the video was trimmed or re-encoded with a different start point — moves all timecodes by one value.\n- Drift — cue 1 lands on time and the file slides later as it plays — means the player's timing assumption doesn't match your file, and it needs a re-run on the exact file you'll publish, not a shift.",
+      "asideText": "In this tool's editor, click into a cue's timecode and retype its start or end to nudge it; editing a timecode never re-transcribes the audio, and the cue text stays exactly as you wrote it. Work from the first visibly wrong cue: set its start to the first word you hear, then check the next cue — if it lines up too, the offset was local; if every following cue is out by the same amount, apply the same shift down the file.",
       "items": [
         {
           "title": "Spot a constant offset",

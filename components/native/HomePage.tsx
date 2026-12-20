@@ -207,7 +207,7 @@ export default function HomePage({ content, config }: NativeRouteProps) {
                             </ol>
                           ) : null}
                         </div>
-                        <aside className="ss-flow">{visualFigure(s.visual, `${s.id ?? "sec"}-vis`)}</aside>
+                        <div className="ss-flow">{visualFigure(s.visual, `${s.id ?? "sec"}-vis`)}</div>
                       </div>
                     ) : (
                       <div className="ss-flow">
