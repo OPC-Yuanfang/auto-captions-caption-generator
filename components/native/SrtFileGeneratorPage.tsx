@@ -14,6 +14,8 @@ type Sec = {
   body?: string;
   items?: { title: string; body: string }[];
   aside?: AsideSpec;
+  /** A section note that reads in the beside column when the body is a short lead. */
+  asideText?: string;
 };
 
 /** The figure beside a section's prose: a mini flow, destination chips, a code panel or cue rows. */
@@ -166,15 +168,26 @@ export default function SrtFileGeneratorPage({ content, config }: NativeRoutePro
           const asideFigure = s.aside ? (
             <AsideFigure aside={s.aside} keyPrefix={`aside-${s.id ?? "sec"}`} />
           ) : null;
-          // A section's single annotated item is its worked example: it reads
-          // below the prose at the full measure instead of squeezing into the
-          // 20rem aside column, where a tall figure beside short prose leaves
-          // the column empty.
+          // A section's single annotated item is its worked example: the short
+          // prose leads above it and it spans the full measure — the 20rem
+          // aside column would wrap the wide cue timecodes into cramped rows.
           const workedExample = !s.aside && items.length === 1 ? (
             <figure className="ss-vis">
               {itemBody(items[0].body, `item-${items[0].title.slice(0, 16)}`)}
               <figcaption>{items[0].title}</figcaption>
             </figure>
+          ) : null;
+          // A section's own note reads in the beside column when its body is a
+          // short lead plus a list: prose and note share the row, so the row
+          // never leaves an empty half-width column.
+          const asideText = s.asideText ? (
+            <div className="ss-flow">
+              {s.asideText.split("\n\n").map((block, i) => (
+                <p className="ss-body" key={`${s.id ?? "sec"}-aside-${i}`}>
+                  {renderInline(block, `${s.id ?? "sec"}-aside-${i}`)}
+                </p>
+              ))}
+            </div>
           ) : null;
           return (
             <section
@@ -187,15 +200,16 @@ export default function SrtFileGeneratorPage({ content, config }: NativeRoutePro
                 <div className="ss-head">
                   <h2 id={s.id ? `${s.id}-title` : undefined}>{s.title}</h2>
                 </div>
-                {s.body || asideFigure ? (
-                  <div className="ss-body" data-aside={asideFigure ? "" : undefined}>
+                {s.body || asideFigure || workedExample ? (
+                  <div className="ss-body" data-aside={asideFigure || asideText ? "" : undefined}>
                     <div className="ss-flow">
                       {s.body ? paragraphs(s.body, `${s.id ?? "sec"}-body`) : null}
+                      {workedExample}
                     </div>
-                    {asideFigure ? <aside className="ss-flow">{asideFigure}</aside> : null}
+                    {asideFigure ? <div className="ss-flow">{asideFigure}</div> : null}
+                    {asideText}
                   </div>
                 ) : null}
-                {workedExample}
                 {items.length > 1 ? (
                   <div className="ss-cards" data-columns="2">
                     {items.map((item) => (
