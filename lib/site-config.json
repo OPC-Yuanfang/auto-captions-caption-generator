@@ -260,6 +260,17 @@
       "navLabel": "SRT file generator",
       "lastModified": "2026-12-13",
       "canonical": "/srt-file-generator/"
+    },
+    {
+      "path": "/capcut-auto-captions/",
+      "contentKey": "capcut-auto-captions",
+      "role": "compare",
+      "title": "CapCut Auto Captions vs a Free Browser Caption Generator",
+      "description": "How CapCut auto captions works, and when a free browser caption generator with no watermark and SRT download fits better. Steps, export differences and FAQ.",
+      "index": true,
+      "navLabel": "CapCut vs browser captions",
+      "lastModified": "2026-12-20",
+      "canonical": "/capcut-auto-captions/"
     }
   ],
   "nav": [
@@ -278,6 +289,10 @@
     {
       "label": "SRT file generator",
       "href": "/srt-file-generator/"
+    },
+    {
+      "label": "CapCut vs browser captions",
+      "href": "/capcut-auto-captions/"
     }
   ],
   "navGroups": [],
@@ -1007,6 +1022,10 @@
         {
           "label": "How to add captions",
           "href": "/how-to-add-captions-to-a-video/"
+        },
+        {
+          "label": "CapCut vs browser captions",
+          "href": "/capcut-auto-captions/"
         },
         {
           "label": "Pricing",

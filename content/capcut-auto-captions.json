@@ -1,0 +1,87 @@
+{
+  "title": "CapCut Auto Captions vs a Free Browser Caption Generator",
+  "description": "How CapCut auto captions works, and when a free browser caption generator with no watermark and SRT download fits better. Steps, export differences and FAQ.",
+  "h1": "CapCut Auto Captions vs a Free Browser Caption Generator",
+  "heroText": "CapCut generates captions inside its editor, which is the natural choice if you're already cutting the video there. If you only need the captions — a clean file to upload anywhere, or a burn-in without opening an editing app — a browser generator does the whole job in your tab instead. Both routes are laid out below, step by step, so you can pick in a minute.",
+  "ctas": [
+    {
+      "label": "Try the free browser caption generator",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "See the paid fast lane",
+      "href": "/pricing/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "verdict",
+      "title": "The short answer",
+      "body": "Both tools turn speech into timed captions; they differ in where the work happens and what you walk away with. CapCut's auto captions are born inside a CapCut editing project, so they suit you when the video is being cut in CapCut anyway — styling and export all happen where the edit happens. The browser generator on the [home page](/) runs the entire job on the page itself: pick a file, get timed captions in the editor, and take the finished captions away as complete files — no install, no project setup, and the video never leaves your device. If the captioning process itself is new to you, [how to add captions to a video](/how-to-add-captions-to-a-video/) covers the general flow first; everything below assumes you know the goal and are choosing between two tools."
+    },
+    {
+      "id": "how-capcut-works",
+      "title": "How CapCut auto captions works",
+      "body": "CapCut's auto-captions feature lives inside the CapCut app, which ships as a mobile app and a desktop client. Inside a project you add your video, open the Text/Captions menu, and choose Auto Captions: the app transcribes the spoken audio and lays caption clips onto the timeline, where you edit the wording and apply caption styles. From there the captions usually leave the app the way everything else in CapCut does — rendered into the exported video — though you can also pull caption text out of the project. Exact menu names, free-tier limits and language coverage differ between the mobile and desktop versions and change with updates, so check CapCut's own documentation for the version you run before committing a deadline to it."
+    },
+    {
+      "id": "capcut-strengths",
+      "title": "Where CapCut is genuinely strong",
+      "body": "Stated fairly: if you already edit in CapCut, generating captions there is the sensible move, and pretending otherwise would waste your time. These are the cases where the app wins outright.",
+      "items": [
+        {
+          "title": "One app, one project",
+          "body": "The captions are generated in the same editor where you cut, so they sit on the timeline next to your clips, stay in sync with your edits, and the export carries them without a second tool ever touching the file."
+        },
+        {
+          "title": "Caption styling built for feeds",
+          "body": "CapCut's caption styles and templates are designed around short-form video, so if your look depends on animated, word-by-word captions that match your edit, doing it inside the app keeps style and footage in one place."
+        },
+        {
+          "title": "You were going to open it anyway",
+          "body": "When the video needs real editing — cuts, music, transitions — the caption step adds almost no overhead to a session you were already running."
+        }
+      ]
+    },
+    {
+      "id": "side-by-side",
+      "title": "Side by side: the two routes, step by step",
+      "body": "Here are both routes end to end, so the real cost of each is visible rather than implied. The difference to notice is what each route leaves you holding. CapCut's route ends with a finished video whose captions are baked in — change a word later and you reopen the project and re-render. The browser route ends with both the captions file and the video from a single pass, and the wording stays editable in a plain text editor forever after.",
+      "items": [
+        {
+          "title": "Route 1 — CapCut auto captions",
+          "body": "1. Install and open the CapCut app (mobile or desktop).\n2. Start a new project and import your video.\n3. Open the Text/Captions menu, choose Auto Captions, and let the app transcribe.\n4. Fix the wording and apply a caption style on the timeline.\n5. Export the video — the captions render into the file as part of the export.\n\nThe captioning itself is one tap, but the overhead around it is real: an app install, a project setup, and a full video render at the end even when you changed nothing but the captions."
+        },
+        {
+          "title": "Route 2 — this browser generator",
+          "body": "1. Open the tool page in your browser — nothing to install, nothing to set up.\n2. Pick your video or audio file; it stays on your device while the speech-to-text model runs in the tab.\n3. Read the generated cues in the editor and fix any word the model misheard — the timestamps come from the audio and are already right, so you only touch words.\n4. Style the captions in the live preview if you're burning them in, or skip styling entirely if you only want the file.\n5. Download the captions as files, or export the burned-in video — the result is complete and yours, from one pass.\n\nNo project to maintain, no render you didn't ask for, and the transcript stays a plain editable file afterwards."
+        }
+      ]
+    },
+    {
+      "id": "browser-fits-better",
+      "title": "When a browser generator is the better fit",
+      "body": "Plenty of uploads don't need an editor at all. Maybe the video is already cut and you're only doing the caption pass before posting. Maybe you just need the caption file to upload alongside the video. Or maybe you want a clean burned-in export without opening a full editing app for one job. That is the whole case for the browser tool: no app install, no sign-up, and no watermark on what you download free. Transcription runs in your tab while the video stays on your device, and the finished result — file or video — is complete and yours to take. That last part is the point worth weighing against CapCut's free tier: what you get at the end is not a preview or a crippled export, it is the finished captions."
+    },
+    {
+      "id": "srt-export",
+      "title": "SRT export and editing differences",
+      "body": "The export difference is the clearest one. CapCut's captions are part of the editing project: the normal path renders them into the exported video, so the words live inside the MP4, and editing them later means reopening the project. This tool hands you the sidecar file — SRT with timestamps for YouTube uploads, VTT for web players, plain TXT for anything else — which you can open in a text editor, reuse across platforms, or import into Premiere or DaVinci Resolve and style there with full control. One transcript, many destinations. If the sidecar file is all you ever need, the [SRT file generator](/srt-file-generator/) is the same transcription pointed straight at the download, nothing else in the way."
+    }
+  ],
+  "faq": [
+    {
+      "question": "How accurate are the auto captions in each?",
+      "answer": "Treat both as drafts to proofread, not finished transcripts. The browser model's accuracy depends on the audio: clear, close-mic speech transcribes tightly, while background music and noise are where words slip — names, homophones and numbers are the usual suspects in any auto transcript. CapCut's captions have the same character: strong on clean voiceover, weaker under noise. On either route, budget one read-through in the editor before you publish."
+    },
+    {
+      "question": "What languages do they support?",
+      "answer": "CapCut publishes its own language list per app version, and it differs between the mobile and desktop builds, so check its documentation for the current set. This tool is built for English short-form speech and detects the spoken language automatically — an English voiceover just works without you selecting anything."
+    },
+    {
+      "question": "Is there a video length limit?",
+      "answer": "The free browser tier is sized for the short-form videos the tool targets, and it completes them fully — the whole result is downloadable, nothing held back. Longer recordings are what the paid lane covers: server-side transcription that runs faster and more accurately, along with HD burn-in export. See [pricing](/pricing/) for what each plan includes."
+    }
+  ]
+}
