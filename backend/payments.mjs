@@ -57,6 +57,14 @@ function clientFor(env, mode) {
   return client;
 }
 
+// Waffo stores some metadata fields as JSON strings (SubscriptionProduct.metadata
+// and SubscriptionOrder.metadata are GraphQL String). Normalize both shapes.
+function parseMeta(value) {
+  if (!value) return {};
+  if (typeof value === "object") return value;
+  try { return JSON.parse(value) ?? {}; } catch { return {}; }
+}
+
 // Store products tagged for this project, looked up by metadata. Cached for
 // the isolate's life; a fresh deploy or a store change picks them up on the
 // next cold start.
@@ -66,23 +74,36 @@ async function productsByTier(env, mode) {
   if (productCache.byTier && now - productCache.at < 5 * 60_000) return productCache.byTier;
   const client = clientFor(env, mode);
   if (!client) return null;
-  const data = await client.graphql({
+  // client.graphql.query resolves to the full GraphQL envelope: { data: {...} }.
+  const raw = await client.graphql.query({
     query: `query($store: String!) { subscriptionProducts(storeId: $store, limit: 100) {
-      id status name billingPeriod metadata prices
+      id status name billingPeriod metadata prices { currency priceInfo { amount trialAmount } }
     } }`,
     variables: { store: env.WAFFO_STORE_ID },
   });
-  const list = data?.subscriptionProducts ?? [];
+  const list = raw?.data?.subscriptionProducts ?? raw?.subscriptionProducts ?? [];
   const project = env.SHIPSITE_PROJECT_ID;
   const byTier = {};
   for (const p of list) {
-    const tierId = p?.metadata?.shipsite_tier_id;
-    if (!tierId || TIERS[tierId]?.period !== p?.billingPeriod) continue;
-    if (p?.metadata?.shipsite_project_id !== project) continue;
-    const status = typeof p.status === "string" ? p.status.toLowerCase() : "";
-    if (status && status !== "active" && status !== "published") continue;
-    // First active match wins; keep the cheapest duplicate out deterministically.
-    if (!(tierId in byTier) || String(p.id) < String(byTier[tierId].id)) byTier[tierId] = p;
+    const meta = parseMeta(p?.metadata);
+    if (!meta.shipsite_tier_id || meta.shipsite_project_id !== project) continue;
+    const status = typeof p?.status === "string" ? p.status.toLowerCase() : "";
+    if (status && !["active", "published"].includes(status)) continue;
+    const period = typeof p?.billingPeriod === "string" ? p.billingPeriod.toLowerCase() : "";
+    if (period && (period.includes("month") === false && !/year|annual/.test(period))) continue;
+    const usd = (p?.prices ?? []).find((x) => String(x?.currency).toUpperCase() === "USD");
+    const amount = Number(usd?.priceInfo?.amount ?? NaN);
+    if (!Number.isFinite(amount)) continue;
+    // Plans key by tier + period: "pro-annual" is tier "pro", period "yearly",
+    // so match every TIERS entry against the product's own tag, not the meta
+    // tier alone (that would only ever resolve the monthly products).
+    for (const [planId, def] of Object.entries(TIERS)) {
+      if (def.tier !== meta.shipsite_tier_id) continue;
+      if (def.period === "monthly" ? !/month/.test(period) : !/year|annual/.test(period)) continue;
+      if (amount !== Number(def.amount)) continue;
+      byTier[planId] = { id: p.id, amount, trialAmount: Number(usd?.priceInfo?.trialAmount ?? 0) || null };
+      break;
+    }
   }
   productCache = { at: now, byTier };
   return byTier;
@@ -110,8 +131,9 @@ function buyerCookieHeader(value) {
 
 // Orders: one row per Waffo order id, persisted before the checkout redirect.
 async function ensureOrderTables(db) {
-  await db.exec(`
-    CREATE TABLE IF NOT EXISTS pay_orders (
+  // D1's exec cannot parse multi-statement literals reliably; batch instead.
+  await db.batch([
+    db.prepare(`CREATE TABLE IF NOT EXISTS pay_orders (
       order_id TEXT PRIMARY KEY,
       store_id TEXT NOT NULL,
       mode TEXT NOT NULL,
@@ -123,22 +145,22 @@ async function ensureOrderTables(db) {
       buyer TEXT NOT NULL,
       session_id TEXT,
       status TEXT NOT NULL DEFAULT 'pending'
-    );
-    CREATE TABLE IF NOT EXISTS pay_grants (
+    )`),
+    db.prepare(`CREATE TABLE IF NOT EXISTS pay_grants (
       grant_key TEXT PRIMARY KEY,
       order_id TEXT NOT NULL,
       buyer TEXT NOT NULL,
       tier TEXT NOT NULL,
       amount_usd TEXT,
       granted_at TEXT NOT NULL
-    );
-    CREATE TABLE IF NOT EXISTS pay_entitlements (
+    )`),
+    db.prepare(`CREATE TABLE IF NOT EXISTS pay_entitlements (
       buyer TEXT PRIMARY KEY,
       tier TEXT NOT NULL,
       order_id TEXT NOT NULL,
       updated_at TEXT NOT NULL
-    );
-  `);
+    )`),
+  ]);
 }
 
 async function recordOrder(db, row) {
@@ -176,34 +198,51 @@ async function revokeOrder(db, { orderId, storeId, mode }) {
 // Verify a settled order server-side before granting: the exact original order,
 // this store and project, the expected tier, the expected amount, USD.
 function verifyOrderForTier(order, tierDef, env) {
+  // SubscriptionOrderStatus: Active is the settled, first-payment-succeeded state.
   const status = typeof order?.status === "string" ? order.status.toLowerCase() : "";
-  if (!["completed", "active", "paid"].includes(status)) return `unverified_status:${status || "none"}`;
-  if (order?.metadata?.shipsite_project_id && order.metadata.shipsite_project_id !== env.SHIPSITE_PROJECT_ID) return "project_mismatch";
-  if (order?.metadata?.shipsite_tier_id && order.metadata.shipsite_tier_id !== tierDef.tier) return "tier_mismatch";
+  if (status !== "active") return `unverified_status:${status || "none"}`;
+  const meta = parseMeta(order?.metadata);
+  const productMeta = parseMeta(order?.subscriptionProduct?.metadata);
+  if (meta.shipsite_project_id && meta.shipsite_project_id !== env.SHIPSITE_PROJECT_ID) return "project_mismatch";
+  if (meta.shipsite_tier_id && meta.shipsite_tier_id !== tierDef.tier) return "tier_mismatch";
+  if (productMeta.shipsite_project_id && productMeta.shipsite_project_id !== env.SHIPSITE_PROJECT_ID) return "project_mismatch";
+  if (productMeta.shipsite_tier_id && productMeta.shipsite_tier_id !== tierDef.tier) return "tier_mismatch";
   if (String(order?.currency ?? "").toUpperCase() !== "USD") return "currency_mismatch";
-  const total = Number(order?.total ?? order?.amount ?? NaN);
+  const period = String(order?.billingPeriod ?? "").toLowerCase();
+  if (period && (tierDef.period === "monthly" ? !/month/.test(period) : !/year|annual/.test(period))) return "period_mismatch";
   const allowed = new Set([Number(tierDef.amount)]);
   if (tierDef.trialAmount) allowed.add(Number(tierDef.trialAmount));
-  if (!Number.isFinite(total) || !allowed.has(total)) return `amount_mismatch:${order?.total}`;
-  if (order?.productMetadata?.shipsite_project_id && order.productMetadata.shipsite_project_id !== env.SHIPSITE_PROJECT_ID) return "project_mismatch";
+  const charges = [
+    Number(order?.priceSnapshot?.regularPhase?.amount ?? NaN),
+    Number(order?.priceSnapshot?.firstPeriod?.amount ?? NaN),
+  ].filter((x) => Number.isFinite(x));
+  if (!charges.length || !charges.every((a) => allowed.has(a))) {
+    return `amount_mismatch:${order?.priceSnapshot?.regularPhase?.amount ?? "?"}/${order?.priceSnapshot?.firstPeriod?.amount ?? "?"}`;
+  }
   return null;
 }
 
 async function retrieveOrder(client, orderId) {
-  const data = await client.graphql({
-    query: `query($id: String!) { order(id: $id) {
-      id status currency total metadata productMetadata
+  const data = await client.graphql.query({
+    query: `query($id: String!) { subscriptionOrder(id: $id) {
+      id status currency billingPeriod testMode
+      metadata
+      subscriptionProduct { id metadata }
+      priceSnapshot { currency regularPhase { amount days } firstPeriod { amount days } }
     } }`,
     variables: { id: orderId },
   });
-  return data?.order ?? null;
+  return data?.data?.subscriptionOrder ?? data?.subscriptionOrder ?? null;
 }
 
 // ---------------------------------------------------------------------------
 // GET /api/pay/status — {"keysBound": bool, "mode": "live"|"test", ...}
 export async function handlePayStatus(request, env) {
   const mode = modeFor(env);
-  const byTier = keysBound(env) ? await productsByTier(env, mode).catch(() => null) : null;
+  let lookupError = null;
+  const byTier = keysBound(env)
+    ? await productsByTier(env, mode).catch((e) => { lookupError = String(e?.message ?? e); return null; })
+    : null;
   const products = {};
   for (const id of TIER_IDS) products[id] = byTier?.[id]?.id ?? null;
   return json({
@@ -249,7 +288,7 @@ export async function handlePayCheckout(request, env) {
       productId: product.id,
       currency: "USD",
       successUrl: `${origin}/api/pay/return?order=${orderId}`,
-      cancelUrl: `${origin}/?checkout=cancel&order=${orderId}`,
+      withTrial: Boolean(tierDef.trialAmount),
       metadata: {
         shipsite_project_id: env.SHIPSITE_PROJECT_ID,
         shipsite_tier_id: tierDef.tier,
@@ -314,7 +353,7 @@ export async function handlePayReturn(request, env) {
   const grantBuyer = buyer ?? row.buyer;
   await grantOnce(env.DB, {
     orderId, storeId: env.WAFFO_STORE_ID, mode, buyer: grantBuyer, tier: tierDef.tier,
-    amountUsd: String(order.total ?? tierDef.amount),
+    amountUsd: String(order?.priceSnapshot?.firstPeriod?.amount ?? order?.priceSnapshot?.regularPhase?.amount ?? tierDef.amount),
   });
   await env.DB.prepare(`UPDATE pay_orders SET status = 'completed' WHERE order_id = ?`).bind(orderId).run();
   const headers = grantBuyer !== buyer && grantBuyer ? { "Set-Cookie": buyerCookieHeader(grantBuyer) } : {};
@@ -364,7 +403,20 @@ export async function handlePayWebhook(request, env) {
   if (!buyer) return json({ received: true });
 
   const probe = { ...TIERS[tierId] };
-  const mismatch = verifyOrderForTier({ status: "completed", currency: data?.currency, total: data?.total ?? data?.originalPayment?.total, metadata: data?.metadata, productMetadata: data?.productMetadata }, probe, env);
+  // The event carries the settled order's own fields; present them in the
+  // SubscriptionOrder shape verifyOrderForTier reads (status Active, snapshot).
+  const mismatch = verifyOrderForTier({
+    status: "active",
+    currency: data?.currency,
+    billingPeriod: data?.billingPeriod,
+    metadata: data?.metadata,
+    subscriptionProduct: data?.subscriptionProduct ?? { metadata: data?.productMetadata },
+    priceSnapshot: data?.priceSnapshot ?? {
+      currency: data?.currency,
+      regularPhase: { amount: data?.originalPayment?.total },
+      firstPeriod: { amount: data?.total ?? data?.originalPayment?.total },
+    },
+  }, probe, env);
   if (mismatch) { console.warn(`pay-webhook-mismatch:${orderId}:${mismatch}`); return json({ received: true }); }
 
   await grantOnce(env.DB, {
