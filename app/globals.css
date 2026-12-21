@@ -44,3 +44,13 @@
   --radius-panel: var(--radius);
   --radius-control: var(--radius-control);
 }
+
+/* A not-ready primary control (disabled / aria-disabled) keeps its full-opacity
+   accent ink on a muted accent surface (owner decision, 2026-12-11): dimming the
+   words measured 1.02-1.43:1 against the band behind the button. The surface
+   mutes toward the page background; the ink is never dimmed. */
+.ss-primary:where(:disabled, [aria-disabled="true"]) {
+  opacity: 1;
+  background: color-mix(in srgb, var(--accent, CanvasText) 80%, var(--background, Canvas));
+  cursor: not-allowed;
+}
