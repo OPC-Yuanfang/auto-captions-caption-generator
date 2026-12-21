@@ -170,7 +170,7 @@ p.ss-body{display:block;max-inline-size:var(--ss-measure);line-height:1.7;}
 .ss-footer-link:hover{color:var(--text);}
 .ss-footer-link:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px;}
 .ss-footer-small{color:var(--text-dim);font-size:13px;line-height:1.55;}
-.ss-footer-small p{margin:0 0 6px;}
+.ss-footer-small p{margin:0 0 6px;max-width:80ch;}
 
 /* --- Tool: input part --- */
 .ss-tool-section{display:block;min-width:0;}
