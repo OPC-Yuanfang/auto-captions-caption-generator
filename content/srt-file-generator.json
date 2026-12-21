@@ -27,7 +27,7 @@
       "body": "Nothing here needs an account, a cloud step, or a payment at the end: this SRT file generator runs the whole flow on your device, from the speech in your video to a timed, downloadable file.",
       "aside": {
         "kind": "flow",
-        "steps": ["1. Drop in the video", "2. The tool transcribes the speech", "3. Cues are generated with timestamps", "4. Download the .srt"],
+        "steps": ["1. Drop in the video", "2. Speech-to-text, on your device", "3. Timed cues, ready to edit", "4. Download the .srt"],
         "caption": "No account, no cloud step — the whole flow runs on your device."
       },
       "items": [
@@ -176,7 +176,7 @@
       "aside": {
         "kind": "code",
         "label": "Two lines, broken at the phrase",
-        "code": "so the first thing you wanna do\nis pick the right export format",
+        "code": "if the weather holds\nwe'll reach the ridge by noon",
         "caption": "Two lines at most — a line the viewer finishes before it disappears."
       },
       "items": [

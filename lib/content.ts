@@ -158,11 +158,23 @@ function stripEvidenceMarkers(value: string): string {
 function sanitizeProse(value: string): string {
   const normalized = stripEvidenceMarkers(String(value ?? "")).replace(VISITOR_HEADING_PREFIX, "").replace(/\bthis shard\b/gi, "this page").trim();
   if (!normalized) return "";
-  return (normalized.match(/[\s\S]*?(?:[.!?。！？]+(?=\s|$)|$)/g) ?? [])
-    .map((sentence) => sentence.trim())
-    .filter(Boolean)
-    .filter((sentence) => !VISITOR_PIPELINE_SENTENCE.test(sentence))
-    .join(" ")
+  // Keep the line structure ("\n\n" paragraph breaks, "\n" numbered step
+  // lines and annotated cue rows): the native tool pages split bodies on
+  // them (routeBody, paragraphs, annotatedBlock). Flatten whitespace within
+  // each line only — a flattened body renders as one run-on line and hides
+  // the step list inside it.
+  return normalized
+    .split("\n")
+    .map((line) =>
+      (line.match(/[\s\S]*?(?:[.!?。！？]+(?=\s|$)|$)/g) ?? [])
+        .map((sentence) => sentence.trim())
+        .filter(Boolean)
+        .filter((sentence) => !VISITOR_PIPELINE_SENTENCE.test(sentence))
+        .join(" ")
+        .trim(),
+    )
+    .join("\n")
+    .replace(/[ \t]+$/gm, "")
     .trim();
 }
 
