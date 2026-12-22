@@ -6,15 +6,32 @@ import type { ReactNode } from "react";
  * and leave every other character untouched.
  */
 export function renderInline(text: string, keyPrefix = "i"): ReactNode[] {
+  return renderMarked(text, keyPrefix, false);
+}
+
+/**
+ * renderMarked renders a string as inline nodes. Links always render; bold
+ * emphasis (`**label**`) renders only where structured answers ask for it
+ * (renderAnswer), because other approved copy — SRT example lines on the
+ * how-to page — carries literal asterisks that must keep showing.
+ */
+function renderMarked(text: string, keyPrefix: string, bold: boolean): ReactNode[] {
   const out: ReactNode[] = [];
-  const re = /\[([^\]]+)\]\(([^)\s]+)\)/g;
+  const re = bold
+    ? /\*\*([^*]+)\*\*|\[([^\]]+)\]\(([^)\s]+)\)/g
+    : /\[([^\]]+)\]\(([^)\s]+)\)/g;
   let last = 0;
   let m: RegExpExecArray | null;
   let i = 0;
   while ((m = re.exec(text))) {
     if (m.index > last) out.push(text.slice(last, m.index));
-    const label = m[1];
-    const href = m[2];
+    if (bold && m[1] !== undefined) {
+      out.push(<strong key={`${keyPrefix}-${i++}`}>{m[1]}</strong>);
+      last = m.index + m[0].length;
+      continue;
+    }
+    const label = bold ? m[2]! : m[1]!;
+    const href = bold ? m[3]! : m[2]!;
     const external = /^https?:\/\//.test(href);
     out.push(
       <a
@@ -39,7 +56,7 @@ export function renderInline(text: string, keyPrefix = "i"): ReactNode[] {
  */
 export function renderAnswer(text: string, keyPrefix = "a"): ReactNode {
   if (!text.includes("\n")) {
-    return <p className="ss-body">{renderInline(text, keyPrefix)}</p>;
+    return <p className="ss-body">{renderMarked(text, keyPrefix, true)}</p>;
   }
   const blocks: ReactNode[] = [];
   let bullets: string[] = [];
@@ -49,9 +66,9 @@ export function renderAnswer(text: string, keyPrefix = "a"): ReactNode {
     const items = bullets;
     bullets = [];
     blocks.push(
-      <ul key={`${keyPrefix}-ul-${block}`}>
+      <ul className="ss-points" key={`${keyPrefix}-ul-${block}`}>
         {items.map((item, itemIndex) => (
-          <li key={itemIndex}>{renderInline(item, `${keyPrefix}-${block}-${itemIndex}`)}</li>
+          <li key={itemIndex}>{renderMarked(item, `${keyPrefix}-${block}-${itemIndex}`, true)}</li>
         ))}
       </ul>,
     );
@@ -69,7 +86,7 @@ export function renderAnswer(text: string, keyPrefix = "a"): ReactNode {
     }
     flush();
     blocks.push(
-      <p key={`${keyPrefix}-p-${block}`}>{renderInline(line, `${keyPrefix}-${block}`)}</p>,
+      <p key={`${keyPrefix}-p-${block}`}>{renderMarked(line, `${keyPrefix}-${block}`, true)}</p>,
     );
     block += 1;
   }
@@ -82,5 +99,8 @@ export function renderAnswer(text: string, keyPrefix = "a"): ReactNode {
  * carries text only, so a link becomes its label.
  */
 export function stripMarkdownLinks(text: string): string {
-  return text.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, "$1");
+  return text
+    .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, "$1")
+    // Bold markers shape the visible answer; structured data takes the words only.
+    .replace(/\*\*([^*]+)\*\*/g, "$1");
 }
