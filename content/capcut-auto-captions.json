@@ -67,7 +67,7 @@
     {
       "id": "srt-export",
       "title": "SRT export and editing differences",
-      "body": "The export difference is the clearest one. CapCut's captions are part of the editing project: the normal path renders them into the exported video, so the words live inside the MP4, and editing them later means reopening the project. This tool hands you the sidecar file — SRT with timestamps for YouTube uploads, VTT for web players, plain TXT for anything else — which you can open in a text editor, reuse across platforms, or import into Premiere or DaVinci Resolve and style there with full control. One transcript, many destinations. If the sidecar file is all you ever need, the [SRT file generator](/srt-file-generator/) is the same transcription pointed straight at the download, nothing else in the way."
+      "body": "The export difference is the clearest one. CapCut's captions are part of the editing project: the normal path renders them into the exported video, so the words live inside the MP4, and editing them later means reopening the project. This tool hands you the sidecar file — SRT with timestamps for YouTube uploads, VTT for web players, plain TXT for anything else — which you can open in a text editor, reuse across platforms, or import into Premiere or DaVinci Resolve and style there with full control. One transcript, many destinations. If the sidecar file is all you ever need, the [SRT file generator](/srt-file-generator/) is the same transcription pointed straight at the download, nothing else in the way. Curious what auto captioning costs? See [auto caption generator pricing](/pricing/)."
     }
   ],
   "faq": [
