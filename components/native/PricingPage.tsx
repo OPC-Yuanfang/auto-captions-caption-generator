@@ -28,17 +28,11 @@ type PlanCard = {
     unit?: string;
     struck?: string;
     sub: string;
-    button: string;
-    product: string;
-    note: string;
   };
   yearly?: {
     big: string;
     unit?: string;
     sub: string;
-    button: string;
-    product: string;
-    note: string;
   };
   freeNote: string;
   freeHref: string;
@@ -72,17 +66,11 @@ const CARDS: PlanCard[] = [
       unit: "first month",
       struck: "$7/mo",
       sub: "then $7/mo · new customers only",
-      button: "Get Pro — $1 first month, then $7/month",
-      product: "pro",
-      note: "New customers: $6 off the first month.",
     },
     yearly: {
       big: "$5.83",
       unit: "/mo",
       sub: "billed $70 yearly · save 17%",
-      button: "Get Pro yearly — $5.83/mo, billed $70 a year",
-      product: "pro-annual",
-      note: "Save $14 a year against monthly billing.",
     },
     freeNote: "",
     freeHref: "",
@@ -100,17 +88,11 @@ const CARDS: PlanCard[] = [
       big: "$15",
       unit: "/mo",
       sub: "billed month to month · cancel anytime",
-      button: "Get Max — $15/month, cancel anytime",
-      product: "max",
-      note: "No minimum term.",
     },
     yearly: {
       big: "$12.50",
       unit: "/mo",
       sub: "billed $150 yearly · save 17%",
-      button: "Get Max yearly — $12.50/mo, billed $150 a year",
-      product: "max-annual",
-      note: "Save $30 a year against monthly billing.",
     },
     freeNote: "",
     freeHref: "",
@@ -245,7 +227,9 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
                             {yearly ? card.yearly?.sub : card.monthly?.sub}
                           </p>
                           <p className="ss-plan-note ss-plan-soon">
-                            Coming soon — nothing to buy today. Free use needs no account.
+                            {card.recommended
+                              ? "Coming soon — nothing to buy today. Free use needs no account."
+                              : "Opens together with Pro, once payments are connected — meanwhile everything in the free tier works without an account."}
                           </p>
                         </>
                       )}
