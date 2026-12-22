@@ -106,13 +106,15 @@ export default function HowToAddCaptionsPage({ content, config }: NativeRoutePro
                 <h2 id="steps-title">{steps.title}</h2>
                 <p className="ss-lead lead">{renderInline(steps.body ?? "", "steps-body")}</p>
               </div>
-              <div className="ss-cards" data-columns="3">
-                {(steps.items ?? []).map((item) => (
-                  <div className="ss-card" key={item.title}>
-                    <strong>{item.title}</strong>
-                    <span>{renderInline(item.body, `steps-${item.title.slice(0, 12)}`)}</span>
-                  </div>
-                ))}
+              <div className="ss-set">
+                <div className="ss-cards" data-columns="3">
+                  {(steps.items ?? []).map((item) => (
+                    <div className="ss-card" key={item.title}>
+                      <strong>{item.title}</strong>
+                      <span>{renderInline(item.body, `steps-${item.title.slice(0, 12)}`)}</span>
+                    </div>
+                  ))}
+                </div>
               </div>
             </div>
           </section>
@@ -125,13 +127,15 @@ export default function HowToAddCaptionsPage({ content, config }: NativeRoutePro
                 <h2 id="example-title">{example.title}</h2>
                 <p className="ss-lead lead">{renderInline(example.body ?? "", "example-body")}</p>
               </div>
-              <div className="ss-cards" data-columns="2">
-                {(example.items ?? []).map((item) => (
-                  <div className="ss-card" key={item.title}>
-                    <strong>{item.title}</strong>
-                    <div className="ss-guide-transcript">{transcript(item.body, `ex-${item.title.slice(0, 6)}`)}</div>
-                  </div>
-                ))}
+              <div className="ss-set">
+                <div className="ss-cards" data-columns="2">
+                  {(example.items ?? []).map((item) => (
+                    <div className="ss-card" key={item.title}>
+                      <strong>{item.title}</strong>
+                      <div className="ss-guide-transcript">{transcript(item.body, `ex-${item.title.slice(0, 6)}`)}</div>
+                    </div>
+                  ))}
+                </div>
               </div>
             </div>
           </section>
@@ -144,13 +148,15 @@ export default function HowToAddCaptionsPage({ content, config }: NativeRoutePro
                 <h2 id="export-title">{exportSec.title}</h2>
                 {paragraphs(exportSec.body ?? "", "export-body")}
               </div>
-              <div className="ss-cards" data-columns="2">
-                {(exportSec.items ?? []).map((item) => (
-                  <div className="ss-card" key={item.title}>
-                    <strong>{item.title}</strong>
-                    <span>{renderInline(item.body, `export-${item.title.slice(0, 12)}`)}</span>
-                  </div>
-                ))}
+              <div className="ss-set">
+                <div className="ss-cards" data-columns="2">
+                  {(exportSec.items ?? []).map((item) => (
+                    <div className="ss-card" key={item.title}>
+                      <strong>{item.title}</strong>
+                      <span>{renderInline(item.body, `export-${item.title.slice(0, 12)}`)}</span>
+                    </div>
+                  ))}
+                </div>
               </div>
             </div>
           </section>
