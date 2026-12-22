@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { SiteFooter, SiteHeader } from "../site/SiteChrome";
 import { renderInline } from "@/lib/inline";
 import { track } from "@/lib/shipsite-events";
@@ -137,6 +137,21 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
   // finished in the last 7 days, read from the events sink (null = unknown,
   // the line then simply does not name a number — never a made-up one).
   const [results7d, setResults7d] = useState<number | null>(null);
+  const [busyPlan, setBusyPlan] = useState<string | null>(null);
+  const busyTimer = useRef<number | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (busyTimer.current !== null) window.clearTimeout(busyTimer.current);
+    };
+  }, []);
+
+  function startCheckout(product: string) {
+    track("cta_click", { plan: product });
+    setBusyPlan(product);
+    if (busyTimer.current !== null) window.clearTimeout(busyTimer.current);
+    busyTimer.current = window.setTimeout(() => setBusyPlan(null), 8000);
+  }
 
   useEffect(() => {
     track("price_view");
@@ -244,9 +259,20 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
                           <p className="ss-plan-note" hidden={!(yearly === !!card.yearly)}>
                             {yearly ? card.yearly?.sub : card.monthly?.sub}
                           </p>
-                          {card.tier === "pro" ? (
-                            <p className="ss-plan-note">Coming soon — nothing to buy today.</p>
-                          ) : null}
+                          {(() => {
+                            const period = yearly && card.yearly ? card.yearly : card.monthly;
+                            return period ? (
+                              <a
+                                className="ss-primary ss-plan-btn"
+                                href={"/api/pay/checkout?plan=" + period.product}
+                                data-shipsite-cta="checkout"
+                                aria-busy={busyPlan === period.product || undefined}
+                                onClick={() => startCheckout(period.product)}
+                              >
+                                {period.button}
+                              </a>
+                            ) : null;
+                          })()}
                         </>
                       )}
                     </div>
