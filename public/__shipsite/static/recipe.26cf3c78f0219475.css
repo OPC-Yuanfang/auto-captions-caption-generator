@@ -254,6 +254,8 @@ p.ss-body{display:block;max-inline-size:var(--ss-measure);line-height:1.7;}
 .ss-faq-item summary:hover{background:rgb(51,46,29);}
 .ss-faq-item summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
 .ss-faq-item p{margin:0;padding:0 16px 16px;color:var(--text-dim);font-size:15px;line-height:1.6;}
+.ss-faq-item ul{margin:0;padding:0 16px 16px 34px;color:var(--text-dim);font-size:15px;line-height:1.6;}
+.ss-faq-item li+li{margin-top:6px;}
 .ss-use-figure{margin:0;min-width:0;}
 .ss-use-figure img{width:100%;border-radius:10px;display:block;}
 .ss-use-figure figcaption{color:var(--text-dim);font-size:13.5px;margin-top:8px;line-height:1.5;}

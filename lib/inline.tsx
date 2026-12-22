@@ -32,6 +32,52 @@ export function renderInline(text: string, keyPrefix = "i"): ReactNode[] {
 }
 
 /**
+ * An answer that may carry structure: paragraphs separated by blank lines,
+ * with consecutive lines starting "- " grouped as a bullet list, so a long
+ * answer can be scanned without losing a fact. Links render exactly as in
+ * renderInline; a plain one-paragraph answer keeps the single <p> it is today.
+ */
+export function renderAnswer(text: string, keyPrefix = "a"): ReactNode {
+  if (!text.includes("\n")) {
+    return <p className="ss-body">{renderInline(text, keyPrefix)}</p>;
+  }
+  const blocks: ReactNode[] = [];
+  let bullets: string[] = [];
+  let block = 0;
+  const flush = () => {
+    if (!bullets.length) return;
+    const items = bullets;
+    bullets = [];
+    blocks.push(
+      <ul key={`${keyPrefix}-ul-${block}`}>
+        {items.map((item, itemIndex) => (
+          <li key={itemIndex}>{renderInline(item, `${keyPrefix}-${block}-${itemIndex}`)}</li>
+        ))}
+      </ul>,
+    );
+    block += 1;
+  };
+  for (const raw of text.split("\n")) {
+    const line = raw.trim();
+    if (!line) {
+      flush();
+      continue;
+    }
+    if (line.startsWith("- ")) {
+      bullets.push(line.slice(2));
+      continue;
+    }
+    flush();
+    blocks.push(
+      <p key={`${keyPrefix}-p-${block}`}>{renderInline(line, `${keyPrefix}-${block}`)}</p>,
+    );
+    block += 1;
+  }
+  flush();
+  return <div className="ss-body ss-faq-answer">{blocks}</div>;
+}
+
+/**
  * The same markdown links as plain text: structured data (JSON-LD answers)
  * carries text only, so a link becomes its label.
  */

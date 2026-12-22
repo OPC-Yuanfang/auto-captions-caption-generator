@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { SiteFooter, SiteHeader } from "../site/SiteChrome";
-import { renderInline } from "@/lib/inline";
+import { renderAnswer, renderInline } from "@/lib/inline";
 import { track } from "@/lib/shipsite-events";
 import type { NativeRouteProps } from "./registry";
 
@@ -330,7 +330,7 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
                   {costs.faq.map((f, i) => (
                     <details className="ss-faq-item" key={f.question} open={i === 0}>
                       <summary>{f.question}</summary>
-                      <p className="ss-body">{renderInline(f.answer, `costs-faq-${i}`)}</p>
+                      {renderAnswer(f.answer, `costs-faq-${i}`)}
                     </details>
                   ))}
                 </div>

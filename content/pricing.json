@@ -137,7 +137,7 @@
       "faq": [
         {
           "question": "Is there a truly free auto caption generator?",
-          "answer": "Yes. A browser tool that transcribes on your own device has no server cost, so it can stay free for real: this site's browser tier is $0, needs no account, and downloads complete SRT, VTT and TXT files. \"Truly free\" means the finished captions are yours at $0 — the trap to watch for is a tool that generates free but charges before it lets you download the result."
+          "answer": "Yes. A browser tool that transcribes on your own device has no server cost, so it can stay free for real. This site's browser tier:\n- costs $0\n- needs no account\n- downloads complete SRT, VTT and TXT files.\n\n\"Truly free\" means the finished captions are yours at $0 — the trap to watch for is a tool that generates free but charges before it lets you download the result."
         },
         {
           "question": "Do free tools add a watermark?",
