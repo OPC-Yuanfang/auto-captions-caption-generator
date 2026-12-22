@@ -14,6 +14,7 @@ type Sec = {
   body?: string;
   items?: { title: string; body: string }[];
   table?: { caption?: string; columns: string[]; rows: TableRow[] };
+  faq?: Faq[];
 };
 type Faq = { question: string; answer: string };
 
@@ -129,6 +130,7 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
   const comparison = sections.find((s) => s.id === "comparison");
   const faqSec = sections.find((s) => s.id === "faq");
   const freeVsPaid = sections.find((s) => s.id === "free-vs-paid");
+  const costs = sections.find((s) => s.id === "what-it-costs");
   const faq = c.faq ?? [];
   const [yearly, setYearly] = useState(false);
   // The site's own trust proof beside the offer: the real count of results
@@ -320,6 +322,35 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
                   </tbody>
                 </table>
               </div>
+            </div>
+          </section>
+        ) : null}
+
+        {costs ? (
+          <section className="ss-section" id={costs.id} aria-labelledby={`${costs.id}-title`}>
+            <div className="ss-container">
+              <div className="ss-head">
+                <h2 id={`${costs.id}-title`}>{costs.title}</h2>
+                <p className="ss-lead lead">{renderInline(costs.body ?? "", "costs-body")}</p>
+              </div>
+              <div className="ss-cards" data-columns="3">
+                {(costs.items ?? []).map((item, i) => (
+                  <div className="ss-card" key={item.title}>
+                    <strong>{item.title}</strong>
+                    <span>{renderInline(item.body, `costs-${i}`)}</span>
+                  </div>
+                ))}
+              </div>
+              {costs.faq?.length ? (
+                <div className="ss-faq">
+                  {costs.faq.map((f, i) => (
+                    <details className="ss-faq-item" key={f.question} open={i === 0}>
+                      <summary>{f.question}</summary>
+                      <p className="ss-body">{renderInline(f.answer, `costs-faq-${i}`)}</p>
+                    </details>
+                  ))}
+                </div>
+              ) : null}
             </div>
           </section>
         ) : null}

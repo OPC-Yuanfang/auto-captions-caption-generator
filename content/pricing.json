@@ -109,6 +109,47 @@
       }
     },
     {
+      "id": "what-it-costs",
+      "title": "What auto captioning costs: free vs paid",
+      "body": "Before comparing plans, it helps to know what the market actually charges. Auto captioning comes in three shapes: free browser tools at $0, subscription editors that bundle captions into a monthly plan, and per-minute cloud services. Here is what each kind costs and what each is for.",
+      "items": [
+        {
+          "title": "Free browser tools — $0",
+          "body": "The transcription runs on your own device, so there is no server bill to pass on to you. You get the whole job — transcribe, fix the wording, download — with no account and nothing held back."
+        },
+        {
+          "title": "Subscription editors — a monthly fee",
+          "body": "Editing apps such as CapCut or Premiere bundle auto captions into a paid plan, typically around $10–$30 a month. You are paying for the editor: timeline, caption styling and video export all in one app."
+        },
+        {
+          "title": "Per-minute cloud services — billed by the minute",
+          "body": "Cloud speech-to-text meters every audio minute, usually a few cents each, on top of the pipeline you have to build and run yourself. That is a developer's route, not a creator's."
+        },
+        {
+          "title": "What $0 actually gets you",
+          "body": "A free auto caption generator at $0 gives you browser transcription, SRT, VTT and TXT download, no watermark on anything you take away, and no sign-up. The finished captions are yours — not a preview, not a crippled export."
+        },
+        {
+          "title": "When a paid plan is worth it",
+          "body": "Three signals: your files run longer than the free limit, you need a faster or more accurate pass than the on-device model gives, or a deadline will not wait for a browser run. That is exactly what the cloud plans above buy."
+        }
+      ],
+      "faq": [
+        {
+          "question": "Is there a truly free auto caption generator?",
+          "answer": "Yes. A browser tool that transcribes on your own device has no server cost, so it can stay free for real: this site's browser tier is $0, needs no account, and downloads complete SRT, VTT and TXT files. \"Truly free\" means the finished captions are yours at $0 — the trap to watch for is a tool that generates free but charges before it lets you download the result."
+        },
+        {
+          "question": "Do free tools add a watermark?",
+          "answer": "Not on caption files. SRT, VTT and TXT are plain text, so there is nothing for a watermark to attach to — this tool's free downloads carry no watermark at all. Watermarks appear in editor-style apps whose free tier only burns captions into the video: if a tool's free tier exports video rather than text files, expect a stamp on the frame. Keep the free tier to text-file downloads and there is no watermark anywhere."
+        },
+        {
+          "question": "Why do cloud services charge per minute?",
+          "answer": "Because their cost is per minute. Cloud transcription runs a large speech model on GPU hardware for every second of your audio, and the provider pays for that compute by the minute, then passes it on as a per-minute rate or folds it into a monthly allowance. Browser tools skip that bill entirely — your own device does the computing — which is why on-device transcription can stay $0."
+        }
+      ]
+    },
+    {
       "id": "faq",
       "title": "Billing questions",
       "body": "How the money side works. Checkout runs on Stripe, and you can cancel anytime."
