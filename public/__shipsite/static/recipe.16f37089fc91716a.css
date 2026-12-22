@@ -22,11 +22,11 @@ main{--ss-measure:52ch;}
 .ss-menu:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
 @media (max-width:900px){.ss-header-links{display:none;}.ss-menu{display:inline-flex;align-items:center;justify-content:center;}}
  
-.ss-hero{box-sizing:border-box;inline-size:min(var(--ss-feature),100%);margin-inline:auto;padding:36px 0 56px;}
-/* A hero that asks for the lines grid takes the full track, so its container sits on the feature line (x=120 @1440)
-   like the page's other blocks; without this the cap above re-centres it at x=156 off every section on the page. */
+.ss-hero{box-sizing:border-box;inline-size:min(var(--ss-feature),100% - 2 * var(--ss-gutter));margin-inline:auto;padding:36px 0 56px;}
+/* A hero sits on the feature track (main's grid) and insets itself by the same formula as a section's
+   .ss-container, so its text starts on the same content edge (x=156 @1440) as the page's other blocks.
+   A hero that asks for the lines grid takes the full track instead, so its container sits on the feature line. */
 .ss-hero.ss-lines{inline-size:auto;margin-inline:0;}
-@media (max-width:900px){.ss-hero:not(:has(> .ss-container)){padding-inline:var(--ss-gutter);}}
 .ss-hero:has(+ .ss-tool){padding-bottom:28px;}
 .ss-hero-actions{padding:0;}
 .ss-hero h1{font-size:clamp(34px,4.6vw,54px);line-height:1.1;font-weight:600;letter-spacing:-0.015em;margin:0 0 10px;max-width:max-content;text-wrap:balance;}
