@@ -221,13 +221,15 @@ export default function HomePage({ content, config }: NativeRouteProps) {
                           </ol>
                         ) : null}
                         {items.length ? (
-                          <div className="ss-cards" data-columns="2">
-                            {items.map((item) => (
-                              <div className="ss-card" key={item.title}>
-                                <strong>{item.title}</strong>
-                                <span>{renderInline(item.body, `item-${item.title.slice(0, 16)}`)}</span>
-                              </div>
-                            ))}
+                          <div className="ss-set">
+                            <div className="ss-cards" data-columns="2">
+                              {items.map((item) => (
+                                <div className="ss-card" key={item.title}>
+                                  <strong>{item.title}</strong>
+                                  <span>{renderInline(item.body, `item-${item.title.slice(0, 16)}`)}</span>
+                                </div>
+                              ))}
+                            </div>
                           </div>
                         ) : null}
                       </div>

@@ -105,13 +105,15 @@ export default function CapCutAutoCaptionsPage({ content, config }: NativeRouteP
                 <h2 id="capcut-strengths-title">{s.title}</h2>
                 {paragraphs(s.body ?? "", "strengths-body")}
               </div>
-              <div className="ss-cards" data-columns="3">
-                {(s.items ?? []).map((item, si) => (
-                  <div className="ss-card" key={item.title}>
-                    <strong>{item.title}</strong>
-                    <span>{renderInline(item.body, `strengths-${si}`)}</span>
-                  </div>
-                ))}
+              <div className="ss-set">
+                <div className="ss-cards" data-columns="3">
+                  {(s.items ?? []).map((item, si) => (
+                    <div className="ss-card" key={item.title}>
+                      <strong>{item.title}</strong>
+                      <span>{renderInline(item.body, `strengths-${si}`)}</span>
+                    </div>
+                  ))}
+                </div>
               </div>
             </div>
           </section>
@@ -122,13 +124,15 @@ export default function CapCutAutoCaptionsPage({ content, config }: NativeRouteP
                 <h2 id="side-by-side-title">{s.title}</h2>
                 {paragraphs(s.body ?? "", "side-body")}
               </div>
-              <div className="ss-cards" data-columns="2">
-                {(s.items ?? []).map((item, ri) => (
-                  <div className="ss-card" key={item.title}>
-                    <strong>{item.title}</strong>
-                    <div>{routeBody(item.body, `route-${ri}`)}</div>
-                  </div>
-                ))}
+              <div className="ss-set">
+                <div className="ss-cards" data-columns="2">
+                  {(s.items ?? []).map((item, ri) => (
+                    <div className="ss-card" key={item.title}>
+                      <strong>{item.title}</strong>
+                      <div>{routeBody(item.body, `route-${ri}`)}</div>
+                    </div>
+                  ))}
+                </div>
               </div>
             </div>
           </section>
