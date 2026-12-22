@@ -86,12 +86,17 @@ export function renderAnswer(text: string, keyPrefix = "a"): ReactNode {
     }
     flush();
     blocks.push(
-      <p key={`${keyPrefix}-p-${block}`}>{renderMarked(line, `${keyPrefix}-${block}`, true)}</p>,
+      <p key={`${keyPrefix}-p-${block}`} className="ss-body">
+        {renderMarked(line, `${keyPrefix}-${block}`, true)}
+      </p>,
     );
     block += 1;
   }
   flush();
-  return <div className="ss-body ss-faq-answer">{blocks}</div>;
+  // The wrapper stays .ss-faq-answer (frame.css gives the blocks their gap) but
+  // not .ss-body: each paragraph and list is its own measured block, so a
+  // structured answer is never one long run of text.
+  return <div className="ss-faq-answer">{blocks}</div>;
 }
 
 /**
