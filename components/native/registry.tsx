@@ -6,6 +6,7 @@ import type { PageContent } from "../../lib/content";
 
 import HomePage from "./HomePage";
 import HowToAddCaptionsPage from "./HowToAddCaptionsPage";
+import BurnedInSubtitlesPage from "./BurnedInSubtitlesPage";
 import CapCutAutoCaptionsPage from "./CapCutAutoCaptionsPage";
 import SrtFileGeneratorPage from "./SrtFileGeneratorPage";
 import ContactPage from "./ContactPage";
@@ -29,6 +30,7 @@ export type NativeRouteProps = {
 export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/": HomePage,
   "/how-to-add-captions-to-a-video/": HowToAddCaptionsPage,
+  "/burned-in-subtitles/": BurnedInSubtitlesPage,
   "/capcut-auto-captions/": CapCutAutoCaptionsPage,
   "/srt-file-generator/": SrtFileGeneratorPage,
   "/contact/": ContactPage,

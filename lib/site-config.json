@@ -271,6 +271,17 @@
       "navLabel": "CapCut vs browser captions",
       "lastModified": "2026-12-20",
       "canonical": "/capcut-auto-captions/"
+    },
+    {
+      "path": "/burned-in-subtitles/",
+      "contentKey": "burned-in-subtitles",
+      "role": "guide",
+      "title": "How to Add Burned-In Subtitles to a Video",
+      "description": "Learn what burned-in (hardcoded) subtitles are, when to choose them over an SRT sidecar, and how to create captions free and burn them in with your editor.",
+      "index": true,
+      "navLabel": "Burned-in subtitles",
+      "lastModified": "2026-12-24",
+      "canonical": "/burned-in-subtitles/"
     }
   ],
   "nav": [
@@ -285,6 +296,10 @@
     {
       "label": "Add Captions",
       "href": "/how-to-add-captions-to-a-video/"
+    },
+    {
+      "label": "Burned-in subtitles",
+      "href": "/burned-in-subtitles/"
     },
     {
       "label": "SRT file generator",

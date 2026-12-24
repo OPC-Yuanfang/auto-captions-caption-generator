@@ -194,11 +194,16 @@ export default function HowToAddCaptionsPage({ content, config }: NativeRoutePro
         <section className="ss-section" id="related-pages" aria-labelledby="related-pages-title">
           <div className="ss-container">
             <div className="ss-head">
-              <h2 id="related-pages-title">Related page</h2>
+              <h2 id="related-pages-title">Related pages</h2>
               <p className="ss-body">
                 Deciding between CapCut&apos;s built-in auto captions and a browser tool?{" "}
                 <a href="/capcut-auto-captions/">CapCut Auto Captions vs a Free Browser Caption Generator</a> compares
                 both routes step by step, with the export differences that matter.
+              </p>
+              <p className="ss-body">
+                Need the captions drawn into the picture itself — a mute-autoplay feed, one self-contained file?{" "}
+                <a href="/burned-in-subtitles/">How to Add Burned-In Subtitles to a Video</a> walks the burn-in route
+                with the same free generator.
               </p>
             </div>
           </div>
