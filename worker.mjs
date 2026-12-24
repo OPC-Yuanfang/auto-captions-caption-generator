@@ -152,6 +152,12 @@ export default {
     const secureUrl = httpsRedirectFor(request.url);
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
     const { pathname } = new URL(request.url);
+    if (pathname === "/api/health") {
+      return new Response(JSON.stringify({ ok: true }), {
+        status: 200,
+        headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store", "X-Content-Type-Options": "nosniff" },
+      });
+    }
     if (pathname.startsWith("/api/pay/") || pathname === "/api/pay") {
       const payResponse = await handlePay(request, env);
       payResponse.headers.set("X-Content-Type-Options", "nosniff");
