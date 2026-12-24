@@ -11,6 +11,10 @@ main{--ss-measure:52ch;}
    heading measure, tool notes share the reading column. (80ch scales with
    the heading font, so heads need the px-based --ss-lead.) */
 .ss-head{max-inline-size:var(--ss-lead);}
+/* The lead balances its lines like the headings do, so a two-line lead never
+   ends on a short stub (frame.css gives pretty to plain p; only balance
+   rebalances the lead's last line). */
+.ss-lead,.ss-hero-lead{text-wrap:balance;}
 .ss-tool-note{max-inline-size:var(--ss-measure);}
  
  
