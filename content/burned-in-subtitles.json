@@ -1,0 +1,75 @@
+{
+  "title": "How to Add Burned-In Subtitles to a Video",
+  "description": "Learn what burned-in (hardcoded) subtitles are, when to choose them over an SRT sidecar, and how to create captions free and burn them in with your editor.",
+  "h1": "How to Add Burned-In Subtitles to a Video (Hardcoded Captions)",
+  "heroText": "Burned-in subtitles are captions rendered permanently into the video's pixels — part of the picture itself, not a separate file the player reads. They are the right choice for mute-autoplay feeds like TikTok, Reels and Shorts, for single-file delivery, and any time you want full control over how the captions look. This guide walks the whole job in two parts: generating a timed caption file free in your browser, then burning it into the video in your editing software.",
+  "ctas": [
+    {
+      "label": "Generate your caption file free",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "burned-vs-sidecar",
+      "title": "Burned-in or sidecar: choose by where the video goes",
+      "body": "Every caption lives in one of two places. **Burned-in** (also called hardcoded or open) captions are drawn into the frames during export — the text is baked into the picture, so every viewer sees it on every device, with no caption button and no file to lose. A **sidecar** file (SRT or VTT) travels alongside the video, and the player or platform renders it, letting viewers switch captions on or off.\n\nBurn in when:\n- the video posts to a mute-autoplay feed — TikTok, Reels, Shorts — where captions must be visible the moment the video starts;\n- you need one self-contained file to send to a client, an editor or an archive;\n- you want the caption style — font, colour, size, animation — to look identical everywhere it plays.\n\nKeep a separate SRT when the destination can style and toggle captions itself: YouTube and LinkedIn accept sidecar files, viewers can turn them on or off, and search engines can read the text. If that describes your destination better than burning does, the broader guide on [how to add captions to a video](/how-to-add-captions-to-a-video/) walks the sidecar route instead.\n\nOne more distinction matters before you start: once subtitles are burned in, they are pixels. They cannot be toggled off, translated separately, or restyled without re-exporting the video — which is exactly the point for a feed video, and exactly the wrong tool for a talk you want subtitled in several languages."
+    },
+    {
+      "id": "scope",
+      "title": "What this site's tool does — and where your editor takes over",
+      "body": "Here is the scope, plainly, before the steps: the free caption generator on this site runs entirely in your browser and produces the caption file — watermark-free SRT, VTT or TXT downloads, with no sign-up and your video never leaving your device. It does **not** render subtitles into the video. The burning step — drawing those cues into the frames and exporting the final file — happens in your editing software, which reads the SRT you download here.\n\nThat division of labour is the standard workflow: generate the timed text with the tool, burn it in with the editor. The two sections below take each half in turn, with a worked example of the file in the middle."
+    },
+    {
+      "id": "step-generate",
+      "title": "Part 1 — Generate the SRT free in your browser",
+      "body": "Open the [auto caption generator](/), and the whole first half of the job runs in one sitting:\n\n1. **Upload the video.** Drop your file onto the page — any aspect ratio works, so vertical phone footage needs no pre-conversion. Everything happens in the browser: no account, no upload to a server you can't see.\n2. **Let the tool transcribe the speech.** It detects the language and turns speech into caption cues, each carrying its own start and end time, so the lines land in sync with the words instead of you timing every cue by hand.\n3. **Fix timing and wording in the cue editor.** Read the transcript once. The timestamps come from the audio and are usually right; the words are where human attention pays off — names spelled phonetically, homophones like affect/effect, numbers heard as the wrong magnitude. Adjust any cue's timing or text directly in the editor.\n4. **Download the SRT.** Export the corrected cues as an SRT file — watermark-free and complete, ready to hand to your editor.\n\nOnly need the timed text file itself, perhaps for a video you've already edited elsewhere? The same transcription is behind the [SRT file generator](/srt-file-generator/), free and in your browser."
+    },
+    {
+      "id": "worked-example",
+      "title": "The file you'll hand to your editor: a worked example",
+      "body": "Here is what a clip run through the tool produces — a few seconds of talking-head audio, the kind of intro that opens a feed video. The raw transcript, straight from transcription:",
+      "items": [
+        {
+          "title": "Input — the tool's raw output, downloaded as SRT",
+          "body": "`1`\n`00:00:00,000 --> 00:00:02,400`\nSo the first thing you wanna do\n\n`2`\n`00:00:02,400 --> 00:00:05,100`\nis pick the right export format\n\n`3`\n`00:00:05,100 --> 00:00:08,300`\ncuz it's gonna effect where your\n\n`4`\n`00:00:08,300 --> 00:00:11,900`\nviewers can actually see the captions"
+        },
+        {
+          "title": "Checked — the corrected SRT your editor imports",
+          "body": "One read-through catches three fixes: \"wanna\" becomes \"want to\", \"cuz\" becomes \"'cause\", and \"effect\" becomes \"affect\". The timestamps all held, so only the text changes:\n\n`1`\n`00:00:00,000 --> 00:00:02,400`\nSo the first thing you want to\n\n`2`\n`00:00:02,400 --> 00:00:05,100`\nis pick the right export format\n\n`3`\n`00:00:05,100 --> 00:00:08,300`\n'cause it's gonna affect where your\n\n`4`\n`00:00:08,300 --> 00:00:11,900`\nviewers can actually see the captions\n\nThat is the file the burn consumes. Note cue 3's line is already short and sits inside a two-line maximum — the editor's importer will place it cleanly. A line like cue 1 that runs long is worth shortening now, in the text file, rather than chasing after the burn (the readability section below shows why)."
+        }
+      ]
+    },
+    {
+      "id": "step-burn",
+      "title": "Part 2 — Burn the SRT into the video in your editor",
+      "body": "Every editing package handles this with the same three moves, under different menu names — follow the flow, and match it to your editor's own labels:\n\n1. **Import the SRT.** Your editor treats the file as a caption or subtitle track and lays the cues along the timeline at their timestamps. Check the first cue against the audio — if it starts on the first word, the import worked.\n2. **Set the caption style, and check the render option.** Choose the font, size, colour and position on the caption track. This is your one chance to control how the text looks, because next comes the setting that decides whether the captions end up in the picture: an export option usually worded as *render captions*, *burn in*, or *embed captions*. Enable it. This setting is the classic trip point — if it stays off, some editors export the video with no captions at all, or attach the SRT as a toggleable track instead of drawing it in. Confirm it's the burn-in meaning before you export.\n3. **Export the final video.** The export re-encodes the video with the captions drawn into every frame. Play the result back once, end to end: every cue visible, in sync, spelled right.\n\nAfter the burn, keep the SRT. It costs nothing to store, and if you ever re-edit the video, crop it for a different platform, or need a caption-toggle version for YouTube, the sidecar file saves you from transcribing again."
+    },
+    {
+      "id": "readability",
+      "title": "Make burned-in captions readable at feed size",
+      "body": "Burned-in captions get read on a phone, in a scrolling feed, in under two seconds per line. Three settings decide whether they work:\n\n**Line-breaking: short lines, two maximum.** Keep each cue to at most two lines, and keep the lines short — roughly 32–42 characters suits a narrow portrait frame. Break at a natural phrase, not mid-clause: \"So the first thing you want to / is pick the right export format\" reads awkwardly because the break splits the verb from its object; better to rebalance the two lines in the cue editor *before* the burn, because after the burn the only fix is a re-export.\n\n**Positioning: the lower third, above the platform UI.** On TikTok, Reels and Shorts the bottom of the frame is covered by the caption button, description and interface — text placed there is unreadable even though it's technically in frame. Sit captions in the lower third, raised above that UI strip, and check the position against a portrait preview before exporting. In your editor, nudge the caption track up rather than trusting the default.\n\n**Font, size and contrast.** A bold sans-serif in white, with a dark band or shadow behind it, stays legible on bright, busy footage and at small sizes. Test honestly: shrink the preview to phone size and look again. If you squint, so does your viewer."
+    },
+    {
+      "id": "problems",
+      "title": "Three problems that catch people burning subtitles",
+      "body": "They're all predictable, and all fixable before they cost you an upload:\n\n- **Quality loss from the second export.** Burning means re-encoding the video a second time — once in your original edit, once for the burn — and each encode can soften detail. Minimise the damage by exporting your master at high quality first, burning from that master, and exporting the final at the highest quality your platform and storage allow, rather than stacking several lossy passes.\n- **Captions cropped out by the platform.** Vertical platforms crop video to fill the feed, and captions near the frame edges are the first thing to go. Keep captions inside the safe margins — comfortably in from every edge, clear of the UI strip at the bottom — and check the burned result in a portrait preview shaped like the destination feed, not a wide desktop player.\n- **Styling differences across platforms.** Burned-in text is the exception: it looks identical everywhere, because it's part of the picture. Sidecar files are the opposite — each platform styles them its own way, which you don't control. That difference is a reason to burn for feeds, but it also means one style choice has to work everywhere the single file travels: neutral white-on-dark travels better than a heavily stylised look that fights bright footage."
+    },
+    {
+      "id": "next-steps",
+      "title": "Next steps",
+      "body": "The caption file is the half this site does for you, free: open the [auto caption generator](/), drop in your video, fix the cues, and download a watermark-free SRT to burn in your editor. If, reading this, you realised your destination handles captions for you — a platform with a caption toggle, or a video you want searchable — skip the burn and follow [how to add captions to a video](/how-to-add-captions-to-a-video/) with a sidecar file instead. Same tool, same transcription, a different export at the end."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I remove or edit burned-in subtitles later?",
+      "answer": "No — they are part of the picture, so there is nothing to toggle off and no text file to edit. Your options are cropping, covering the text, or re-exporting from a version of the video without captions. That's why the workflow above keeps the SRT even after the burn: the file is your editable copy, and re-burning from a clean master is far easier than salvaging a burned one."
+    },
+    {
+      "question": "Do burned-in subtitles help accessibility?",
+      "answer": "They make captions available to viewers who would otherwise have none — including on players with no caption support — but they remove viewer control: people who don't need captions can't turn them off, and screen readers can't read text baked into pixels. Where accessibility requirements specify toggleable, machine-readable captions, a sidecar SRT is the compliant choice."
+    }
+  ]
+}

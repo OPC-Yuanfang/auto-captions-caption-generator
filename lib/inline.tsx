@@ -10,6 +10,15 @@ export function renderInline(text: string, keyPrefix = "i"): ReactNode[] {
 }
 
 /**
+ * renderInline that also renders **bold** emphasis as strong: guide pages
+ * whose frozen copy carries bold spans use it, everything else keeps
+ * literal asterisks.
+ */
+export function renderInlineBold(text: string, keyPrefix = "i"): ReactNode[] {
+  return renderMarked(text, keyPrefix, true);
+}
+
+/**
  * renderMarked renders a string as inline nodes. Links always render; bold
  * emphasis (`**label**`) renders only where structured answers ask for it
  * (renderAnswer), because other approved copy — SRT example lines on the

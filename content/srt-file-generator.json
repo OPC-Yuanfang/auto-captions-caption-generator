@@ -62,7 +62,7 @@
     {
       "id": "where-it-goes",
       "title": "Where your SRT file goes next: Premiere, CapCut and platforms",
-      "body": "The SRT subtitle format is the sidecar format nearly every tool speaks, so one download covers all of these: import the SRT into Premiere, Final Cut, CapCut or DaVinci Resolve and the cues land on your timeline already timed; upload the file to YouTube as a caption track and viewers can toggle it on; pair it with a .vtt for HTML5 web players. You don't have to choose between formats up front — the same run that generates your SRT file also exports VTT and TXT, also free, whenever you need them.",
+      "body": "The SRT subtitle format is the sidecar format nearly every tool speaks, so one download covers all of these: import the SRT into Premiere, Final Cut, CapCut or DaVinci Resolve and the cues land on your timeline already timed; upload the file to YouTube as a caption track and viewers can toggle it on; pair it with a .vtt for HTML5 web players. You don't have to choose between formats up front — the same run that generates your SRT file also exports VTT and TXT, also free, whenever you need them. And if a destination needs the captions drawn into the picture itself — a mute-autoplay feed with no caption upload — [How to Add Burned-In Subtitles to a Video](/burned-in-subtitles/) takes you through that route.",
       "aside": {
         "kind": "chips",
         "chips": ["Premiere Pro", "Final Cut Pro", "DaVinci Resolve", "CapCut", "YouTube", "HTML5 web players"],
