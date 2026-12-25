@@ -241,6 +241,20 @@ export default function SrtFileGeneratorPage({ content, config }: NativeRoutePro
           </section>
         ) : null}
 
+        <section className="ss-section ss-lines" id="related-pages" aria-labelledby="related-pages-title">
+          <div className="ss-container">
+            <div className="ss-head">
+              <h2 id="related-pages-title">Related page</h2>
+              <p className="ss-body">
+                The SRT stays a separate file that the player or platform renders. If your video needs the captions drawn
+                into the picture itself — a mute-autoplay feed, one self-contained file —{" "}
+                <a href="/burned-in-subtitles/">How to Add Burned-In Subtitles to a Video</a> takes the same generator
+                through the burn-in route.
+              </p>
+            </div>
+          </div>
+        </section>
+
         {c.closing?.title ? (
           <section className="ss-section ss-lines" id="back-to-tool" aria-labelledby="back-to-tool-title">
             <div className="ss-container">
@@ -256,19 +270,6 @@ export default function SrtFileGeneratorPage({ content, config }: NativeRoutePro
             </div>
           </section>
         ) : null}
-        <section className="ss-section ss-lines" id="related-pages" aria-labelledby="related-pages-title">
-          <div className="ss-container">
-            <div className="ss-head">
-              <h2 id="related-pages-title">Related page</h2>
-              <p className="ss-body">
-                The SRT stays a separate file that the player or platform renders. If your video needs the captions drawn
-                into the picture itself — a mute-autoplay feed, one self-contained file —{" "}
-                <a href="/burned-in-subtitles/">How to Add Burned-In Subtitles to a Video</a> takes the same generator
-                through the burn-in route.
-              </p>
-            </div>
-          </div>
-        </section>
       </main>
       <SiteFooter config={config} />
     </>
