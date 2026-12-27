@@ -225,6 +225,21 @@ export default function SrtFileGeneratorPage({ content, config }: NativeRoutePro
           );
         })}
 
+        <section className="ss-section ss-lines" id="related-pages" aria-labelledby="related-pages-title">
+          <div className="ss-container">
+            <div className="ss-head">
+              <h2 id="related-pages-title">Related page</h2>
+              <p className="ss-body">
+                The SRT stays a separate file that the player or platform renders, so every destination above can still
+                switch captions on or off, re-time them, or re-style them by editing this one file. The guide on{" "}
+                <a href="/burned-in-subtitles/">burned-in subtitles</a> covers the other route, and one limit decides it
+                before you click over: burned text is pixels, and no editor edits or re-times it afterwards — you would
+                re-export from the clean video — so make sure the destination really cannot take a sidecar file first.
+              </p>
+            </div>
+          </div>
+        </section>
+
         {faq.length ? (
           <section className="ss-section ss-lines" id="faq">
             <div className="ss-container">
@@ -240,20 +255,6 @@ export default function SrtFileGeneratorPage({ content, config }: NativeRoutePro
             </div>
           </section>
         ) : null}
-
-        <section className="ss-section ss-lines" id="related-pages" aria-labelledby="related-pages-title">
-          <div className="ss-container">
-            <div className="ss-head">
-              <h2 id="related-pages-title">Related page</h2>
-              <p className="ss-body">
-                The SRT stays a separate file that the player or platform renders. If your video needs the captions drawn
-                into the picture itself — a mute-autoplay feed, one self-contained file —{" "}
-                <a href="/burned-in-subtitles/">How to Add Burned-In Subtitles to a Video</a> takes the same generator
-                through the burn-in route.
-              </p>
-            </div>
-          </div>
-        </section>
 
         {c.closing?.title ? (
           <section className="ss-section ss-lines" id="back-to-tool" aria-labelledby="back-to-tool-title">

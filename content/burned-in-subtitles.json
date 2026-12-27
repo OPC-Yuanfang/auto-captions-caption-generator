@@ -37,7 +37,7 @@
         },
         {
           "title": "Checked — the corrected SRT your editor imports",
-          "body": "One read-through catches three fixes: \"wanna\" becomes \"want to\", \"cuz\" becomes \"'cause\", and \"effect\" becomes \"affect\". The timestamps all held, so only the text changes:\n\n`1`\n`00:00:00,000 --> 00:00:02,400`\nSo the first thing you want to\n\n`2`\n`00:00:02,400 --> 00:00:05,100`\nis pick the right export format\n\n`3`\n`00:00:05,100 --> 00:00:08,300`\n'cause it's gonna affect where your\n\n`4`\n`00:00:08,300 --> 00:00:11,900`\nviewers can actually see the captions\n\nThat is the file the burn consumes. Note cue 3's line is already short and sits inside a two-line maximum — the editor's importer will place it cleanly. A line like cue 1 that runs long is worth shortening now, in the text file, rather than chasing after the burn (the readability section below shows why)."
+          "body": "One read-through catches three fixes: \"wanna\" becomes \"want to\", \"cuz\" becomes \"'cause\", and \"effect\" becomes \"affect\". The timestamps all held, and cues 2 and 4 were already correct as transcribed — no edit, no re-timing — so only the two cues whose text changed are shown below:\n\n`1`\n`00:00:00,000 --> 00:00:02,400`\nSo the first thing you want to\n\n`3`\n`00:00:05,100 --> 00:00:08,300`\n'cause it's gonna affect where your\n\nThat is the file the burn consumes. Note cue 3's line is already short and sits inside a two-line maximum — the editor's importer will place it cleanly. A line like cue 1 that runs long is worth shortening now, in the text file, rather than chasing after the burn (the readability section below shows why)."
         }
       ]
     },
