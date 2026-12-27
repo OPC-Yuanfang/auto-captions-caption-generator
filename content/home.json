@@ -66,7 +66,7 @@
         },
         {
           "title": "Your own caption styles",
-          "body": "The file is a sidecar, not burned-in subtitles, so your editor or player stays in charge of caption fonts, colors and animation."
+          "body": "The file is a sidecar, not burned-in subtitles, so your editor or player stays in charge of caption fonts, colors and animation. Baking the text in with CapCut instead? See [capcut auto captions](/capcut-auto-captions/)."
         },
         {
           "title": "Video accessibility",
@@ -224,7 +224,7 @@
     },
     {
       "question": "Can I burn the subtitles into the video?",
-      "answer": "Not here. You get separate SRT, VTT or TXT files rather than burned-in subtitles. Any editor — CapCut, Premiere, DaVinci Resolve — can import the SRT and render the text onto the frames if you want it baked in."
+      "answer": "Not here. You get separate SRT, VTT or TXT files rather than [burned-in subtitles](/burned-in-subtitles/). Any editor — CapCut, Premiere, DaVinci Resolve — can import the SRT and render the text onto the frames if you want it baked in."
     },
     {
       "question": "Do you keep my video?",
