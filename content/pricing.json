@@ -177,8 +177,16 @@
       "answer": "The browser tool on this site costs nothing: $0 and no account, with the free tier's file limit. The paid plans add a faster, more accurate cloud transcription pass — Pro is $1 for your first month, then $7/month or $70 billed yearly, and Max is $15/month or $150 billed yearly."
     },
     {
-      "question": "Is there a free caption generator with no watermark?",
-      "answer": "Yes. The browser tier is free and puts no watermark anywhere: your captions download as plain SRT, VTT or TXT text files with nothing stamped on the video or the text, and no account or card is needed."
+      "question": "Is there a free auto caption generator?",
+      "answer": "Yes — the browser tool on this site is fully free. It transcribes on your own device, so there is no server bill to pass on: no account, no card and no trial timer, and your captions download as plain SRT, VTT or TXT text files with nothing stamped on the video or the text."
+    },
+    {
+      "question": "What does the paid plan add?",
+      "answer": "Speed, accuracy and headroom: a faster, more accurate cloud transcription pass than the on-device model, videos longer than the free tier's file limit, and a monthly allowance of audio minutes. It never changes the file itself — every plan still downloads watermark-free SRT, VTT and TXT."
+    },
+    {
+      "question": "Can I download captions without paying?",
+      "answer": "Yes. SRT, VTT and TXT all download free, with no watermark and no sign-up — the finished files are yours to keep, not a preview or a crippled export. A plan is only worth it for speed, accuracy and longer files."
     },
     {
       "question": "What's the difference between free and paid caption tools?",
