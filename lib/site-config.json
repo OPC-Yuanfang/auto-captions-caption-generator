@@ -282,6 +282,17 @@
       "navLabel": "Burned-in subtitles",
       "lastModified": "2026-12-24",
       "canonical": "/burned-in-subtitles/"
+    },
+    {
+      "path": "/add-subtitles-to-youtube-video/",
+      "contentKey": "add-subtitles-to-youtube-video",
+      "role": "guide",
+      "title": "How to Add Subtitles to a YouTube Video (Upload SRT/VTT)",
+      "description": "Upload a ready-made SRT or VTT to YouTube Studio in a few steps, fix subtitles that won't show, and generate the file free in your browser first.",
+      "index": true,
+      "navLabel": "YouTube subtitles",
+      "lastModified": "2026-12-29",
+      "canonical": "/add-subtitles-to-youtube-video/"
     }
   ],
   "nav": [
@@ -296,6 +307,10 @@
     {
       "label": "Add Captions",
       "href": "/how-to-add-captions-to-a-video/"
+    },
+    {
+      "label": "YouTube subtitles",
+      "href": "/add-subtitles-to-youtube-video/"
     },
     {
       "label": "Burned-in subtitles",
@@ -1037,6 +1052,10 @@
         {
           "label": "How to add captions",
           "href": "/how-to-add-captions-to-a-video/"
+        },
+        {
+          "label": "YouTube subtitles",
+          "href": "/add-subtitles-to-youtube-video/"
         },
         {
           "label": "CapCut vs browser captions",

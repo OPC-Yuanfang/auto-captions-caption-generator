@@ -205,6 +205,11 @@ export default function HowToAddCaptionsPage({ content, config }: NativeRoutePro
                 <a href="/burned-in-subtitles/">How to Add Burned-In Subtitles to a Video</a> walks the burn-in route
                 with the same free generator.
               </p>
+              <p className="ss-body">
+                Uploading to YouTube specifically?{" "}
+                <a href="/add-subtitles-to-youtube-video/">How to Add Subtitles to a YouTube Video</a> takes a
+                ready-made SRT through YouTube Studio&apos;s four-step upload.
+              </p>
             </div>
           </div>
         </section>
