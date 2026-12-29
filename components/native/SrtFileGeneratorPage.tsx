@@ -234,7 +234,7 @@ export default function SrtFileGeneratorPage({ content, config }: NativeRoutePro
                 switch captions on or off, re-time them, or re-style them by editing this one file. The guide on{" "}
                 <a href="/burned-in-subtitles/">burned-in subtitles</a> covers the other route, and one limit decides it
                 before you click over: burned text is pixels, and no editor edits or re-times it afterwards — you would
-                re-export from the clean video — so make sure the destination really cannot take a sidecar file first.
+                re-export from the clean video — so make sure the destination really cannot take a sidecar file first. Taking the file to YouTube? <a href="/add-subtitles-to-youtube-video/">How to Add Subtitles to a YouTube Video</a> walks the Studio upload — and what to check when subtitles don't show.
               </p>
             </div>
           </div>

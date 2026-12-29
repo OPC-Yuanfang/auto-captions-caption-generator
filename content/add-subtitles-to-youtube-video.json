@@ -1,0 +1,81 @@
+{
+  "title": "How to Add Subtitles to a YouTube Video (Upload an SRT, Free)",
+  "description": "Add subtitles to a YouTube video by uploading an SRT or VTT file in YouTube Studio: the exact steps, subtitles vs burned-in captions, fixes when they don't show, and a free browser generator.",
+  "h1": "How to Add Subtitles to a YouTube Video",
+  "heroText": "The whole job is one upload: get a timed SRT or VTT file, open YouTube Studio's Subtitles editor, add the language, upload the file **with timing**, and Publish. Below you'll find each Studio step in order, the difference between real subtitles and burned-in captions, the fixes for the classic \"my subtitles aren't showing\" cases — and how to generate the subtitle file free in your browser first, no sign-up.",
+  "ctas": [
+    {
+      "label": "Generate your SRT file free",
+      "href": "/srt-file-generator/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "steps",
+      "title": "The YouTube Studio steps",
+      "body": "YouTube doesn't take subtitles on the upload form — they're added afterwards, in Studio, against the finished video. Bring the subtitle file with you: it takes four clicks once you have it.",
+      "items": [
+        {
+          "title": "1. Upload the video",
+          "body": "Upload and publish the video as usual in [YouTube Studio](https://studio.youtube.com) — Content → **Create** → **Upload videos**. Subtitles attach to an existing video, so the upload itself needs nothing special; the SRT comes after."
+        },
+        {
+          "title": "2. Open Subtitles",
+          "body": "In YouTube Studio, select the video from **Content**, then open **Subtitles** in the left menu of the video's own page. This is the editor where every caption track on the video lives."
+        },
+        {
+          "title": "3. Add a language",
+          "body": "Click **Add language** (or Add) and pick the language the speech is in. YouTube lists the video's audio language by default — match it, because the track's language label decides when viewers are offered your subtitles."
+        },
+        {
+          "title": "4. Upload the SRT or VTT, then Publish",
+          "body": "Under that language's **Subtitles** column, click **Add** → **Upload file** → **With timing**, choose your .srt or .vtt file, then hit **Publish**. \"With timing\" is the whole trick: your cues land exactly where the file says, with no re-timing."
+        }
+      ],
+    },
+    {
+      "id": "subtitles-vs-burned-in",
+      "title": "Subtitles or burned-in captions: what the difference decides",
+      "body": "Subtitles uploaded to YouTube are a separate text track the player renders. The viewer toggles them on or off with the CC button; they can be switched between languages; and because the track is text, YouTube indexes it — the words in your SRT can surface your video in search results and make it readable with sound muted or for screen-reader users.\n\nBurned-in captions are the opposite: text drawn into the pixels before upload. Nothing toggles them, YouTube can't read them, and they read the same on every platform they're copied to. That last part is why feeds like TikTok and Reels favour them — those apps have no reliable caption toggle — but on YouTube it wastes the features: a burned-in video shows captions to viewers who never asked and hides the text from search.\n\nOn YouTube, upload the SRT and keep the video clean. Save burned-in exports for the platforms that need them — the same generator gives you both from one pass."
+    },
+    {
+      "id": "not-showing",
+      "title": "Subtitles not showing? Check these three things",
+      "body": "Almost every \"my subtitles aren't showing\" report is one of these:\n\n1. **A language or track mix-up.** When a video carries several tracks, YouTube offers each viewer the one matching their account's language, and falls back to auto-generated captions otherwise. Check the Subtitles editor: your uploaded track should sit under the right language and be published; delete or fix the auto-generated track so it can't shadow yours, then re-check the video page's CC menu.\n2. **Timing offsets.** If the subtitles show but drift, the file was uploaded \"Without timing\" or its cues were edited after the fact. Re-upload the original file with **With timing** — Studio replaces the track instead of adding a duplicate if you delete the old one first.\n3. **The text was never a track at all.** If the words are inside the picture — burned in — the CC button does nothing, because the player doesn't know they exist. Only a sidecar SRT/VTT upload gives the viewer a toggle.\n\nOne habit catches all three before anyone else sees them: after publishing, open the video in a private window, turn CC on, and scrub to a few different moments."
+    },
+    {
+      "id": "reuse",
+      "title": "One subtitle file, every platform",
+      "body": "The SRT you upload to YouTube isn't single-use. CapCut imports SRT as a caption track you can restyle before export; Premiere and DaVinci Resolve import it with full control; LinkedIn and Facebook post types take SRT uploads on the videos that accept them; HTML5 players read a VTT directly; and anyone can open the file in a text editor to reuse the lines as a transcript, chapter list or translation base.\n\nSo generate the file once, from the finished edit, and treat it as the master. Where a platform styles captions its own way — YouTube does — ship the file untouched; where nothing will style it for you, burn it in from the same cues. One file, one set of timings, and no drift between what YouTube shows and what your next platform shows.\n\nAdding captions on CapCut specifically? [CapCut Auto Captions vs a Free Browser Caption Generator](/capcut-auto-captions/) compares the two routes step by step."
+    },
+    {
+      "id": "generate-free",
+      "title": "Generate the SRT file free, in your browser, first",
+      "body": "The one thing YouTube Studio won't do for you is produce that first timed file — Studio's auto-captions exist, but they're only generated after upload, only in the video's audio language, and they're the track most often left in need of a manual pass. The shortcut is to arrive with the file already made.\n\nThe [SRT file generator](/srt-file-generator/) on this site does exactly that, free: drop in the video, it transcribes the speech in your browser and hands you an editable SRT — fix any word, check the timings against the preview, and download. Nothing uploads to an account because there is no account, and no watermark is added. Videos up to 20 minutes (500 MB) run on your own device.\n\nThen take the file through the four Studio steps above. The [full captions walkthrough](/how-to-add-captions-to-a-video/) covers the same flow with the styling and export steps in detail, and [burned-in subtitles](/burned-in-subtitles/) picks up the route for platforms without a caption upload."
+    },
+    {
+      "id": "faq-lead",
+      "title": "Common questions",
+      "body": "The things people ask right before they upload. Anything about plans and billing lives on the [pricing page](/pricing/); anything about your data lives in the [privacy policy](/privacy/)."
+    }
+  ],
+  "faq": [
+    {
+      "answer": "Yes — YouTube Studio's \"With timing\" upload accepts .srt, .vtt and a few other timed text formats. SRT is the safer default to generate: every editing tool imports it, and this site's generator exports it directly.",
+      "question": "Does YouTube take VTT as well as SRT?"
+    },
+    {
+      "answer": "The video has more than one caption track, and YouTube picked a different one — usually the auto-generated track — because it matches the viewer's language or because yours isn't published. In the Subtitles editor, publish your track under the right language and delete the auto track, then check the CC menu on the video page.",
+      "question": "Why does my video show the auto-generated subtitles instead of my file?"
+    },
+    {
+      "answer": "Yes — Studio's editor lets you nudge any cue's start and end after upload. For a uniform offset across the whole file, fix the timings in the file itself and re-upload with \"With timing\" instead of moving hundreds of cues by hand.",
+      "question": "Can I fix subtitle timing after uploading?"
+    },
+    {
+      "answer": "Yes — an uploaded subtitle track is real text, so YouTube can index it the way it can't read pixels. Words, names and spellings in your SRT are how the video gets found for searches the title and description never covered, which is also why a proofread before upload is worth the minutes.",
+      "question": "Do subtitles help a video's search results?"
+    }
+  ]
+}
