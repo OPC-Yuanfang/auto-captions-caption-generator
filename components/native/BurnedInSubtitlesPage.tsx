@@ -259,6 +259,11 @@ export default function BurnedInSubtitlesPage({ content, config }: NativeRoutePr
                 <a href="/how-to-add-captions-to-a-video/">How to Add Captions to a Video</a> with a sidecar file, and the{" "}
                 <a href="/srt-file-generator/">SRT file generator</a> page covers the timed text file on its own.
               </p>
+              <p className="ss-body">
+                Burning captions in costs nothing on the free tier: the transcription, editing and watermark-free export
+                all run in your browser. When your videos outgrow the free tier&apos;s file limit, the{" "}
+                <a href="/pricing/">pricing page</a> lays out what the paid cloud pass adds and what each plan costs.
+              </p>
             </div>
           </div>
         </section>

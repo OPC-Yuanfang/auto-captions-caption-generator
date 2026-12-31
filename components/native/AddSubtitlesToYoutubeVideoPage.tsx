@@ -128,6 +128,11 @@ export default function AddSubtitlesToYoutubeVideoPage({ content, config }: Nati
                 <a href="/burned-in-subtitles/">How to Add Burned-In Subtitles to a Video</a> takes the route for
                 platforms without a caption upload.
               </p>
+              <p className="ss-body">
+                The caption file you upload here is free — the browser tier transcribes, edits and downloads your SRT
+                with no account and no watermark. If a video outgrows the free tier&apos;s file limit, the{" "}
+                <a href="/pricing/">pricing page</a> shows what the paid cloud pass adds and what each plan costs.
+              </p>
             </div>
           </div>
         </section>
