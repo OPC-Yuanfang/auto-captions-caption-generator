@@ -150,6 +150,15 @@
       ]
     },
     {
+      "id": "how-much-cost",
+      "title": "How much does an auto caption generator cost?",
+      "paragraphs": [
+        "Short answer: between $0 and about $30 a month, depending on where the transcription runs. The auto caption generator on this page sits at the very bottom of that range, because it transcribes in your own browser — no server, no meter, no account. The free tier costs $0 and still gives you the complete job, from loading your video to downloading finished SRT, VTT or TXT files with no watermark, for videos up to 20 minutes (500 MB).",
+        "Paid pricing buys speed and headroom, not a different file. Pro is $1 for your first month as a new-customer introduction, then $7 a month (or $70 billed yearly, which works out at $5.83 a month); it moves the transcription to a faster, more accurate cloud model, adds 120 audio minutes a month and lifts the file limit to 60 minutes. Max is $15 a month (or $150 billed yearly, $12.50 a month), with 480 audio minutes, videos up to 3 hours and captions translated into 10+ languages. Every plan, free included, downloads the same finished caption files.",
+        "Is there a free caption generator, then? Yes — the browser tool on this site's [home page](/) is free without asterisks: browser transcription, no sign-up, no card, no trial timer, and the download is not a preview or a demo. The usual catch in tools that call themselves free is that generating costs nothing while taking the result away does not — a watermark on the frame or an export locked behind a plan. Nothing is held back on the free tier here, so you only ever pay when a weekly or daily publishing schedule genuinely needs the cloud pass."
+      ]
+    },
+    {
       "id": "faq",
       "title": "Billing questions",
       "body": "How the money side works. Checkout runs on Stripe, and you can cancel anytime."
