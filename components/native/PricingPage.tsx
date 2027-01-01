@@ -8,10 +8,11 @@ import type { NativeRouteProps } from "./registry";
 
 type Cta = { label: string; href: string; primary?: boolean; action?: string; product?: string };
 type TableRow = { cells: string[] };
-type Sec = {
+  type Sec = {
   id?: string;
   title?: string;
   body?: string;
+  paragraphs?: string[];
   items?: { title: string; body: string }[];
   table?: { caption?: string; columns: string[]; rows: TableRow[] };
   faq?: Faq[];
@@ -113,6 +114,7 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
   const faqSec = sections.find((s) => s.id === "faq");
   const freeVsPaid = sections.find((s) => s.id === "free-vs-paid");
   const costs = sections.find((s) => s.id === "what-it-costs");
+  const howMuch = sections.find((s) => s.id === "how-much-cost");
   const faq = c.faq ?? [];
   const [yearly, setYearly] = useState(false);
   // The site's own trust proof beside the offer: the real count of results
@@ -335,6 +337,21 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
                   ))}
                 </div>
               ) : null}
+            </div>
+          </section>
+        ) : null}
+
+        {howMuch ? (
+          <section className="ss-section" id={howMuch.id} aria-labelledby={`${howMuch.id}-title`}>
+            <div className="ss-container">
+              <div className="ss-head">
+                <h2 id={`${howMuch.id}-title`}>{howMuch.title}</h2>
+              </div>
+              {(howMuch.paragraphs ?? []).map((p, i) => (
+                <p className="ss-body" key={`hm-${i}`}>
+                  {renderInline(p, `hm-${i}`)}
+                </p>
+              ))}
             </div>
           </section>
         ) : null}
