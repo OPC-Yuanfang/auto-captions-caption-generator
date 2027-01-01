@@ -261,8 +261,7 @@ export default function BurnedInSubtitlesPage({ content, config }: NativeRoutePr
               </p>
               <p className="ss-body">
                 Burning captions in costs nothing on the free tier: the transcription, editing and watermark-free export
-                all run in your browser. When your videos outgrow the free tier&apos;s file limit, the{" "}
-                <a href="/pricing/">pricing page</a> lays out what the paid cloud pass adds and what each plan costs.
+                all run in your browser.
               </p>
             </div>
           </div>
